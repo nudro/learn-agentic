@@ -961,7 +961,8 @@
       </div>
     </div>
     <nav class="main-tabs" role="tablist">
-      <button class="main-tab-btn active" data-tab="sandbox" type="button">1. Workflow Sandbox</button>
+      <button class="main-tab-btn active" data-tab="overview" type="button">0. Overview</button>
+      <button class="main-tab-btn" data-tab="sandbox" type="button">1. Workflow Sandbox</button>
       <button class="main-tab-btn" data-tab="glossary" type="button">2. Animated Glossary</button>
       <button class="main-tab-btn" data-tab="recipes" type="button">3. Recipe Book</button>
       <button class="main-tab-btn" data-tab="data" type="button">4. Data</button>
@@ -972,9 +973,70 @@
 <main class="container">
 
   <!-- ========================================================= -->
+  <!-- TAB 0: OVERVIEW (MAIN LANDING CARD)                       -->
+  <!-- ========================================================= -->
+  <section id="panelOverview">
+    <div class="section-card" style="border-top:4px solid var(--void-navy);padding:28px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <span class="tag-chip tag-red">SIMULATED ENVIRONMENT</span>
+        <span class="tag-chip tag-dark">NO LIVE AI MODEL</span>
+        <span class="tag-chip tag-cyan">100% SYNTHETIC DATA</span>
+      </div>
+      <h2 style="margin:0 0 10px;font-size:32px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;color:var(--void-navy);">
+        Welcome to the Keystone Agentic AI Training Sandbox
+      </h2>
+      <p style="margin:0 0 18px;font-size:15px;color:var(--text-dark);max-width:780px;line-height:1.55;">
+        <strong>Please note:</strong> Everything on this site is <strong>simulated</strong> for executive training. It uses <strong>synthetic data</strong> (<code>./syn_data</code>) and <strong>does not connect to any live AI model, LLM, or external API</strong>. Zero data leaves your browser.
+      </p>
+      <div style="padding:14px 16px;background:var(--void-navy);color:#e2e8f0;border:1px solid var(--hairline-dark);border-left:4px solid var(--cyan);margin-bottom:20px;font-size:13px;line-height:1.55;">
+        <strong style="color:var(--cyan-bright);">How the simulation works:</strong> The agent's "thinking" pauses and streaming text are simulated locally in JavaScript. However, all arithmetic (labor burn, budget variance, risk escalations, FTE utilization, and SHA-256 file fingerprints) is computed deterministically in code directly from the synthetic CSV and JSON files.
+      </div>
+      <div class="btn-group">
+        <button class="btn-black" data-goto-tab="sandbox" type="button">Enter Workflow Sandbox &rarr;</button>
+        <button class="btn-sharp-outline" data-goto-tab="data" type="button">Inspect Synthetic Data</button>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">What You Can Explore</h3>
+          <p class="section-desc">Jump straight into any section of the training sandbox.</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="kpi-card cyan-top" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="kpi-label">Tab 01</div>
+          <strong style="font-size:14.5px;">Workflow Sandbox</strong>
+          <p style="margin:0;font-size:12.5px;color:var(--text-muted);">Pick an agent, configure triggers and data sources, and watch a simulated multi-step run with verified code math.</p>
+          <button class="btn-sharp-outline" data-goto-tab="sandbox" type="button" style="margin-top:auto;align-self:flex-start;">Open Sandbox</button>
+        </div>
+        <div class="kpi-card" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="kpi-label">Tab 02</div>
+          <strong style="font-size:14.5px;">Animated Glossary</strong>
+          <p style="margin:0;font-size:12.5px;color:var(--text-muted);">12 visual animations explaining agent loops, context, memory, MCP, SHA-256 fingerprints, and multi-agent systems.</p>
+          <button class="btn-sharp-outline" data-goto-tab="glossary" type="button" style="margin-top:auto;align-self:flex-start;">Open Glossary</button>
+        </div>
+        <div class="kpi-card cyan-top" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="kpi-label">Tab 03</div>
+          <strong style="font-size:14.5px;">Recipe Book</strong>
+          <p style="margin:0;font-size:12.5px;color:var(--text-muted);">Platform comparisons, starter snippets, and 4 animated executive patterns with interactive drill-down tours.</p>
+          <button class="btn-sharp-outline" data-goto-tab="recipes" type="button" style="margin-top:auto;align-self:flex-start;">Open Recipes</button>
+        </div>
+        <div class="kpi-card" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="kpi-label">Tab 04</div>
+          <strong style="font-size:14.5px;">Data Explorer</strong>
+          <p style="margin:0;font-size:12.5px;color:var(--text-muted);">Live EDA over the synthetic CSV and JSON files: inventory, column profiler, charts, and cross-file integrity checks.</p>
+          <button class="btn-sharp-outline" data-goto-tab="data" type="button" style="margin-top:auto;align-self:flex-start;">Open Data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
   <!-- TAB 1: WORKFLOW SANDBOX                                   -->
   <!-- ========================================================= -->
-  <section id="panelSandbox">
+  <section id="panelSandbox" class="hidden">
 
     <!-- SPLIT-SCREEN EDITORIAL HERO -->
     <div class="hero-split">
@@ -2517,6 +2579,7 @@ async function runAgentStep(payload) {
 
   var tabBtns = document.querySelectorAll(".main-tab-btn");
   var panels = {
+    overview: document.getElementById("panelOverview"),
     sandbox: document.getElementById("panelSandbox"),
     glossary: document.getElementById("panelGlossary"),
     recipes: document.getElementById("panelRecipes"),
@@ -2534,6 +2597,12 @@ async function runAgentStep(payload) {
   }
   tabBtns.forEach(function (b) {
     b.addEventListener("click", function () { switchTab(b.dataset.tab); });
+  });
+  document.querySelectorAll("[data-goto-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      switchTab(btn.dataset.gotoTab);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   });
 
   // 3. CORPORATE HOOK DRAWER
