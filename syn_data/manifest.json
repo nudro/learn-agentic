@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "pws": {
+      "artifact_id": "pws",
+      "kind": "pws",
+      "path": "data/artifacts/synthetic_pws.md",
+      "sha256": "7b3530c87f8c022ce13d67ae1798fcb27740855ea0fb66394deda91c271a6082",
+      "depends_on": {},
+      "updated_at": "2026-12-20T20:25:56.871311Z"
+    },
+    "tracked_items": {
+      "artifact_id": "tracked_items",
+      "kind": "tracked_items",
+      "path": "data/artifacts/tracked_items.json",
+      "sha256": "ac83e9ed029934e3086b92837238309bddad477835b3f20d2ec6dc11ee074cc9",
+      "depends_on": {
+        "data/artifacts/synthetic_pws.md": "7b3530c87f8c022ce13d67ae1798fcb27740855ea0fb66394deda91c271a6082"
+      },
+      "updated_at": "2026-12-20T21:50:57.701909Z"
+    },
+    "labor_rates": {
+      "artifact_id": "labor_rates",
+      "kind": "rates",
+      "path": "data/artifacts/labor_rates.csv",
+      "sha256": "bdb4a9dba060756c1a5d06c21c0a9f156ee500178a034c65f630872c40f37fef",
+      "depends_on": {},
+      "updated_at": "2026-12-20T21:21:51.850504Z"
+    },
+    "task_orders": {
+      "artifact_id": "task_orders",
+      "kind": "task_orders",
+      "path": "data/artifacts/task_orders.json",
+      "sha256": "850dc53aae58902d8c3c551d768f766757d97f481fb316fab2f838af1f372f95",
+      "depends_on": {
+        "data/artifacts/tracked_items.json": "ac83e9ed029934e3086b92837238309bddad477835b3f20d2ec6dc11ee074cc9"
+      },
+      "updated_at": "2026-12-20T21:21:52.108103Z"
+    },
+    "staffing_plan": {
+      "artifact_id": "staffing_plan",
+      "kind": "staffing",
+      "path": "data/artifacts/staffing_plan.csv",
+      "sha256": "bd26f24b8cfc2e424c6554c4fbe60285854c1b989540186fe26973571f09e34c",
+      "depends_on": {
+        "data/artifacts/task_orders.json": "850dc53aae58902d8c3c551d768f766757d97f481fb316fab2f838af1f372f95"
+      },
+      "updated_at": "2026-12-20T21:21:52.108034Z"
+    },
+    "master_budget": {
+      "artifact_id": "master_budget",
+      "kind": "budget",
+      "path": "data/artifacts/master_budget.csv",
+      "sha256": "453eb988fa2752735e75a30090399f11323028df8500c2537f7406142ba80560",
+      "depends_on": {
+        "data/artifacts/labor_rates.csv": "bdb4a9dba060756c1a5d06c21c0a9f156ee500178a034c65f630872c40f37fef",
+        "data/artifacts/staffing_plan.csv": "bd26f24b8cfc2e424c6554c4fbe60285854c1b989540186fe26973571f09e34c"
+      },
+      "updated_at": "2026-12-20T21:21:52.107583Z"
+    },
+    "schedule": {
+      "artifact_id": "schedule",
+      "kind": "schedule",
+      "path": "data/artifacts/schedule.json",
+      "sha256": "bf42185c89ce5a19f96464e8fbdd067f84e15434a4eea28bfef1ef4bab04062a",
+      "depends_on": {
+        "data/artifacts/task_orders.json": "850dc53aae58902d8c3c551d768f766757d97f481fb316fab2f838af1f372f95"
+      },
+      "updated_at": "2026-12-20T21:21:52.107801Z"
+    },
+    "risks_actions": {
+      "artifact_id": "risks_actions",
+      "kind": "risks_actions",
+      "path": "data/artifacts/risks_actions.json",
+      "sha256": "33e0e07ad348a725af0cf527e93fbf1ac8191f7cf94b272b2aa3ed4a21d1338f",
+      "depends_on": {
+        "data/artifacts/task_orders.json": "850dc53aae58902d8c3c551d768f766757d97f481fb316fab2f838af1f372f95",
+        "data/artifacts/schedule.json": "bf42185c89ce5a19f96464e8fbdd067f84e15434a4eea28bfef1ef4bab04062a"
+      },
+      "updated_at": "2026-12-20T21:21:52.107733Z"
+    },
+    "slide_deck": {
+      "artifact_id": "slide_deck",
+      "kind": "slides",
+      "path": "data/artifacts/program_review.pptx",
+      "sha256": "bb3ae7c3c88b51dff2b4ff383a27e9a2192f300d308ce906e44724e6c5ad07df",
+      "depends_on": {
+        "data/artifacts/master_budget.csv": "453eb988fa2752735e75a30090399f11323028df8500c2537f7406142ba80560",
+        "data/artifacts/schedule.json": "bf42185c89ce5a19f96464e8fbdd067f84e15434a4eea28bfef1ef4bab04062a",
+        "data/artifacts/risks_actions.json": "33e0e07ad348a725af0cf527e93fbf1ac8191f7cf94b272b2aa3ed4a21d1338f"
+      },
+      "updated_at": "2026-12-20T21:21:52.107969Z"
+    }
+  }
+}

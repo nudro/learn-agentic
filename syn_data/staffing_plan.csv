@@ -1,0 +1,217 @@
+task_order_id,labor_category,hours,phase,period_start,period_end
+TO-01,Autonomy Program Manager,528,Design,2026-10-01,2027-04-19
+TO-01,Autonomy Program Manager,432,Integration & Test,2027-03-13,2027-09-30
+TO-01,Chief UAS Systems Architect,352,Design,2026-10-01,2027-04-19
+TO-01,Chief UAS Systems Architect,288,Integration & Test,2027-03-13,2027-09-30
+TO-01,Edge AI / ML Architect,176,Design,2026-10-01,2027-04-19
+TO-01,Edge AI / ML Architect,144,Integration & Test,2027-03-13,2027-09-30
+TO-01,Autonomy & Mission Planning Engineer,128,Design,2026-10-01,2027-04-19
+TO-01,Autonomy & Mission Planning Engineer,112,Integration & Test,2027-03-13,2027-09-30
+TO-01,Avionics & Low-SWaP-C Hardware Engineer,128,Design,2026-10-01,2027-04-19
+TO-01,Avionics & Low-SWaP-C Hardware Engineer,112,Integration & Test,2027-03-13,2027-09-30
+TO-01,UAS Cybersecurity & RMF Engineer,104,Design,2026-10-01,2027-04-19
+TO-01,UAS Cybersecurity & RMF Engineer,96,Integration & Test,2027-03-13,2027-09-30
+TO-01,Edge MLOps & DevSecOps Engineer,152,Design,2026-10-01,2027-04-19
+TO-01,Edge MLOps & DevSecOps Engineer,128,Integration & Test,2027-03-13,2027-09-30
+TO-01,Airworthiness & Flight Safety Engineer,88,Design,2026-10-01,2027-04-19
+TO-01,Airworthiness & Flight Safety Engineer,72,Integration & Test,2027-03-13,2027-09-30
+TO-01,Field Service & Logistics Specialist,88,Design,2026-10-01,2027-04-19
+TO-01,Field Service & Logistics Specialist,72,Integration & Test,2027-03-13,2027-09-30
+TO-02,Autonomy Program Manager,176,Design,2026-10-15,2027-04-09
+TO-02,Autonomy Program Manager,144,Integration & Test,2027-03-08,2027-08-31
+TO-02,Chief UAS Systems Architect,264,Design,2026-10-15,2027-04-09
+TO-02,Chief UAS Systems Architect,216,Integration & Test,2027-03-08,2027-08-31
+TO-02,Airworthiness & Flight Safety Engineer,528,Design,2026-10-15,2027-04-09
+TO-02,Airworthiness & Flight Safety Engineer,432,Integration & Test,2027-03-08,2027-08-31
+TO-02,GNC & Flight Controls Engineer,240,Design,2026-10-15,2027-04-09
+TO-02,GNC & Flight Controls Engineer,200,Integration & Test,2027-03-08,2027-08-31
+TO-02,Avionics & Low-SWaP-C Hardware Engineer,192,Design,2026-10-15,2027-04-09
+TO-02,Avionics & Low-SWaP-C Hardware Engineer,168,Integration & Test,2027-03-08,2027-08-31
+TO-02,Flight Test Director,176,Design,2026-10-15,2027-04-09
+TO-02,Flight Test Director,144,Integration & Test,2027-03-08,2027-08-31
+TO-02,UAS Flight Test & Telemetry Engineer,152,Design,2026-10-15,2027-04-09
+TO-02,UAS Flight Test & Telemetry Engineer,128,Integration & Test,2027-03-08,2027-08-31
+TO-02,HIL / SIL Simulation Engineer,128,Design,2026-10-15,2027-04-09
+TO-02,HIL / SIL Simulation Engineer,112,Integration & Test,2027-03-08,2027-08-31
+TO-02,UAS Cybersecurity & RMF Engineer,104,Design,2026-10-15,2027-04-09
+TO-02,UAS Cybersecurity & RMF Engineer,96,Integration & Test,2027-03-08,2027-08-31
+TO-03,Edge AI / ML Architect,480,Design,2026-10-01,2027-03-16
+TO-03,Edge AI / ML Architect,400,Integration & Test,2027-02-14,2027-07-31
+TO-03,Embedded Computer Vision Engineer,528,Design,2026-10-01,2027-03-16
+TO-03,Embedded Computer Vision Engineer,432,Integration & Test,2027-02-14,2027-07-31
+TO-03,TensorRT & Edge Optimization Engineer,456,Design,2026-10-01,2027-03-16
+TO-03,TensorRT & Edge Optimization Engineer,384,Integration & Test,2027-02-14,2027-07-31
+TO-03,Sensor Fusion & Payload Engineer,392,Design,2026-10-01,2027-03-16
+TO-03,Sensor Fusion & Payload Engineer,328,Integration & Test,2027-02-14,2027-07-31
+TO-03,Avionics & Low-SWaP-C Hardware Engineer,176,Design,2026-10-01,2027-03-16
+TO-03,Avionics & Low-SWaP-C Hardware Engineer,144,Integration & Test,2027-02-14,2027-07-31
+TO-03,HIL / SIL Simulation Engineer,192,Design,2026-10-01,2027-03-16
+TO-03,HIL / SIL Simulation Engineer,168,Integration & Test,2027-02-14,2027-07-31
+TO-03,Edge MLOps & DevSecOps Engineer,216,Design,2026-10-01,2027-03-16
+TO-03,Edge MLOps & DevSecOps Engineer,184,Integration & Test,2027-02-14,2027-07-31
+TO-03,Chief UAS Systems Architect,104,Design,2026-10-01,2027-03-16
+TO-03,Chief UAS Systems Architect,96,Integration & Test,2027-02-14,2027-07-31
+TO-03,Autonomy Program Manager,88,Design,2026-10-01,2027-03-16
+TO-03,Autonomy Program Manager,72,Integration & Test,2027-02-14,2027-07-31
+TO-04,Embedded Computer Vision Engineer,416,Design,2026-11-01,2027-04-07
+TO-04,Embedded Computer Vision Engineer,344,Integration & Test,2027-03-10,2027-08-15
+TO-04,Sensor Fusion & Payload Engineer,456,Design,2026-11-01,2027-04-07
+TO-04,Sensor Fusion & Payload Engineer,384,Integration & Test,2027-03-10,2027-08-15
+TO-04,GNC & Flight Controls Engineer,368,Design,2026-11-01,2027-04-07
+TO-04,GNC & Flight Controls Engineer,312,Integration & Test,2027-03-10,2027-08-15
+TO-04,Avionics & Low-SWaP-C Hardware Engineer,504,Design,2026-11-01,2027-04-07
+TO-04,Avionics & Low-SWaP-C Hardware Engineer,416,Integration & Test,2027-03-10,2027-08-15
+TO-04,TensorRT & Edge Optimization Engineer,280,Design,2026-11-01,2027-04-07
+TO-04,TensorRT & Edge Optimization Engineer,240,Integration & Test,2027-03-10,2027-08-15
+TO-04,Airworthiness & Flight Safety Engineer,176,Design,2026-11-01,2027-04-07
+TO-04,Airworthiness & Flight Safety Engineer,144,Integration & Test,2027-03-10,2027-08-15
+TO-04,HIL / SIL Simulation Engineer,216,Design,2026-11-01,2027-04-07
+TO-04,HIL / SIL Simulation Engineer,184,Integration & Test,2027-03-10,2027-08-15
+TO-04,UAS Flight Test & Telemetry Engineer,128,Design,2026-11-01,2027-04-07
+TO-04,UAS Flight Test & Telemetry Engineer,112,Integration & Test,2027-03-10,2027-08-15
+TO-04,Autonomy Program Manager,88,Design,2026-11-01,2027-04-07
+TO-04,Autonomy Program Manager,72,Integration & Test,2027-03-10,2027-08-15
+TO-05,Autonomy & Mission Planning Engineer,528,Design,2026-10-15,2027-04-09
+TO-05,Autonomy & Mission Planning Engineer,432,Integration & Test,2027-03-08,2027-08-31
+TO-05,GNC & Flight Controls Engineer,504,Design,2026-10-15,2027-04-09
+TO-05,GNC & Flight Controls Engineer,416,Integration & Test,2027-03-08,2027-08-31
+TO-05,Chief UAS Systems Architect,216,Design,2026-10-15,2027-04-09
+TO-05,Chief UAS Systems Architect,184,Integration & Test,2027-03-08,2027-08-31
+TO-05,Edge AI / ML Architect,192,Design,2026-10-15,2027-04-09
+TO-05,Edge AI / ML Architect,168,Integration & Test,2027-03-08,2027-08-31
+TO-05,Sensor Fusion & Payload Engineer,176,Design,2026-10-15,2027-04-09
+TO-05,Sensor Fusion & Payload Engineer,144,Integration & Test,2027-03-08,2027-08-31
+TO-05,HIL / SIL Simulation Engineer,304,Design,2026-10-15,2027-04-09
+TO-05,HIL / SIL Simulation Engineer,256,Integration & Test,2027-03-08,2027-08-31
+TO-05,Airworthiness & Flight Safety Engineer,192,Design,2026-10-15,2027-04-09
+TO-05,Airworthiness & Flight Safety Engineer,168,Integration & Test,2027-03-08,2027-08-31
+TO-05,UAS Flight Test & Telemetry Engineer,176,Design,2026-10-15,2027-04-09
+TO-05,UAS Flight Test & Telemetry Engineer,144,Integration & Test,2027-03-08,2027-08-31
+TO-05,Autonomy Program Manager,104,Design,2026-10-15,2027-04-09
+TO-05,Autonomy Program Manager,96,Integration & Test,2027-03-08,2027-08-31
+TO-06,Autonomy & Mission Planning Engineer,480,Design,2026-11-15,2027-05-01
+TO-06,Autonomy & Mission Planning Engineer,400,Integration & Test,2027-03-31,2027-09-15
+TO-06,GNC & Flight Controls Engineer,352,Design,2026-11-15,2027-05-01
+TO-06,GNC & Flight Controls Engineer,288,Integration & Test,2027-03-31,2027-09-15
+TO-06,Airworthiness & Flight Safety Engineer,368,Design,2026-11-15,2027-05-01
+TO-06,Airworthiness & Flight Safety Engineer,312,Integration & Test,2027-03-31,2027-09-15
+TO-06,Tactical Datalinks & RF Engineer,240,Design,2026-11-15,2027-05-01
+TO-06,Tactical Datalinks & RF Engineer,200,Integration & Test,2027-03-31,2027-09-15
+TO-06,GCS & Human-Machine Teaming Engineer,264,Design,2026-11-15,2027-05-01
+TO-06,GCS & Human-Machine Teaming Engineer,216,Integration & Test,2027-03-31,2027-09-15
+TO-06,HIL / SIL Simulation Engineer,328,Design,2026-11-15,2027-05-01
+TO-06,HIL / SIL Simulation Engineer,272,Integration & Test,2027-03-31,2027-09-15
+TO-06,Chief UAS Systems Architect,152,Design,2026-11-15,2027-05-01
+TO-06,Chief UAS Systems Architect,128,Integration & Test,2027-03-31,2027-09-15
+TO-06,UAS Cybersecurity & RMF Engineer,128,Design,2026-11-15,2027-05-01
+TO-06,UAS Cybersecurity & RMF Engineer,112,Integration & Test,2027-03-31,2027-09-15
+TO-06,Autonomy Program Manager,88,Design,2026-11-15,2027-05-01
+TO-06,Autonomy Program Manager,72,Integration & Test,2027-03-31,2027-09-15
+TO-07,Tactical Datalinks & RF Engineer,528,Design,2026-10-15,2027-04-09
+TO-07,Tactical Datalinks & RF Engineer,432,Integration & Test,2027-03-08,2027-08-31
+TO-07,UAS Cybersecurity & RMF Engineer,504,Design,2026-10-15,2027-04-09
+TO-07,UAS Cybersecurity & RMF Engineer,416,Integration & Test,2027-03-08,2027-08-31
+TO-07,Avionics & Low-SWaP-C Hardware Engineer,264,Design,2026-10-15,2027-04-09
+TO-07,Avionics & Low-SWaP-C Hardware Engineer,216,Integration & Test,2027-03-08,2027-08-31
+TO-07,Chief UAS Systems Architect,176,Design,2026-10-15,2027-04-09
+TO-07,Chief UAS Systems Architect,144,Integration & Test,2027-03-08,2027-08-31
+TO-07,Edge MLOps & DevSecOps Engineer,192,Design,2026-10-15,2027-04-09
+TO-07,Edge MLOps & DevSecOps Engineer,168,Integration & Test,2027-03-08,2027-08-31
+TO-07,GCS & Human-Machine Teaming Engineer,152,Design,2026-10-15,2027-04-09
+TO-07,GCS & Human-Machine Teaming Engineer,128,Integration & Test,2027-03-08,2027-08-31
+TO-07,UAS Flight Test & Telemetry Engineer,128,Design,2026-10-15,2027-04-09
+TO-07,UAS Flight Test & Telemetry Engineer,112,Integration & Test,2027-03-08,2027-08-31
+TO-07,Airworthiness & Flight Safety Engineer,104,Design,2026-10-15,2027-04-09
+TO-07,Airworthiness & Flight Safety Engineer,96,Integration & Test,2027-03-08,2027-08-31
+TO-07,Autonomy Program Manager,88,Design,2026-10-15,2027-04-09
+TO-07,Autonomy Program Manager,72,Integration & Test,2027-03-08,2027-08-31
+TO-08,UAS Cybersecurity & RMF Engineer,392,Design,2026-12-01,2027-05-08
+TO-08,UAS Cybersecurity & RMF Engineer,328,Integration & Test,2027-04-09,2027-09-15
+TO-08,Edge MLOps & DevSecOps Engineer,368,Design,2026-12-01,2027-05-08
+TO-08,Edge MLOps & DevSecOps Engineer,312,Integration & Test,2027-04-09,2027-09-15
+TO-08,Tactical Datalinks & RF Engineer,352,Design,2026-12-01,2027-05-08
+TO-08,Tactical Datalinks & RF Engineer,288,Integration & Test,2027-04-09,2027-09-15
+TO-08,TensorRT & Edge Optimization Engineer,240,Design,2026-12-01,2027-05-08
+TO-08,TensorRT & Edge Optimization Engineer,200,Integration & Test,2027-04-09,2027-09-15
+TO-08,Edge AI / ML Architect,192,Design,2026-12-01,2027-05-08
+TO-08,Edge AI / ML Architect,168,Integration & Test,2027-04-09,2027-09-15
+TO-08,Sensor Fusion & Payload Engineer,176,Design,2026-12-01,2027-05-08
+TO-08,Sensor Fusion & Payload Engineer,144,Integration & Test,2027-04-09,2027-09-15
+TO-08,GCS & Human-Machine Teaming Engineer,152,Design,2026-12-01,2027-05-08
+TO-08,GCS & Human-Machine Teaming Engineer,128,Integration & Test,2027-04-09,2027-09-15
+TO-08,HIL / SIL Simulation Engineer,128,Design,2026-12-01,2027-05-08
+TO-08,HIL / SIL Simulation Engineer,112,Integration & Test,2027-04-09,2027-09-15
+TO-08,Autonomy Program Manager,88,Design,2026-12-01,2027-05-08
+TO-08,Autonomy Program Manager,72,Integration & Test,2027-04-09,2027-09-15
+TO-09,HIL / SIL Simulation Engineer,528,Design,2026-10-01,2027-03-16
+TO-09,HIL / SIL Simulation Engineer,432,Integration & Test,2027-02-14,2027-07-31
+TO-09,GNC & Flight Controls Engineer,304,Design,2026-10-01,2027-03-16
+TO-09,GNC & Flight Controls Engineer,256,Integration & Test,2027-02-14,2027-07-31
+TO-09,Avionics & Low-SWaP-C Hardware Engineer,352,Design,2026-10-01,2027-03-16
+TO-09,Avionics & Low-SWaP-C Hardware Engineer,288,Integration & Test,2027-02-14,2027-07-31
+TO-09,Edge MLOps & DevSecOps Engineer,280,Design,2026-10-01,2027-03-16
+TO-09,Edge MLOps & DevSecOps Engineer,240,Integration & Test,2027-02-14,2027-07-31
+TO-09,Embedded Computer Vision Engineer,240,Design,2026-10-01,2027-03-16
+TO-09,Embedded Computer Vision Engineer,200,Integration & Test,2027-02-14,2027-07-31
+TO-09,Sensor Fusion & Payload Engineer,216,Design,2026-10-01,2027-03-16
+TO-09,Sensor Fusion & Payload Engineer,184,Integration & Test,2027-02-14,2027-07-31
+TO-09,Autonomy & Mission Planning Engineer,192,Design,2026-10-01,2027-03-16
+TO-09,Autonomy & Mission Planning Engineer,168,Integration & Test,2027-02-14,2027-07-31
+TO-09,UAS Flight Test & Telemetry Engineer,176,Design,2026-10-01,2027-03-16
+TO-09,UAS Flight Test & Telemetry Engineer,144,Integration & Test,2027-02-14,2027-07-31
+TO-09,Autonomy Program Manager,88,Design,2026-10-01,2027-03-16
+TO-09,Autonomy Program Manager,72,Integration & Test,2027-02-14,2027-07-31
+TO-10,Flight Test Director,456,Design,2027-01-15,2027-05-28
+TO-10,Flight Test Director,384,Integration & Test,2027-05-04,2027-09-15
+TO-10,UAS Flight Test & Telemetry Engineer,528,Design,2027-01-15,2027-05-28
+TO-10,UAS Flight Test & Telemetry Engineer,432,Integration & Test,2027-05-04,2027-09-15
+TO-10,Airworthiness & Flight Safety Engineer,304,Design,2027-01-15,2027-05-28
+TO-10,Airworthiness & Flight Safety Engineer,256,Integration & Test,2027-05-04,2027-09-15
+TO-10,GNC & Flight Controls Engineer,264,Design,2027-01-15,2027-05-28
+TO-10,GNC & Flight Controls Engineer,216,Integration & Test,2027-05-04,2027-09-15
+TO-10,Autonomy & Mission Planning Engineer,240,Design,2027-01-15,2027-05-28
+TO-10,Autonomy & Mission Planning Engineer,200,Integration & Test,2027-05-04,2027-09-15
+TO-10,Sensor Fusion & Payload Engineer,216,Design,2027-01-15,2027-05-28
+TO-10,Sensor Fusion & Payload Engineer,184,Integration & Test,2027-05-04,2027-09-15
+TO-10,Tactical Datalinks & RF Engineer,192,Design,2027-01-15,2027-05-28
+TO-10,Tactical Datalinks & RF Engineer,168,Integration & Test,2027-05-04,2027-09-15
+TO-10,Field Service & Logistics Specialist,280,Design,2027-01-15,2027-05-28
+TO-10,Field Service & Logistics Specialist,240,Integration & Test,2027-05-04,2027-09-15
+TO-10,Autonomy Program Manager,128,Design,2027-01-15,2027-05-28
+TO-10,Autonomy Program Manager,112,Integration & Test,2027-05-04,2027-09-15
+TO-11,Edge MLOps & DevSecOps Engineer,456,Design,2027-01-01,2027-05-30
+TO-11,Edge MLOps & DevSecOps Engineer,384,Integration & Test,2027-05-03,2027-09-30
+TO-11,GCS & Human-Machine Teaming Engineer,480,Design,2027-01-01,2027-05-30
+TO-11,GCS & Human-Machine Teaming Engineer,400,Integration & Test,2027-05-03,2027-09-30
+TO-11,Field Service & Logistics Specialist,416,Design,2027-01-01,2027-05-30
+TO-11,Field Service & Logistics Specialist,344,Integration & Test,2027-05-03,2027-09-30
+TO-11,Edge AI / ML Architect,216,Design,2027-01-01,2027-05-30
+TO-11,Edge AI / ML Architect,184,Integration & Test,2027-05-03,2027-09-30
+TO-11,TensorRT & Edge Optimization Engineer,192,Design,2027-01-01,2027-05-30
+TO-11,TensorRT & Edge Optimization Engineer,168,Integration & Test,2027-05-03,2027-09-30
+TO-11,UAS Cybersecurity & RMF Engineer,176,Design,2027-01-01,2027-05-30
+TO-11,UAS Cybersecurity & RMF Engineer,144,Integration & Test,2027-05-03,2027-09-30
+TO-11,UAS Flight Test & Telemetry Engineer,176,Design,2027-01-01,2027-05-30
+TO-11,UAS Flight Test & Telemetry Engineer,144,Integration & Test,2027-05-03,2027-09-30
+TO-11,Autonomy & Mission Planning Engineer,128,Design,2027-01-01,2027-05-30
+TO-11,Autonomy & Mission Planning Engineer,112,Integration & Test,2027-05-03,2027-09-30
+TO-11,Autonomy Program Manager,104,Design,2027-01-01,2027-05-30
+TO-11,Autonomy Program Manager,96,Integration & Test,2027-05-03,2027-09-30
+TO-12,Field Service & Logistics Specialist,480,Design,2027-03-01,2027-06-26
+TO-12,Field Service & Logistics Specialist,400,Integration & Test,2027-06-04,2027-09-30
+TO-12,Autonomy Program Manager,216,Design,2027-03-01,2027-06-26
+TO-12,Autonomy Program Manager,184,Integration & Test,2027-06-04,2027-09-30
+TO-12,Flight Test Director,176,Design,2027-03-01,2027-06-26
+TO-12,Flight Test Director,144,Integration & Test,2027-06-04,2027-09-30
+TO-12,GCS & Human-Machine Teaming Engineer,240,Design,2027-03-01,2027-06-26
+TO-12,GCS & Human-Machine Teaming Engineer,200,Integration & Test,2027-06-04,2027-09-30
+TO-12,Edge MLOps & DevSecOps Engineer,216,Design,2027-03-01,2027-06-26
+TO-12,Edge MLOps & DevSecOps Engineer,184,Integration & Test,2027-06-04,2027-09-30
+TO-12,Avionics & Low-SWaP-C Hardware Engineer,192,Design,2027-03-01,2027-06-26
+TO-12,Avionics & Low-SWaP-C Hardware Engineer,168,Integration & Test,2027-06-04,2027-09-30
+TO-12,Airworthiness & Flight Safety Engineer,152,Design,2027-03-01,2027-06-26
+TO-12,Airworthiness & Flight Safety Engineer,128,Integration & Test,2027-06-04,2027-09-30
+TO-12,Chief UAS Systems Architect,128,Design,2027-03-01,2027-06-26
+TO-12,Chief UAS Systems Architect,112,Integration & Test,2027-06-04,2027-09-30
+TO-12,UAS Cybersecurity & RMF Engineer,128,Design,2027-03-01,2027-06-26
+TO-12,UAS Cybersecurity & RMF Engineer,112,Integration & Test,2027-06-04,2027-09-30

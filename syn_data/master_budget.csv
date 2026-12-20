@@ -1,0 +1,133 @@
+task_order_id,cost_type,labor_category,hours,rate,amount
+TO-01,labor,Airworthiness & Flight Safety Engineer,160,172.00,27520.00
+TO-01,labor,Autonomy & Mission Planning Engineer,240,174.50,41880.00
+TO-01,labor,Autonomy Program Manager,960,185.00,177600.00
+TO-01,labor,Avionics & Low-SWaP-C Hardware Engineer,240,164.00,39360.00
+TO-01,labor,Chief UAS Systems Architect,640,210.00,134400.00
+TO-01,labor,Edge AI / ML Architect,320,205.00,65600.00
+TO-01,labor,Edge MLOps & DevSecOps Engineer,280,160.00,44800.00
+TO-01,labor,Field Service & Logistics Specialist,160,124.50,19920.00
+TO-01,labor,UAS Cybersecurity & RMF Engineer,200,158.00,31600.00
+TO-02,labor,Airworthiness & Flight Safety Engineer,960,172.00,165120.00
+TO-02,labor,Autonomy Program Manager,320,185.00,59200.00
+TO-02,labor,Avionics & Low-SWaP-C Hardware Engineer,360,164.00,59040.00
+TO-02,labor,Chief UAS Systems Architect,480,210.00,100800.00
+TO-02,labor,Flight Test Director,320,192.00,61440.00
+TO-02,labor,GNC & Flight Controls Engineer,440,176.00,77440.00
+TO-02,labor,HIL / SIL Simulation Engineer,240,152.50,36600.00
+TO-02,labor,UAS Cybersecurity & RMF Engineer,200,158.00,31600.00
+TO-02,labor,UAS Flight Test & Telemetry Engineer,280,148.00,41440.00
+TO-03,labor,Autonomy Program Manager,160,185.00,29600.00
+TO-03,labor,Avionics & Low-SWaP-C Hardware Engineer,320,164.00,52480.00
+TO-03,labor,Chief UAS Systems Architect,200,210.00,42000.00
+TO-03,labor,Edge AI / ML Architect,880,205.00,180400.00
+TO-03,labor,Edge MLOps & DevSecOps Engineer,400,160.00,64000.00
+TO-03,labor,Embedded Computer Vision Engineer,960,178.50,171360.00
+TO-03,labor,HIL / SIL Simulation Engineer,360,152.50,54900.00
+TO-03,labor,Sensor Fusion & Payload Engineer,720,168.00,120960.00
+TO-03,labor,TensorRT & Edge Optimization Engineer,840,182.00,152880.00
+TO-04,labor,Airworthiness & Flight Safety Engineer,320,172.00,55040.00
+TO-04,labor,Autonomy Program Manager,160,185.00,29600.00
+TO-04,labor,Avionics & Low-SWaP-C Hardware Engineer,920,164.00,150880.00
+TO-04,labor,Embedded Computer Vision Engineer,760,178.50,135660.00
+TO-04,labor,GNC & Flight Controls Engineer,680,176.00,119680.00
+TO-04,labor,HIL / SIL Simulation Engineer,400,152.50,61000.00
+TO-04,labor,Sensor Fusion & Payload Engineer,840,168.00,141120.00
+TO-04,labor,TensorRT & Edge Optimization Engineer,520,182.00,94640.00
+TO-04,labor,UAS Flight Test & Telemetry Engineer,240,148.00,35520.00
+TO-05,labor,Airworthiness & Flight Safety Engineer,360,172.00,61920.00
+TO-05,labor,Autonomy & Mission Planning Engineer,960,174.50,167520.00
+TO-05,labor,Autonomy Program Manager,200,185.00,37000.00
+TO-05,labor,Chief UAS Systems Architect,400,210.00,84000.00
+TO-05,labor,Edge AI / ML Architect,360,205.00,73800.00
+TO-05,labor,GNC & Flight Controls Engineer,920,176.00,161920.00
+TO-05,labor,HIL / SIL Simulation Engineer,560,152.50,85400.00
+TO-05,labor,Sensor Fusion & Payload Engineer,320,168.00,53760.00
+TO-05,labor,UAS Flight Test & Telemetry Engineer,320,148.00,47360.00
+TO-06,labor,Airworthiness & Flight Safety Engineer,680,172.00,116960.00
+TO-06,labor,Autonomy & Mission Planning Engineer,880,174.50,153560.00
+TO-06,labor,Autonomy Program Manager,160,185.00,29600.00
+TO-06,labor,Chief UAS Systems Architect,280,210.00,58800.00
+TO-06,labor,GCS & Human-Machine Teaming Engineer,480,156.00,74880.00
+TO-06,labor,GNC & Flight Controls Engineer,640,176.00,112640.00
+TO-06,labor,HIL / SIL Simulation Engineer,600,152.50,91500.00
+TO-06,labor,Tactical Datalinks & RF Engineer,440,166.50,73260.00
+TO-06,labor,UAS Cybersecurity & RMF Engineer,240,158.00,37920.00
+TO-07,labor,Airworthiness & Flight Safety Engineer,200,172.00,34400.00
+TO-07,labor,Autonomy Program Manager,160,185.00,29600.00
+TO-07,labor,Avionics & Low-SWaP-C Hardware Engineer,480,164.00,78720.00
+TO-07,labor,Chief UAS Systems Architect,320,210.00,67200.00
+TO-07,labor,Edge MLOps & DevSecOps Engineer,360,160.00,57600.00
+TO-07,labor,GCS & Human-Machine Teaming Engineer,280,156.00,43680.00
+TO-07,labor,Tactical Datalinks & RF Engineer,960,166.50,159840.00
+TO-07,labor,UAS Cybersecurity & RMF Engineer,920,158.00,145360.00
+TO-07,labor,UAS Flight Test & Telemetry Engineer,240,148.00,35520.00
+TO-08,labor,Autonomy Program Manager,160,185.00,29600.00
+TO-08,labor,Edge AI / ML Architect,360,205.00,73800.00
+TO-08,labor,Edge MLOps & DevSecOps Engineer,680,160.00,108800.00
+TO-08,labor,GCS & Human-Machine Teaming Engineer,280,156.00,43680.00
+TO-08,labor,HIL / SIL Simulation Engineer,240,152.50,36600.00
+TO-08,labor,Sensor Fusion & Payload Engineer,320,168.00,53760.00
+TO-08,labor,Tactical Datalinks & RF Engineer,640,166.50,106560.00
+TO-08,labor,TensorRT & Edge Optimization Engineer,440,182.00,80080.00
+TO-08,labor,UAS Cybersecurity & RMF Engineer,720,158.00,113760.00
+TO-09,labor,Autonomy & Mission Planning Engineer,360,174.50,62820.00
+TO-09,labor,Autonomy Program Manager,160,185.00,29600.00
+TO-09,labor,Avionics & Low-SWaP-C Hardware Engineer,640,164.00,104960.00
+TO-09,labor,Edge MLOps & DevSecOps Engineer,520,160.00,83200.00
+TO-09,labor,Embedded Computer Vision Engineer,440,178.50,78540.00
+TO-09,labor,GNC & Flight Controls Engineer,560,176.00,98560.00
+TO-09,labor,HIL / SIL Simulation Engineer,960,152.50,146400.00
+TO-09,labor,Sensor Fusion & Payload Engineer,400,168.00,67200.00
+TO-09,labor,UAS Flight Test & Telemetry Engineer,320,148.00,47360.00
+TO-10,labor,Airworthiness & Flight Safety Engineer,560,172.00,96320.00
+TO-10,labor,Autonomy & Mission Planning Engineer,440,174.50,76780.00
+TO-10,labor,Autonomy Program Manager,240,185.00,44400.00
+TO-10,labor,Field Service & Logistics Specialist,520,124.50,64740.00
+TO-10,labor,Flight Test Director,840,192.00,161280.00
+TO-10,labor,GNC & Flight Controls Engineer,480,176.00,84480.00
+TO-10,labor,Sensor Fusion & Payload Engineer,400,168.00,67200.00
+TO-10,labor,Tactical Datalinks & RF Engineer,360,166.50,59940.00
+TO-10,labor,UAS Flight Test & Telemetry Engineer,960,148.00,142080.00
+TO-11,labor,Autonomy & Mission Planning Engineer,240,174.50,41880.00
+TO-11,labor,Autonomy Program Manager,200,185.00,37000.00
+TO-11,labor,Edge AI / ML Architect,400,205.00,82000.00
+TO-11,labor,Edge MLOps & DevSecOps Engineer,840,160.00,134400.00
+TO-11,labor,Field Service & Logistics Specialist,760,124.50,94620.00
+TO-11,labor,GCS & Human-Machine Teaming Engineer,880,156.00,137280.00
+TO-11,labor,TensorRT & Edge Optimization Engineer,360,182.00,65520.00
+TO-11,labor,UAS Cybersecurity & RMF Engineer,320,158.00,50560.00
+TO-11,labor,UAS Flight Test & Telemetry Engineer,320,148.00,47360.00
+TO-12,labor,Airworthiness & Flight Safety Engineer,280,172.00,48160.00
+TO-12,labor,Autonomy Program Manager,400,185.00,74000.00
+TO-12,labor,Avionics & Low-SWaP-C Hardware Engineer,360,164.00,59040.00
+TO-12,labor,Chief UAS Systems Architect,240,210.00,50400.00
+TO-12,labor,Edge MLOps & DevSecOps Engineer,400,160.00,64000.00
+TO-12,labor,Field Service & Logistics Specialist,880,124.50,109560.00
+TO-12,labor,Flight Test Director,320,192.00,61440.00
+TO-12,labor,GCS & Human-Machine Teaming Engineer,440,156.00,68640.00
+TO-12,labor,UAS Cybersecurity & RMF Engineer,240,158.00,37920.00
+TO-01,odc,,,,24500.00
+TO-01,travel,,,,12400.00
+TO-02,odc,,,,18200.00
+TO-02,travel,,,,15600.00
+TO-03,odc,,,,94000.00
+TO-03,travel,,,,8200.00
+TO-04,odc,,,,112500.00
+TO-04,travel,,,,9800.00
+TO-05,odc,,,,38400.00
+TO-05,travel,,,,14200.00
+TO-06,odc,,,,31600.00
+TO-06,travel,,,,11800.00
+TO-07,odc,,,,76800.00
+TO-07,travel,,,,10500.00
+TO-08,odc,,,,28900.00
+TO-08,travel,,,,7400.00
+TO-09,odc,,,,134000.00
+TO-09,travel,,,,9100.00
+TO-10,odc,,,,158000.00
+TO-10,travel,,,,42600.00
+TO-11,odc,,,,46200.00
+TO-11,travel,,,,21400.00
+TO-12,odc,,,,64500.00
+TO-12,travel,,,,18900.00

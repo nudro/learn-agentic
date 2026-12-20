@@ -754,6 +754,196 @@
     padding: 24px;
     border-left: 2px solid var(--void-navy);
   }
+
+  /* DATA TAB (SIMPLE EDA) */
+  .data-status {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    background: var(--void-navy);
+    color: #e2e8f0;
+    border: 1px solid var(--hairline-dark);
+    border-left: 4px solid var(--amber);
+    font-family: var(--mono);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .data-status.ok { border-left-color: var(--cyan); }
+  .data-status.error { border-left-color: var(--crimson); }
+  .data-status code { background: #141e28; padding: 1px 5px; color: var(--cyan-bright); }
+  .data-status .btn-sharp-outline { padding: 4px 10px; font-size: 11px; }
+  .kpi-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .table-scroll { width: 100%; overflow-x: auto; }
+  .table-scroll table.clean-table { margin-top: 0; }
+  table.clean-table td.num, table.clean-table th.num { text-align: right; font-family: var(--mono); }
+  table.clean-table td.nowrap { white-space: nowrap; }
+  .sub-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 16px 0 8px;
+  }
+  .chart-card { margin-bottom: 0; }
+  .chart-card h4 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--void-navy); }
+  .chart-card .section-desc { margin-bottom: 12px; }
+  .chart-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .chart-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 170px 1fr 90px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .bar-label { font-family: var(--mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { height: 14px; background: var(--off-white); border: 1px solid var(--hairline-light); display: flex; }
+  .bar-seg { height: 100%; }
+  .bar-val { font-family: var(--mono); font-size: 11px; text-align: right; }
+  .seg-navy { background: var(--void-navy); }
+  .seg-cyan { background: var(--cyan); }
+  .seg-amber { background: var(--amber); }
+  .heat-grid {
+    display: grid;
+    grid-template-columns: 34px repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .heat-cell {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    border: 1px solid var(--hairline-light);
+  }
+  .heat-axis { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 10.5px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hairline-light);
+    font-size: 12.5px;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-detail { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+
+  /* AGENT PICKER CARDS */
+  .agent-card {
+    border: 1px solid var(--hairline-light);
+    border-top: 3px solid var(--void-navy);
+    background: var(--white);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .agent-card:hover { border-color: var(--void-navy); }
+  .agent-card.active {
+    border: 2px solid var(--pure-black);
+    border-top: 3px solid var(--cyan);
+    background: #eef6f7;
+  }
+  .agent-card h4 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--void-navy); }
+  .agent-tagline { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+  .agent-sec-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .agent-sec p { margin: 0; font-size: 12.5px; line-height: 1.45; }
+  .agent-files { display: flex; flex-wrap: wrap; gap: 4px; }
+  .agent-files .tag-chip { text-transform: none; }
+  .agent-live {
+    margin-top: auto;
+    padding: 9px 11px;
+    background: var(--void-navy);
+    color: #e2e8f0;
+    border: 1px solid var(--hairline-dark);
+    font-family: var(--mono);
+    font-size: 11px;
+    min-height: 38px;
+  }
+  .agent-live strong { color: var(--cyan-bright); }
+  .agent-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* RECIPE BOOK — ANIMATED PATTERN EXPLORER */
+  .pattern-tile {
+    border: 1px solid var(--hairline-light);
+    border-top: 3px solid var(--void-navy);
+    background: var(--white);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .pattern-tile.cyan-top { border-top-color: var(--cyan); }
+  .pattern-tile.red-top { border-top-color: var(--crimson); }
+  .pattern-tile.active { border-color: var(--pure-black); background: #eef6f7; }
+  .pattern-tile h4 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.015em; }
+  .pattern-tile p { margin: 0; font-size: 12px; color: var(--text-muted); }
+  .pattern-svg { width: 100%; height: 120px; display: block; }
+  .pattern-actions { display: flex; gap: 6px; margin-top: auto; }
+  .pattern-actions button { padding: 6px 10px; font-size: 11px; }
+  .pattern-detail {
+    margin-top: 16px;
+    border: 2px solid var(--pure-black);
+    background: var(--white);
+    padding: 18px;
+  }
+  .pattern-detail-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .pattern-detail-grid { grid-template-columns: 1fr; } }
+  .pattern-detail-svg { width: 100%; height: 250px; display: block; }
+  .pstep {
+    border: 1px solid var(--hairline-light);
+    border-left: 4px solid var(--hairline-light);
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .pstep:hover { border-color: var(--void-navy); }
+  .pstep.active { border-color: var(--cyan); border-left-color: var(--cyan); background: #eefbfc; }
+  .pstep strong { font-size: 13px; }
+  .pstep p { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
+  .pstep-progress { height: 3px; background: var(--off-white); margin-top: 7px; }
+  .pstep-progress i { display: block; height: 100%; width: 0; background: var(--cyan); }
+  .ask-box {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-left: 4px solid var(--cyan);
+    background: #eefbfc;
+    font-size: 12.5px;
+    color: #083344;
+  }
 </style>
 </head>
 <body>
@@ -774,6 +964,7 @@
       <button class="main-tab-btn active" data-tab="sandbox" type="button">1. Workflow Sandbox</button>
       <button class="main-tab-btn" data-tab="glossary" type="button">2. Animated Glossary</button>
       <button class="main-tab-btn" data-tab="recipes" type="button">3. Recipe Book</button>
+      <button class="main-tab-btn" data-tab="data" type="button">4. Data</button>
     </nav>
   </div>
 </header>
@@ -790,7 +981,7 @@
       <div class="hero-left">
         <div class="hero-kicker">Agentic AI Training</div>
         <h2 class="hero-title">Keystone Flow</h2>
-        <p class="hero-subtitle">Build a no-code PMO workflow, verify deterministic math ($96,950 exact rollup), and explore the 10-entity enterprise ontology.</p>
+        <p class="hero-subtitle">Build a no-code PMO workflow, verify deterministic math (<span id="heroRollup">loading ./syn_data</span>), and explore the 10-entity enterprise ontology.</p>
         <button id="heroStartBtn" class="btn-black" type="button">Start Workflow</button>
       </div>
       <div class="hero-right" aria-label="Isometric architecture wireframe diagram">
@@ -880,25 +1071,25 @@
               <rect width="175" height="75" />
               <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Action</text>
               <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: action_id</text>
-              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">risks_actions.csv</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">risks_actions.json</text>
             </g>
             <g class="onto-node" data-entity="Milestone" transform="translate(260,25)">
               <rect width="180" height="75" />
               <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Milestone</text>
-              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: task_order_id</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: milestone_id</text>
               <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">schedule.json</text>
             </g>
             <g class="onto-node" data-entity="TrackedItem" transform="translate(475,25)">
               <rect width="180" height="75" />
               <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">TrackedItem</text>
               <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: item_id</text>
-              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">tracked_items.csv</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">tracked_items.json</text>
             </g>
             <g class="onto-node" data-entity="Contract" transform="translate(705,25)">
               <rect width="185" height="75" />
               <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Contract</text>
               <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: contract_number</text>
-              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">pws_template.pdf</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">synthetic_pws.md</text>
             </g>
             <g class="onto-node" data-entity="LaborCategory" transform="translate(130,160)">
               <rect width="175" height="75" />
@@ -910,13 +1101,13 @@
               <rect width="180" height="75" />
               <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">TaskOrder</text>
               <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: task_order_id</text>
-              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">task_orders.csv</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">task_orders.json</text>
             </g>
             <g class="onto-node" data-entity="Deliverable" transform="translate(615,160)">
               <rect width="185" height="75" />
               <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Deliverable</text>
               <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: deliverable_name</text>
-              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">tracked_items.csv</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">tracked_items.json</text>
             </g>
             <g class="onto-node" data-entity="StaffingAssignment" transform="translate(130,280)">
               <rect width="180" height="75" />
@@ -934,7 +1125,7 @@
               <rect width="185" height="75" />
               <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Risk</text>
               <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: risk_id</text>
-              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">risks_actions.csv</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">risks_actions.json</text>
             </g>
           </svg>
         </div>
@@ -943,6 +1134,100 @@
           <span class="mono" style="color:#94a3b8;">SYNTHETIC_KEYSTONE_GRAPH</span>
         </div>
       </div>
+    </div>
+
+    <!-- AGENT PICKER -->
+    <div id="agentPicker" class="section-card">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">Choose Your Agent <span class="tag-chip tag-dark" style="margin-left:8px;">3 AGENTS</span></h3>
+          <p class="section-desc">Explore what each agent does, the data it connects to, and what it delivers. Selecting a card pre-configures Phase 1.</p>
+        </div>
+      </div>
+      <div class="grid-3" id="agentCards">
+        <div class="agent-card active" data-preset="budget" role="button" tabindex="0">
+          <span class="tag-chip tag-dark" style="align-self:flex-start;">AGENT 01 &bull; FINANCE</span>
+          <h4>Weekly Budget Check</h4>
+          <p class="agent-tagline">Is the program on budget, down to the dollar?</p>
+          <div class="agent-sec">
+            <div class="agent-sec-label">What it does</div>
+            <p>Recomputes the program's total cost from the ground up using verified code (the AI never guesses the math), then checks every Task Order against its approved budget cap to catch any drift greater than &plusmn;5%.</p>
+          </div>
+          <div class="agent-sec">
+            <div class="agent-sec-label">Data it connects to</div>
+            <div class="agent-files">
+              <span class="tag-chip tag-cyan">labor_rates.csv</span>
+              <span class="tag-chip tag-cyan">staffing_plan.csv</span>
+              <span class="tag-chip tag-cyan">master_budget.csv</span>
+              <span class="tag-chip tag-cyan">risks_actions.json</span>
+              <span class="tag-chip">task_orders.json</span>
+              <span class="tag-chip">schedule.json</span>
+            </div>
+          </div>
+          <div class="agent-sec">
+            <div class="agent-sec-label">Goal output</div>
+            <p>An executive budget brief: exact labor burn, total program cost (labor + ODC + travel), a Task Order variance table flagging anything outside &plusmn;5%, and a recommended next step for sign-off.</p>
+          </div>
+          <div class="agent-live" data-live="budget">Loading ./syn_data preview...</div>
+          <div class="agent-actions">
+            <button class="btn-sharp-outline agent-configure-btn" type="button">Configure in Phase 1</button>
+          </div>
+        </div>
+
+        <div class="agent-card" data-preset="risk" role="button" tabindex="0">
+          <span class="tag-chip tag-red" style="align-self:flex-start;">AGENT 02 &bull; GOVERNANCE</span>
+          <h4>Risk Escalation</h4>
+          <p class="agent-tagline">Which serious risks have nobody actively handling them?</p>
+          <div class="agent-sec">
+            <div class="agent-sec-label">What it does</div>
+            <p>Scans the risk register and action tracker, scores every open risk by likelihood &times; impact, and surfaces High-severity risks that are exposed &mdash; no active mitigation owner, or mitigation actions that are unstarted and past due.</p>
+          </div>
+          <div class="agent-sec">
+            <div class="agent-sec-label">Data it connects to</div>
+            <div class="agent-files">
+              <span class="tag-chip tag-cyan">risks_actions.json</span>
+              <span class="tag-chip">task_orders.json</span>
+              <span class="tag-chip">schedule.json</span>
+            </div>
+          </div>
+          <div class="agent-sec">
+            <div class="agent-sec-label">Goal output</div>
+            <p>A prioritized escalation brief: the exact High-severity risks needing leadership attention, who owns (or is missing from) each mitigation, how many actions are overdue, and which risks to assign first.</p>
+          </div>
+          <div class="agent-live" data-live="risk">Loading ./syn_data preview...</div>
+          <div class="agent-actions">
+            <button class="btn-sharp-outline agent-configure-btn" type="button">Configure in Phase 1</button>
+          </div>
+        </div>
+
+        <div class="agent-card" data-preset="staffing" role="button" tabindex="0">
+          <span class="tag-chip tag-cyan" style="align-self:flex-start;">AGENT 03 &bull; WORKFORCE</span>
+          <h4>Staffing Audit</h4>
+          <p class="agent-tagline">Does every Task Order have enough people for its schedule?</p>
+          <div class="agent-sec">
+            <div class="agent-sec-label">What it does</div>
+            <p>Converts planned hours into full-time equivalents (FTEs) over each Task Order's period of performance and flags any Task Order staffed well below the program median.</p>
+          </div>
+          <div class="agent-sec">
+            <div class="agent-sec-label">Data it connects to</div>
+            <div class="agent-files">
+              <span class="tag-chip tag-cyan">labor_rates.csv</span>
+              <span class="tag-chip tag-cyan">staffing_plan.csv</span>
+              <span class="tag-chip">task_orders.json</span>
+              <span class="tag-chip">schedule.json</span>
+            </div>
+          </div>
+          <div class="agent-sec">
+            <div class="agent-sec-label">Goal output</div>
+            <p>A staffing health brief: total planned hours, exact labor cost, an FTE-by-Task-Order breakdown, and a clear callout of under-staffed Task Orders to rebalance before they slip.</p>
+          </div>
+          <div class="agent-live" data-live="staffing">Loading ./syn_data preview...</div>
+          <div class="agent-actions">
+            <button class="btn-sharp-outline agent-configure-btn" type="button">Configure in Phase 1</button>
+          </div>
+        </div>
+      </div>
+      <p class="mono" style="margin:12px 0 0;font-size:11px;color:var(--text-muted);">Cyan chips = toggleable sources in Step 1 &bull; Gray chips = always-on reference tables.</p>
     </div>
 
     <!-- PHASE 1: NO-CODE WORKFLOW BUILDER -->
@@ -1005,7 +1290,9 @@
             <strong style="font-size:13.5px;">Gather Data</strong>
             <label class="check-row"><input type="checkbox" id="chkLabor" checked /> <span class="mono">labor_rates.csv</span></label>
             <label class="check-row"><input type="checkbox" id="chkStaffing" checked /> <span class="mono">staffing_plan.csv</span></label>
-            <label class="check-row"><input type="checkbox" id="chkRisks" checked /> <span class="mono">risks_actions.csv</span></label>
+            <label class="check-row"><input type="checkbox" id="chkBudget" checked /> <span class="mono">master_budget.csv</span></label>
+            <label class="check-row"><input type="checkbox" id="chkRisks" checked /> <span class="mono">risks_actions.json</span></label>
+            <span class="mono" style="font-size:10.5px;color:var(--text-muted);">Always on: task_orders.json, schedule.json</span>
           </div>
           <div class="step-card locked">
             <span class="tag-chip tag-cyan">STEP 2 &bull; LOCKED</span>
@@ -1016,9 +1303,9 @@
             <span class="tag-chip tag-dark">STEP 3 &bull; SUBAGENT</span>
             <strong style="font-size:13.5px;">Review &amp; Escalate</strong>
             <select id="reviewFocus" style="padding:6px;border:1px solid var(--hairline-light);background:var(--off-white);width:100%;">
-              <option value="variance">Flag variance &gt; 5% vs cap</option>
-              <option value="risks">Escalate High risks w/o owner</option>
-              <option value="utilization">Spot under-staffed Task Orders</option>
+              <option value="variance">Flag variance &gt; 5% vs budget cap</option>
+              <option value="risks">Escalate High risks w/o active owner</option>
+              <option value="utilization">Spot under-staffed Task Orders (FTE)</option>
             </select>
             <label class="check-row"><input type="checkbox" id="chkStep3" checked /> Include Review Step</label>
           </div>
@@ -1031,13 +1318,19 @@
         </div>
       </div>
 
+      <div id="sandboxDataBar" class="data-status" style="margin-bottom:14px;">
+        <span id="sandboxDataText">DATA: loading ./syn_data ...</span>
+        <span class="btn-group">
+          <button id="sandboxRefreshBtn" class="btn-sharp-outline" type="button">Refresh Data</button>
+          <button id="sandboxViewDataBtn" class="btn-sharp-outline" type="button">Open Data Tab</button>
+        </span>
+      </div>
+
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid var(--hairline-light);">
-        <span id="summaryStatus" class="mono" style="font-size:12px;color:var(--text-muted);">READY: 3 CSV sources &bull; 4 steps (Math Locked)</span>
+        <span id="summaryStatus" class="mono" style="font-size:12px;color:var(--text-muted);">READY: 4 data sources &bull; 4 steps (Math Locked)</span>
         <div class="btn-group">
-          <div class="speed-group" role="group" aria-label="Streaming speed control">
-            <button type="button" class="speed-btn" data-speed="slow">Slow</button>
-            <button type="button" class="speed-btn active" data-speed="normal">Normal</button>
-            <button type="button" class="speed-btn" data-speed="fast">Fast</button>
+          <div class="speed-group" role="group" aria-label="Streaming speed">
+            <button type="button" class="speed-btn active" data-speed="slow">Slow</button>
           </div>
           <button id="kickOffBtn" class="btn-black" type="button">Kick Off Agent</button>
         </div>
@@ -1049,7 +1342,7 @@
       <div class="section-head">
         <div>
           <h3 class="section-title">Phase 2 — Live Execution &amp; Determinism Check</h3>
-          <p class="section-desc">Natural thinking pauses, variable-jitter token streaming, exact CSV Data Pulled table, and verified arithmetic.</p>
+          <p class="section-desc">Refreshes <code>./syn_data</code>, verifies SHA-256 fingerprints, then streams each step over the live files with code-verified arithmetic.</p>
         </div>
         <button id="resetWorkflowBtn" class="btn-sharp-outline" type="button">Reset &amp; Edit Workflow</button>
       </div>
@@ -1086,7 +1379,7 @@
       <div class="section-head">
         <div>
           <h3 class="section-title">Animated Agentic Glossary <span class="tag-chip tag-cyan" style="margin-left:8px;">BUBBLE-DOT LOOPS</span></h3>
-          <p class="section-desc">9 unique, non-linear animated geometries showing how data, state, tools, and guardrails flow inside an enterprise agent.</p>
+          <p class="section-desc">12 unique, non-linear animated geometries showing how data, state, tools, and guardrails flow inside an enterprise agent.</p>
         </div>
         <button id="glossaryToggleAllBtn" class="btn-black" type="button">Pause All</button>
       </div>
@@ -1361,6 +1654,116 @@
           <p>5-node semantic mini-graph where bidirectional bubble dots traverse typed edges linking contracts, rates, staffing, and budgets.</p>
         </div>
 
+        <!-- 10. MCP (Universal Plug / Standard Schema) -->
+        <div class="glossary-card" data-gcard="9">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-9" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-mcp-in" class="svg-track" d="M 66 78 L 118 78" />
+              <path id="gpath-mcp-1" class="svg-track-dash" d="M 202 78 Q 220 30, 236 30" />
+              <path id="gpath-mcp-2" class="svg-track-dash" d="M 202 78 Q 222 62, 236 62" />
+              <path id="gpath-mcp-3" class="svg-track-dash" d="M 202 78 Q 222 94, 236 94" />
+              <path id="gpath-mcp-4" class="svg-track-dash" d="M 202 78 Q 220 126, 236 126" />
+              <text class="svg-label" x="38" y="54" fill="#94a3b8">ANY AGENT</text>
+              <rect class="svg-node-box" x="10" y="62" width="56" height="32" /><text class="svg-label" x="38" y="81">AGENT</text>
+              <text class="svg-label" x="160" y="34" fill="#94a3b8">UNIVERSAL PLUG</text>
+              <rect class="mcp-hub svg-node-box active-lit" x="118" y="42" width="84" height="72" />
+              <text class="svg-label" x="160" y="66" fill="#24d0db" style="font-size:12px;">MCP</text>
+              <text class="svg-label" x="160" y="82" fill="#cbd5e1">ONE SCHEMA</text>
+              <text class="svg-label" x="160" y="94" fill="#cbd5e1">FOR EVERY TOOL</text>
+              <text class="svg-label" x="160" y="106" fill="#64748b">JSON-RPC 2.0</text>
+              <rect id="mcp-srv-1" class="svg-node-box" x="236" y="18" width="74" height="24" /><text class="svg-label" x="273" y="33">GITHUB</text>
+              <rect id="mcp-srv-2" class="svg-node-box" x="236" y="50" width="74" height="24" /><text class="svg-label" x="273" y="65">DATABASE</text>
+              <rect id="mcp-srv-3" class="svg-node-box" x="236" y="82" width="74" height="24" /><text class="svg-label" x="273" y="97">FILES</text>
+              <rect id="mcp-srv-4" class="svg-node-box" x="236" y="114" width="74" height="24" /><text class="svg-label" x="273" y="129">CALENDAR</text>
+              <text class="svg-label" x="273" y="152" fill="#64748b">MCP SERVERS</text>
+              <rect x="10" y="150" width="196" height="30" fill="#000000" stroke="#2c3844" stroke-width="1" />
+              <text class="svg-label" x="18" y="162" fill="#64748b" style="text-anchor:start;">WIRE MESSAGE</text>
+              <text id="mcpMsg" class="svg-label" x="18" y="174" fill="#24d0db" style="text-anchor:start;">→ tools/list  (what can you do?)</text>
+              <circle class="gdot" data-path="gpath-mcp-in" data-offset="0" data-speed="0.0004" data-yoyo="1" r="4.5" fill="#24d0db" filter="url(#glow-c-9)" />
+              <circle class="gdot" data-path="gpath-mcp-1" data-offset="0" data-speed="0.00034" data-yoyo="1" data-lit="mcp-srv-1" r="4" fill="#24d0db" filter="url(#glow-c-9)" />
+              <circle class="gdot" data-path="gpath-mcp-2" data-offset="0.5" data-speed="0.0003" data-yoyo="1" data-lit="mcp-srv-2" r="4" fill="#f59e0b" filter="url(#glow-c-9)" />
+              <circle class="gdot" data-path="gpath-mcp-3" data-offset="1" data-speed="0.00032" data-yoyo="1" data-lit="mcp-srv-3" r="4" fill="#24d0db" filter="url(#glow-c-9)" />
+              <circle class="gdot" data-path="gpath-mcp-4" data-offset="1.5" data-speed="0.00028" data-yoyo="1" data-lit="mcp-srv-4" r="4" fill="#f59e0b" filter="url(#glow-c-9)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>MCP (Model Context Protocol)</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="9" type="button">Pause</button>
+          </div>
+          <p>A "USB-C port for AI": one standard schema lets any agent discover a tool (<code>tools/list</code>), call it with typed arguments (<code>tools/call</code>), and read back a structured result &mdash; no custom wiring per tool.</p>
+        </div>
+
+        <!-- 11. SHA-256 (Digital Fingerprint) -->
+        <div class="glossary-card" data-gcard="10">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-10" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-sha" class="svg-track" d="M 150 40 L 206 40 M 258 62 C 258 86, 160 78, 160 98" />
+              <rect class="svg-node-box" x="10" y="18" width="140" height="44" />
+              <text id="shaInputLabel" class="svg-label" x="18" y="32" fill="#64748b" style="text-anchor:start;">INPUT FILE &bull; ORIGINAL</text>
+              <text class="svg-label" x="18" y="50" style="text-anchor:start;font-size:10px;">amount = $9,516,58<tspan id="shaInputDigit" fill="#24d0db">0</tspan></text>
+              <rect id="shaBlender" class="svg-node-box active-lit" x="206" y="18" width="104" height="44" />
+              <text class="svg-label" x="258" y="37" fill="#24d0db" style="font-size:10px;">SHA-256</text>
+              <text class="svg-label" x="258" y="51" fill="#94a3b8">FINGERPRINT MAKER</text>
+              <rect class="svg-node-box" x="10" y="98" width="300" height="48" />
+              <text class="svg-label" x="18" y="111" fill="#64748b" style="text-anchor:start;">FINGERPRINT (64 HEX CHARACTERS)</text>
+              <text id="shaHash1" class="svg-label" x="160" y="125" fill="#24d0db" style="font-size:9px;">6c43344919e3d96effa85f79711e5c46</text>
+              <text id="shaHash2" class="svg-label" x="160" y="138" fill="#24d0db" style="font-size:9px;">16192de6360a0518e3bcc3b4f652a56d</text>
+              <text id="shaStatus" class="svg-label" x="160" y="168" fill="#24d0db">&#10003; FINGERPRINT MATCHES THE MANIFEST</text>
+              <circle id="shaDot" class="gdot" data-path="gpath-sha" data-offset="0" data-speed="0.00045" r="4.5" fill="#24d0db" filter="url(#glow-c-10)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>SHA-256 (Digital Fingerprint)</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="10" type="button">Pause</button>
+          </div>
+          <p>Like a fingerprint for a file: the same contents always give the same 64-character code, but change even one digit and the code changes almost completely &mdash; so any edit is caught instantly.</p>
+        </div>
+
+        <!-- 12. Multi-Agent Architecture (Planner + Parallel Specialists) -->
+        <div class="glossary-card" data-gcard="11">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-11" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <rect x="132" y="14" width="134" height="164" fill="rgba(24,203,212,0.04)" stroke="#24d0db" stroke-width="1" stroke-dasharray="5 4" opacity="0.6" />
+              <text class="svg-label" x="199" y="25" fill="#24d0db">HARNESS (TOOLS + GUARDRAILS)</text>
+              <path id="gpath-ma-in" class="svg-track" d="M 29 95 L 138 95" />
+              <path id="gpath-ma-1" class="svg-track" d="M 180 95 Q 188 48, 202 48 L 256 48 Q 262 48, 270 90" />
+              <path id="gpath-ma-2" class="svg-track" d="M 180 95 L 270 95" />
+              <path id="gpath-ma-3" class="svg-track" d="M 180 95 Q 188 142, 202 142 L 256 142 Q 262 142, 270 100" />
+              <rect class="svg-node-box" x="8" y="83" width="42" height="24" /><text class="svg-label" x="29" y="98">DATA</text>
+              <rect id="ma-ont" class="svg-node-box" x="60" y="83" width="62" height="24" /><text class="svg-label" x="91" y="98">ONTOLOGY</text>
+              <circle class="svg-node-circle active-lit" cx="158" cy="95" r="22" />
+              <text class="svg-label" x="158" y="93" fill="#24d0db">PLANNER</text>
+              <text class="svg-label" x="158" y="103" fill="#64748b">MODEL</text>
+              <rect id="ma-w1" class="svg-node-box" x="202" y="36" width="54" height="24" /><text class="svg-label" x="229" y="51">BUDGET</text>
+              <rect id="ma-w2" class="svg-node-box" x="202" y="83" width="54" height="24" /><text class="svg-label" x="229" y="98">RISK</text>
+              <rect id="ma-w3" class="svg-node-box" x="202" y="130" width="54" height="24" /><text class="svg-label" x="229" y="145">STAFFING</text>
+              <text class="svg-label" x="229" y="168" fill="#64748b">SPECIALIST SUB-AGENTS</text>
+              <rect class="svg-node-box active-lit" x="270" y="70" width="46" height="50" />
+              <text class="svg-label" x="293" y="88" fill="#24d0db">VERIFIED</text>
+              <text class="svg-label" x="293" y="99" fill="#24d0db">BRIEF</text>
+              <text class="svg-label" x="293" y="112" fill="#f59e0b">+ HITL &#10003;</text>
+              <circle class="gdot" data-path="gpath-ma-in" data-offset="0" data-speed="0.00026" data-lit="ma-ont" data-lit-min="0.25" data-lit-max="0.75" r="4.5" fill="#f59e0b" filter="url(#glow-c-11)" />
+              <circle class="gdot" data-path="gpath-ma-1" data-offset="0" data-speed="0.00024" data-lit="ma-w1" data-lit-min="0.25" data-lit-max="0.75" r="4" fill="#24d0db" filter="url(#glow-c-11)" />
+              <circle class="gdot" data-path="gpath-ma-2" data-offset="0.33" data-speed="0.00024" data-lit="ma-w2" data-lit-min="0.3" data-lit-max="0.7" r="4" fill="#24d0db" filter="url(#glow-c-11)" />
+              <circle class="gdot" data-path="gpath-ma-3" data-offset="0.66" data-speed="0.00024" data-lit="ma-w3" data-lit-min="0.25" data-lit-max="0.75" r="4" fill="#24d0db" filter="url(#glow-c-11)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Multi-Agent Architecture</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="11" type="button">Pause</button>
+          </div>
+          <p>Data is grounded by the Ontology, a Planner model splits the goal into tasks, and the Harness runs specialist sub-agents in parallel. Their checked results merge into a Verified Brief a human approves.</p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1481,36 +1884,89 @@ resp = client.messages.create(
         <div class="code-wrap">
           <button class="copy-btn" data-copy="codeOpenAI" type="button">Copy</button>
           <pre class="code-block" id="codeOpenAI">1. Trigger: Weekly Schedule (Mondays 8:00 AM) or File Updated
-2. Read: labor_rates.csv + staffing_plan.csv + risks_actions.csv
+2. Read: labor_rates.csv + staffing_plan.csv + master_budget.csv + risks_actions.json
 3. Deterministic Node: Compute Total Burn = SUM(hours * rate)
 4. Approval Gate: Pause for PMO Lead sign-off before sending brief</pre>
         </div>
       </div>
     </div>
 
+    <div class="section-card" id="patternExplorer">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">4 Reusable Executive Patterns <span class="tag-chip tag-cyan" style="margin-left:8px;">ANIMATED &bull; DRILL DOWN</span></h3>
+          <p class="section-desc">Watch each pattern in motion. Pause any card, or drill down for a guided 3-step tour of how it works and why it matters.</p>
+        </div>
+        <button id="patternPauseAllBtn" class="btn-sharp-outline" type="button">Pause All</button>
+      </div>
+      <div class="grid-4" id="patternGrid"></div>
+      <div id="patternDetail" class="pattern-detail hidden"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB 4: DATA (SIMPLE EDA OVER ./syn_data)                  -->
+  <!-- ========================================================= -->
+  <section id="panelData" class="hidden">
     <div class="section-card">
-      <h3 class="section-title" style="margin-bottom:14px;">4 Reusable Executive Patterns</h3>
-      <div class="grid-4">
-        <div class="kpi-card cyan-top">
-          <div class="kpi-label">Pattern 01</div>
-          <div style="font-weight:800;font-size:14px;margin-top:6px;">Coordinator + Fast Workers</div>
-          <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">High-reasoning planner delegates scoped tasks to fast worker steps.</p>
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">Data Explorer <span class="tag-chip tag-cyan" style="margin-left:8px;">./SYN_DATA &bull; SIMPLE EDA</span></h3>
+          <p class="section-desc">Live profile of the synthetic Keystone artifacts that feed the Workflow Sandbox. Regenerate the files, then refresh to re-run every check.</p>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Pattern 02</div>
-          <div style="font-weight:800;font-size:14px;margin-top:6px;">Deterministic Math Gate</div>
-          <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">Never trust prose arithmetic—route totals through verified code.</p>
+        <div class="btn-group">
+          <button id="dataRefreshBtn" class="btn-black" type="button">Refresh Data</button>
+          <button id="dataPickBtn" class="btn-sharp-outline" type="button">Load syn_data Folder</button>
+          <input id="dataFolderInput" type="file" webkitdirectory multiple class="hidden" />
         </div>
-        <div class="kpi-card cyan-top">
-          <div class="kpi-label">Pattern 03</div>
-          <div style="font-weight:800;font-size:14px;margin-top:6px;">MCP Tool Decoupling</div>
-          <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">Separate tools from the agent loop so permissions stay auditable.</p>
+      </div>
+      <div id="dataStatus" class="data-status">Loading ./syn_data ...</div>
+      <div id="dataKpis" class="grid-4"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">File Inventory &amp; Fingerprints</h3>
+          <p class="section-desc">Row counts, byte sizes, and SHA-256 hashes verified against <code>manifest.json</code>.</p>
         </div>
-        <div class="kpi-card red-top">
-          <div class="kpi-label">Pattern 04</div>
-          <div style="font-weight:800;font-size:14px;margin-top:6px;">Human Approval Gate</div>
-          <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">Pause before sending briefs or modifying upstream master files.</p>
+      </div>
+      <div class="table-scroll" id="dataInventory"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">Column Profiler</h3>
+          <p class="section-desc">Inferred type, completeness, cardinality, and range per column. JSON collections are flattened to one record per row.</p>
         </div>
+        <div class="btn-group" id="profileGroup"></div>
+      </div>
+      <div class="table-scroll" id="dataProfile"></div>
+      <div class="sub-label">Preview &mdash; first 8 rows</div>
+      <div class="table-scroll" id="dataPreview"></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="section-card chart-card">
+        <h4>Budget by Task Order</h4>
+        <p class="section-desc"><code>master_budget.csv</code> amount stacked by cost_type.</p>
+        <div id="chartBudget"></div>
+      </div>
+      <div class="section-card chart-card">
+        <h4>Planned Hours by Labor Category</h4>
+        <p class="section-desc"><code>staffing_plan.csv</code> hours, labelled with the <code>labor_rates.csv</code> rate.</p>
+        <div id="chartHours"></div>
+      </div>
+      <div class="section-card chart-card">
+        <h4>Risk Matrix (Likelihood &times; Impact)</h4>
+        <p class="section-desc"><code>risks_actions.json</code> risk counts. High &ge; 15, Medium 8&ndash;14, Low &le; 7.</p>
+        <div id="chartRisk"></div>
+      </div>
+      <div class="section-card chart-card">
+        <h4>Cross-File Integrity Checks</h4>
+        <p class="section-desc">Referential joins and reconciliations the agent relies on.</p>
+        <div id="dataChecks"></div>
       </div>
     </div>
   </section>
@@ -1553,68 +2009,518 @@ async function runAgentStep(payload) {
 (function () {
   "use strict";
 
-  // 1. SYNTHETIC KEYSTONE DATA (Exact total = $96,950 across 550 hrs)
-  var LABOR_RATES = [
-    { labor_category: "Senior Engineer", hourly_rate: 185 },
-    { labor_category: "Systems Architect", hourly_rate: 215 },
-    { labor_category: "PMO Analyst", hourly_rate: 130 },
-    { labor_category: "QA Specialist", hourly_rate: 145 }
+  // 1. ./syn_data LOADER — every Workflow Sandbox number is computed from these files at run time
+  var DATA_DIR = "syn_data/";
+  var DATA_FILES = [
+    { name: "labor_rates.csv", kind: "csv", required: true },
+    { name: "staffing_plan.csv", kind: "csv", required: true },
+    { name: "master_budget.csv", kind: "csv", required: true },
+    { name: "task_orders.json", kind: "json", required: true },
+    { name: "schedule.json", kind: "json", required: true },
+    { name: "risks_actions.json", kind: "json", required: true },
+    { name: "tracked_items.json", kind: "json", required: true },
+    { name: "manifest.json", kind: "json", required: false },
+    { name: "synthetic_pws.md", kind: "text", required: false }
   ];
+  var HIGH_RISK_SCORE = 15;
+  var MEDIUM_RISK_SCORE = 8;
+  var VARIANCE_THRESHOLD = 0.05;
+  var FTE_HOURS_PER_YEAR = 1880;
+  var UNDERSTAFF_RATIO = 0.75;
 
-  var STAFFING_PLAN = [
-    { task_order_id: "TO-1", labor_category: "Senior Engineer", hours: 160 },
-    { task_order_id: "TO-1", labor_category: "PMO Analyst", hours: 80 },
-    { task_order_id: "TO-2", labor_category: "Systems Architect", hours: 120 },
-    { task_order_id: "TO-3", labor_category: "QA Specialist", hours: 100 },
-    { task_order_id: "TO-4", labor_category: "Senior Engineer", hours: 90 }
-  ];
-
-  var RISKS_ACTIONS = [
-    { risk_id: "RSK-101", task_order_id: "TO-2", severity: "High", owner: "Unassigned", summary: "API schema freeze delayed 6 days" },
-    { risk_id: "RSK-102", task_order_id: "TO-1", severity: "Medium", owner: "J. Rivera", summary: "Subcontractor onboarding paperwork pending" },
-    { risk_id: "RSK-103", task_order_id: "TO-4", severity: "High", owner: "Unassigned", summary: "Security scan environment quota near cap" },
-    { risk_id: "RSK-104", task_order_id: "TO-3", severity: "Low", owner: "M. Chen", summary: "Slide template refresh requested" }
-  ];
+  var DATA = null;
+  var dataSource = null;
+  var pickedFiles = null;
+  var loadInFlight = null;
 
   var ENTITY_INFO = {
-    Action: { key: "action_id", file: "risks_actions.csv", desc: "Tracked follow-up task assigned to an owner role with due date and status." },
-    Milestone: { key: "task_order_id, title", file: "schedule.json", desc: "Scheduled span of work under a Task Order with start and end dates." },
-    TrackedItem: { key: "item_id", file: "tracked_items.csv", desc: "Numbered requirement from the PWS mapped to downstream Task Orders." },
-    Contract: { key: "contract_number", file: "pws_template.pdf", desc: "Top-level contract vehicle governing scope, period, and deliverables." },
+    Action: { key: "action_id", file: "risks_actions.json", desc: "Tracked follow-up task assigned to an owner role with due date and status." },
+    Milestone: { key: "milestone_id", file: "schedule.json", desc: "Scheduled span of work under a Task Order with start and end dates." },
+    TrackedItem: { key: "item_id", file: "tracked_items.json", desc: "Numbered requirement from the PWS mapped to downstream Task Orders." },
+    Contract: { key: "contract_number", file: "synthetic_pws.md", desc: "Top-level contract vehicle governing scope, period, and deliverables." },
     LaborCategory: { key: "labor_category", file: "labor_rates.csv", desc: "Approved role and hourly billing rate used for deterministic staffing math." },
-    TaskOrder: { key: "task_order_id", file: "task_orders.csv", desc: "Funded unit of work with its own budget, staffing, milestones, and risks." },
-    Deliverable: { key: "deliverable_name", file: "tracked_items.csv", desc: "Required artifact obligated by a tracked PWS item." },
+    TaskOrder: { key: "task_order_id", file: "task_orders.json", desc: "Funded unit of work with its own budget, staffing, milestones, and risks." },
+    Deliverable: { key: "deliverable_name", file: "tracked_items.json", desc: "Required artifact obligated by a tracked PWS item." },
     StaffingAssignment: { key: "task_order_id, labor_category", file: "staffing_plan.csv", desc: "Planned labor hours allocated to a specific Task Order and role." },
     BudgetLine: { key: "task_order_id, labor_category", file: "master_budget.csv", desc: "Computed cost line (hours × hourly_rate) rolled up in code." },
-    Risk: { key: "risk_id", file: "risks_actions.csv", desc: "Identified threat to a Task Order scored by severity and mitigation owner." }
+    Risk: { key: "risk_id", file: "risks_actions.json", desc: "Identified threat to a Task Order scored by likelihood × impact." }
   };
 
-  function computeExactBurn() {
-    var rateMap = {};
-    LABOR_RATES.forEach(function (r) { rateMap[r.labor_category] = r.hourly_rate; });
-    var total = 0;
-    var totalHours = 0;
-    STAFFING_PLAN.forEach(function (s) {
-      total += s.hours * (rateMap[s.labor_category] || 0);
-      totalHours += s.hours;
-    });
-    return { total: total, totalHours: totalHours };
+  function esc(v) {
+    return String(v === null || v === undefined ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function fmtUSD(n) {
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function fmtCents(c) { return fmtUSD(c / 100); }
+  function fmtRate(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fmtNum(n, digits) {
+    return n.toLocaleString("en-US", { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 });
+  }
+  function fmtPct(x) { return (x >= 0 ? "+" : "") + (x * 100).toFixed(2) + "%"; }
+  function fmtBytes(b) { return b < 1024 ? b + " B" : (b / 1024).toFixed(1) + " KB"; }
+  function toNum(v) {
+    if (typeof v === "number") return v;
+    if (v === null || v === undefined || String(v).trim() === "") return NaN;
+    return Number(String(v).replace(/[$,]/g, "").trim());
+  }
+  function toCents(dollars) { return Math.round(dollars * 100); }
+  function riskScore(r) {
+    var s = toNum(r.score);
+    return isFinite(s) ? s : toNum(r.likelihood) * toNum(r.impact);
+  }
+  function severityOf(score) {
+    return score >= HIGH_RISK_SCORE ? "High" : score >= MEDIUM_RISK_SCORE ? "Medium" : "Low";
+  }
+  function median(arr) {
+    if (!arr.length) return 0;
+    var s = arr.slice().sort(function (a, b) { return a - b; });
+    var m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  function daysBetween(a, b) {
+    return Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
   }
 
-  function fmtUSD(n) {
-    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  function parseCSV(text) {
+    var rows = [], row = [], field = "", inQuotes = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; }
+        } else { field += c; }
+      } else if (c === '"') {
+        inQuotes = true;
+      } else if (c === ",") {
+        row.push(field); field = "";
+      } else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); field = "";
+        if (row.length > 1 || row[0] !== "") rows.push(row);
+        row = [];
+      } else {
+        field += c;
+      }
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    if (!rows.length) return { columns: [], rows: [] };
+    var header = rows[0].map(function (h) { return h.trim(); });
+    return {
+      columns: header,
+      rows: rows.slice(1).map(function (r) {
+        var o = {};
+        header.forEach(function (h, j) { o[h] = r[j] !== undefined ? r[j].trim() : ""; });
+        return o;
+      })
+    };
+  }
+
+  function columnsOf(records) {
+    var cols = [], seen = {};
+    records.forEach(function (r) {
+      Object.keys(r).forEach(function (k) { if (!seen[k]) { seen[k] = true; cols.push(k); } });
+    });
+    return cols;
+  }
+
+  function sha256Hex(buf) {
+    if (!window.crypto || !window.crypto.subtle) return Promise.resolve(null);
+    return window.crypto.subtle.digest("SHA-256", buf).then(function (h) {
+      return Array.prototype.map.call(new Uint8Array(h), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    }).catch(function () { return null; });
+  }
+
+  function fetchRawFiles() {
+    var bust = "?t=" + Date.now();
+    return Promise.all(DATA_FILES.map(function (f) {
+      return fetch(DATA_DIR + f.name + bust, { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.arrayBuffer();
+        })
+        .then(function (buf) { return { name: f.name, buf: buf }; })
+        .catch(function (err) { return { name: f.name, buf: null, error: String((err && err.message) || err) }; });
+    }));
+  }
+
+  function readPickedFiles(fileList) {
+    var byName = {};
+    Array.prototype.forEach.call(fileList, function (file) { byName[file.name] = file; });
+    return Promise.all(DATA_FILES.map(function (f) {
+      var file = byName[f.name];
+      if (!file) return Promise.resolve({ name: f.name, buf: null, error: "not in selected folder" });
+      return file.arrayBuffer()
+        .then(function (buf) { return { name: f.name, buf: buf }; })
+        .catch(function (err) { return { name: f.name, buf: null, error: String((err && err.message) || err) }; });
+    }));
+  }
+
+  function requireCols(file, cols, needed) {
+    var missing = needed.filter(function (c) { return cols.indexOf(c) === -1; });
+    if (missing.length) throw new Error(file + " is missing column(s): " + missing.join(", "));
+  }
+
+  function buildData(rawList, source) {
+    var missing = rawList.filter(function (r) {
+      return !r.buf && DATA_FILES.some(function (f) { return f.name === r.name && f.required; });
+    });
+    if (missing.length) {
+      return Promise.reject(new Error("Missing required file(s): " + missing.map(function (m) { return m.name + " (" + m.error + ")"; }).join(", ")));
+    }
+    var decoder = new TextDecoder("utf-8");
+    return Promise.all(rawList.map(function (r) {
+      if (!r.buf) return Promise.resolve(r);
+      return sha256Hex(r.buf).then(function (sha) {
+        r.sha = sha;
+        r.bytes = r.buf.byteLength;
+        r.text = decoder.decode(r.buf).replace(/^\uFEFF/, "");
+        return r;
+      });
+    })).then(function (list) {
+      var files = {};
+      list.forEach(function (r) { files[r.name] = r; });
+      function json(name) {
+        try { return JSON.parse(files[name].text); }
+        catch (e) { throw new Error(name + " is not valid JSON (" + e.message + ")"); }
+      }
+      function asArray(v, name) {
+        if (!Array.isArray(v)) throw new Error(name + " must be a JSON array");
+        return v;
+      }
+
+      var lr = parseCSV(files["labor_rates.csv"].text);
+      var sp = parseCSV(files["staffing_plan.csv"].text);
+      var mb = parseCSV(files["master_budget.csv"].text);
+      requireCols("labor_rates.csv", lr.columns, ["labor_category", "hourly_rate"]);
+      requireCols("staffing_plan.csv", sp.columns, ["task_order_id", "labor_category", "hours"]);
+      requireCols("master_budget.csv", mb.columns, ["task_order_id", "cost_type", "amount"]);
+
+      var taskOrders = asArray(json("task_orders.json"), "task_orders.json");
+      var schedule = json("schedule.json");
+      var ra = json("risks_actions.json");
+      var tracked = asArray(json("tracked_items.json"), "tracked_items.json");
+      var manifest = files["manifest.json"] && files["manifest.json"].text ? json("manifest.json") : null;
+      var milestones = asArray(schedule.milestones || [], "schedule.json → milestones");
+      var scheduleTOs = asArray(schedule.task_orders || [], "schedule.json → task_orders");
+      var risks = asArray(ra.risks || [], "risks_actions.json → risks");
+      var actions = asArray(ra.actions || [], "risks_actions.json → actions");
+
+      var D = {
+        source: source,
+        loadedAt: new Date(),
+        files: files,
+        laborRates: lr.rows.map(function (r) {
+          return { labor_category: r.labor_category, hourly_rate: toNum(r.hourly_rate) };
+        }),
+        staffing: sp.rows.map(function (r) {
+          return {
+            task_order_id: r.task_order_id, labor_category: r.labor_category, hours: toNum(r.hours),
+            phase: r.phase || "", period_start: r.period_start || "", period_end: r.period_end || ""
+          };
+        }),
+        budget: mb.rows.map(function (r) {
+          return {
+            task_order_id: r.task_order_id, cost_type: (r.cost_type || "").toLowerCase(),
+            labor_category: r.labor_category || "", hours: r.hours === "" ? null : toNum(r.hours),
+            rate: r.rate === "" ? null : toNum(r.rate), amount: toNum(r.amount)
+          };
+        }),
+        taskOrders: taskOrders,
+        pop: { start: schedule.pop_start || "", end: schedule.pop_end || "" },
+        scheduleTOs: scheduleTOs,
+        milestones: milestones,
+        risks: risks,
+        actions: actions,
+        trackedItems: tracked,
+        manifest: manifest,
+        tables: {
+          "labor_rates.csv": lr,
+          "staffing_plan.csv": sp,
+          "master_budget.csv": mb,
+          "task_orders.json": { columns: columnsOf(taskOrders), rows: taskOrders },
+          "schedule.json · milestones": { columns: columnsOf(milestones), rows: milestones },
+          "risks_actions.json · risks": { columns: columnsOf(risks), rows: risks },
+          "risks_actions.json · actions": { columns: columnsOf(actions), rows: actions },
+          "tracked_items.json": { columns: columnsOf(tracked), rows: tracked }
+        }
+      };
+      D.asOf = computeAsOf(D);
+      D.manifestCheck = computeManifestCheck(D);
+      return D;
+    });
+  }
+
+  function computeAsOf(D) {
+    var latest = "";
+    if (D.manifest && D.manifest.artifacts) {
+      Object.keys(D.manifest.artifacts).forEach(function (k) {
+        var u = D.manifest.artifacts[k].updated_at || "";
+        if (u > latest) latest = u;
+      });
+    }
+    return latest ? latest.slice(0, 10) : new Date().toISOString().slice(0, 10);
+  }
+
+  function computeManifestCheck(D) {
+    var out = { tracked: 0, matched: 0, mismatched: [], byFile: {} };
+    if (!D.manifest || !D.manifest.artifacts) return out;
+    Object.keys(D.manifest.artifacts).forEach(function (k) {
+      var a = D.manifest.artifacts[k];
+      var base = String(a.path || "").split("/").pop();
+      var f = D.files[base];
+      if (!f || !f.buf) { out.byFile[base] = { expected: a.sha256, status: "absent", updated_at: a.updated_at }; return; }
+      out.tracked++;
+      var status = f.sha === null ? "unverifiable" : f.sha === a.sha256 ? "match" : "mismatch";
+      if (status === "match") out.matched++;
+      if (status === "mismatch") out.mismatched.push(base);
+      out.byFile[base] = { expected: a.sha256, status: status, updated_at: a.updated_at };
+    });
+    return out;
+  }
+
+  function loadData(useFolder) {
+    var p = useFolder && pickedFiles
+      ? readPickedFiles(pickedFiles).then(function (raw) { return buildData(raw, "folder"); })
+      : fetchRawFiles().then(function (raw) { return buildData(raw, "http"); });
+    loadInFlight = p.then(function (D) {
+      DATA = D;
+      dataSource = D.source;
+      onDataLoaded();
+      return D;
+    }, function (err) {
+      onDataError(err);
+      throw err;
+    });
+    loadInFlight.then(function () { loadInFlight = null; }, function () { loadInFlight = null; });
+    return loadInFlight;
+  }
+
+  function refreshData() {
+    return loadData(dataSource === "folder");
+  }
+
+  // 1b. DETERMINISTIC CALCULATIONS (integer cents, no LLM arithmetic)
+  function computeLaborBurn(D) {
+    var rateCents = {};
+    D.laborRates.forEach(function (r) { rateCents[r.labor_category] = toCents(r.hourly_rate); });
+    var out = { totalCents: 0, totalHours: 0, lines: 0, byTO: {}, unmatched: [], unmatchedHours: 0 };
+    var unmatched = {};
+    D.staffing.forEach(function (s) {
+      var rc = rateCents[s.labor_category];
+      if (rc === undefined || !isFinite(rc) || !isFinite(s.hours)) {
+        unmatched[s.labor_category] = true;
+        out.unmatchedHours += isFinite(s.hours) ? s.hours : 0;
+        return;
+      }
+      var cents = Math.round(s.hours * rc);
+      var t = out.byTO[s.task_order_id] || (out.byTO[s.task_order_id] = { hours: 0, cents: 0, lines: 0 });
+      t.hours += s.hours;
+      t.cents += cents;
+      t.lines += 1;
+      out.totalCents += cents;
+      out.totalHours += s.hours;
+      out.lines += 1;
+    });
+    out.unmatched = Object.keys(unmatched);
+    return out;
+  }
+
+  function computeNaiveEstimate(D, burn) {
+    var rates = D.laborRates.map(function (r) { return r.hourly_rate; }).filter(isFinite);
+    var avg = rates.reduce(function (a, b) { return a + b; }, 0) / (rates.length || 1);
+    var cents = toCents(avg * burn.totalHours);
+    return { avgRate: avg, cents: cents, driftCents: cents - burn.totalCents };
+  }
+
+  function taskOrderIds(D) {
+    var ids = [], seen = {};
+    function add(id) { if (id && !seen[id]) { seen[id] = true; ids.push(id); } }
+    D.taskOrders.forEach(function (t) { add(t.task_order_id); });
+    D.staffing.forEach(function (s) { add(s.task_order_id); });
+    D.budget.forEach(function (b) { add(b.task_order_id); });
+    return ids;
+  }
+
+  function taskOrderMap(D) {
+    var m = {};
+    D.taskOrders.forEach(function (t) { m[t.task_order_id] = t; });
+    return m;
+  }
+
+  function computeReconciliation(D, burn) {
+    var toMap = taskOrderMap(D);
+    var budgetByTO = {};
+    D.budget.forEach(function (b) {
+      var t = budgetByTO[b.task_order_id] || (budgetByTO[b.task_order_id] = { labor: 0, odc: 0, travel: 0, other: 0, total: 0 });
+      var c = isFinite(b.amount) ? toCents(b.amount) : 0;
+      t[t.hasOwnProperty(b.cost_type) && b.cost_type !== "total" ? b.cost_type : "other"] += c;
+      t.total += c;
+    });
+    var rows = taskOrderIds(D).map(function (id) {
+      var to = toMap[id] || {};
+      var labor = burn.byTO[id] ? burn.byTO[id].cents : 0;
+      var odc = toCents(toNum(to.odc_amount) || 0);
+      var travel = toCents(toNum(to.travel_amount) || 0);
+      var computed = labor + odc + travel;
+      var budget = budgetByTO[id] ? budgetByTO[id].total : 0;
+      var variance = budget ? (computed - budget) / budget : null;
+      return {
+        task_order_id: id, title: to.title || "", laborCents: labor, odcCents: odc, travelCents: travel,
+        computedCents: computed, budgetCents: budget, variance: variance,
+        flagged: variance === null || Math.abs(variance) > VARIANCE_THRESHOLD
+      };
+    });
+    var totalComputed = rows.reduce(function (a, r) { return a + r.computedCents; }, 0);
+    var totalBudget = rows.reduce(function (a, r) { return a + r.budgetCents; }, 0);
+    var maxRow = rows.reduce(function (best, r) {
+      return r.variance !== null && (!best || Math.abs(r.variance) > Math.abs(best.variance)) ? r : best;
+    }, null);
+    return {
+      rows: rows,
+      flagged: rows.filter(function (r) { return r.flagged; }),
+      totalComputed: totalComputed,
+      totalBudget: totalBudget,
+      totalVariance: totalBudget ? (totalComputed - totalBudget) / totalBudget : null,
+      odcCents: rows.reduce(function (a, r) { return a + r.odcCents; }, 0),
+      travelCents: rows.reduce(function (a, r) { return a + r.travelCents; }, 0),
+      maxRow: maxRow
+    };
+  }
+
+  function computeEscalations(D) {
+    var actsByRisk = {};
+    D.actions.forEach(function (a) {
+      if (a.risk_id) (actsByRisk[a.risk_id] || (actsByRisk[a.risk_id] = [])).push(a);
+    });
+    var open = D.risks.filter(function (r) { return r.status === "open"; });
+    var highOpen = open.filter(function (r) { return severityOf(riskScore(r)) === "High"; });
+    var escalated = [];
+    highOpen.forEach(function (r) {
+      var acts = actsByRisk[r.risk_id] || [];
+      var live = acts.filter(function (a) { return a.status !== "closed"; });
+      var reason = null;
+      if (!live.length) reason = "No active mitigation action / owner";
+      else if (live.every(function (a) { return a.status === "open" && a.due_date && a.due_date < D.asOf; })) reason = "Mitigation not started and past due";
+      if (reason) escalated.push({ risk: r, score: riskScore(r), actions: live, reason: reason });
+    });
+    escalated.sort(function (a, b) { return b.score - a.score || String(a.risk.risk_id).localeCompare(String(b.risk.risk_id)); });
+    var overdue = D.actions.filter(function (a) { return a.status !== "closed" && a.due_date && a.due_date < D.asOf; });
+    return { total: D.risks.length, open: open, highOpen: highOpen, escalated: escalated, overdueActions: overdue };
+  }
+
+  function computeUtilization(D) {
+    var durations = {};
+    D.scheduleTOs.forEach(function (t) {
+      durations[t.task_order_id] = toNum(t.duration_days) || daysBetween(t.start_date, t.end_date);
+    });
+    D.taskOrders.forEach(function (t) {
+      if (!durations[t.task_order_id] && t.start_date && t.end_date) durations[t.task_order_id] = daysBetween(t.start_date, t.end_date);
+    });
+    var hours = {};
+    D.staffing.forEach(function (s) { if (isFinite(s.hours)) hours[s.task_order_id] = (hours[s.task_order_id] || 0) + s.hours; });
+    var rows = taskOrderIds(D).map(function (id) {
+      var days = durations[id] || 0;
+      var h = hours[id] || 0;
+      var fte = days > 0 ? h / (days / 365 * FTE_HOURS_PER_YEAR) : 0;
+      return { task_order_id: id, hours: h, days: days, fte: fte };
+    });
+    var med = median(rows.map(function (r) { return r.fte; }));
+    var threshold = med * UNDERSTAFF_RATIO;
+    rows.forEach(function (r) { r.flagged = r.fte < threshold; });
+    return { rows: rows, median: med, threshold: threshold, flagged: rows.filter(function (r) { return r.flagged; }) };
+  }
+
+  function computeIntegrity(D) {
+    var checks = [];
+    function add(label, pass, detail) { checks.push({ label: label, pass: pass, detail: detail }); }
+    var rateSet = {}, toSet = {}, msSet = {}, riskSet = {}, itemSet = {};
+    D.laborRates.forEach(function (r) { rateSet[r.labor_category] = r.hourly_rate; });
+    D.taskOrders.forEach(function (t) { toSet[t.task_order_id] = t; });
+    D.milestones.forEach(function (m) { msSet[m.milestone_id] = true; });
+    D.risks.forEach(function (r) { riskSet[r.risk_id] = true; });
+    D.trackedItems.forEach(function (t) { itemSet[t.item_id] = true; });
+
+    var unpriced = D.staffing.filter(function (s) { return !rateSet.hasOwnProperty(s.labor_category); });
+    add("Staffing labor categories priced in labor_rates.csv", !unpriced.length,
+      (D.staffing.length - unpriced.length) + "/" + D.staffing.length + " lines matched");
+
+    var badTO = D.staffing.filter(function (s) { return !toSet[s.task_order_id]; });
+    add("Staffing task_order_ids exist in task_orders.json", !badTO.length,
+      (D.staffing.length - badTO.length) + "/" + D.staffing.length + " lines matched");
+
+    var badNum = D.laborRates.filter(function (r) { return !isFinite(r.hourly_rate); }).length +
+      D.staffing.filter(function (s) { return !isFinite(s.hours); }).length +
+      D.budget.filter(function (b) { return !isFinite(b.amount); }).length;
+    add("Numeric fields parse (rates, hours, amounts)", badNum === 0, badNum + " unparseable value(s)");
+
+    var expected = {};
+    D.staffing.forEach(function (s) {
+      if (!rateSet.hasOwnProperty(s.labor_category) || !isFinite(s.hours)) return;
+      var k = s.task_order_id + "|" + s.labor_category;
+      expected[k] = (expected[k] || 0) + Math.round(s.hours * toCents(rateSet[s.labor_category]));
+    });
+    var actual = {};
+    D.budget.forEach(function (b) {
+      if (b.cost_type !== "labor") return;
+      var k = b.task_order_id + "|" + b.labor_category;
+      actual[k] = (actual[k] || 0) + toCents(b.amount);
+    });
+    var keys = Object.keys(expected).concat(Object.keys(actual).filter(function (k) { return !expected.hasOwnProperty(k); }));
+    var laborMismatch = keys.filter(function (k) { return (expected[k] || 0) !== (actual[k] || 0); });
+    add("master_budget.csv labor = staffing hours × rate", !laborMismatch.length,
+      (keys.length - laborMismatch.length) + "/" + keys.length + " TO × category lines reconcile");
+
+    var odcMismatch = D.taskOrders.filter(function (t) {
+      var odc = 0, travel = 0;
+      D.budget.forEach(function (b) {
+        if (b.task_order_id !== t.task_order_id) return;
+        if (b.cost_type === "odc") odc += toCents(b.amount);
+        if (b.cost_type === "travel") travel += toCents(b.amount);
+      });
+      return odc !== toCents(toNum(t.odc_amount) || 0) || travel !== toCents(toNum(t.travel_amount) || 0);
+    });
+    add("master_budget.csv ODC & travel = task_orders.json", !odcMismatch.length,
+      (D.taskOrders.length - odcMismatch.length) + "/" + D.taskOrders.length + " task orders match");
+
+    var outOfPop = D.staffing.filter(function (s) {
+      var t = toSet[s.task_order_id];
+      return t && s.period_start && s.period_end && (s.period_start < t.start_date || s.period_end > t.end_date);
+    });
+    add("Staffing periods inside task order PoP", !outOfPop.length, outOfPop.length + " line(s) outside PoP");
+
+    var badMs = D.risks.filter(function (r) { return r.trigger_milestone_id && !msSet[r.trigger_milestone_id]; });
+    add("Risk trigger milestones exist in schedule.json", !badMs.length, badMs.length + " dangling reference(s)");
+
+    var badActRisk = D.actions.filter(function (a) { return a.risk_id && !riskSet[a.risk_id]; });
+    add("Action risk_ids reference known risks", !badActRisk.length, badActRisk.length + " dangling reference(s)");
+
+    var badItems = 0;
+    D.taskOrders.forEach(function (t) { (t.tracked_item_ids || []).forEach(function (id) { if (!itemSet[id]) badItems++; }); });
+    add("Task order tracked_item_ids exist in tracked_items.json", badItems === 0, badItems + " dangling reference(s)");
+
+    var mc = D.manifestCheck;
+    if (D.manifest) {
+      add("SHA-256 fingerprints match manifest.json", mc.mismatched.length === 0 && mc.tracked > 0,
+        mc.matched + "/" + mc.tracked + " match" + (mc.mismatched.length ? " • changed: " + mc.mismatched.join(", ") : ""));
+    } else {
+      add("SHA-256 fingerprints match manifest.json", false, "manifest.json not loaded");
+    }
+    return checks;
   }
 
   // 2. HERO SCROLL & TAB SWITCHING
   document.getElementById("heroStartBtn").addEventListener("click", function () {
-    document.getElementById("phase1").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("agentPicker").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   var tabBtns = document.querySelectorAll(".main-tab-btn");
   var panels = {
     sandbox: document.getElementById("panelSandbox"),
     glossary: document.getElementById("panelGlossary"),
-    recipes: document.getElementById("panelRecipes")
+    recipes: document.getElementById("panelRecipes"),
+    data: document.getElementById("panelData")
   };
 
   var glossaryEngineStarted = false;
@@ -1658,6 +2564,7 @@ async function runAgentStep(payload) {
   function updateOntologyHighlight() {
     var useLabor = document.getElementById("chkLabor").checked;
     var useStaff = document.getElementById("chkStaffing").checked;
+    var useBudget = document.getElementById("chkBudget").checked;
     var useRisks = document.getElementById("chkRisks").checked;
 
     var activeEntities = { TaskOrder: true };
@@ -1666,17 +2573,21 @@ async function runAgentStep(payload) {
     if (useLabor) activeEntities.LaborCategory = true;
     if (useStaff) {
       activeEntities.StaffingAssignment = true;
-      activeEntities.BudgetLine = true;
       activeEdges["stf-to"] = true;
-      activeEdges["stf-bud"] = true;
-      activeEdges["bud-to"] = true;
       if (useLabor) activeEdges["stf-lab"] = true;
+    }
+    if (useBudget) {
+      activeEntities.BudgetLine = true;
+      activeEdges["bud-to"] = true;
+      if (useStaff) activeEdges["stf-bud"] = true;
     }
     if (useRisks) {
       activeEntities.Risk = true;
       activeEntities.Action = true;
+      activeEntities.Milestone = true;
       activeEdges["rsk-to"] = true;
       activeEdges["act-to"] = true;
+      activeEdges["mil-to"] = true;
       if (useLabor) activeEdges["act-lab"] = true;
     }
 
@@ -1684,30 +2595,28 @@ async function runAgentStep(payload) {
     document.querySelectorAll(".onto-edge").forEach(function (e) { e.classList.toggle("active", !!activeEdges[e.id.replace("edge-", "")]); });
     document.querySelectorAll(".onto-edge-label").forEach(function (l) { l.classList.toggle("active", !!activeEdges[l.id.replace("lbl-", "")]); });
 
-    var srcCount = (useLabor ? 1 : 0) + (useStaff ? 1 : 0) + (useRisks ? 1 : 0);
+    var srcCount = (useLabor ? 1 : 0) + (useStaff ? 1 : 0) + (useBudget ? 1 : 0) + (useRisks ? 1 : 0);
     var stepCount = document.getElementById("chkStep3").checked ? 4 : 3;
     document.getElementById("summaryStatus").textContent =
-      "READY: " + srcCount + " CSV source" + (srcCount === 1 ? "" : "s") + " • " + stepCount + " steps (Math Locked)";
+      (DATA ? "READY: " : "WAITING FOR DATA: ") + srcCount + " data source" + (srcCount === 1 ? "" : "s") + " • " + stepCount + " steps (Math Locked)";
   }
 
-  ["chkLabor", "chkStaffing", "chkRisks", "chkStep3"].forEach(function (id) {
+  ["chkLabor", "chkStaffing", "chkBudget", "chkRisks", "chkStep3"].forEach(function (id) {
     document.getElementById(id).addEventListener("change", updateOntologyHighlight);
   });
 
   // 5. PRESETS, TRIGGERS & SPEED CONTROL
   var currentPreset = "budget";
   var currentTrigger = "manual";
-  var currentSpeed = "normal";
+  var currentSpeed = "slow";
   var SPEED_CFG = {
-    slow:   { thinkMs: 1300, baseMs: 65, jitterMs: 55, pauseMs: 900 },
-    normal: { thinkMs: 650,  baseMs: 32, jitterMs: 28, pauseMs: 420 },
-    fast:   { thinkMs: 150,  baseMs: 10, jitterMs: 8,  pauseMs: 160 }
+    slow: { thinkMs: 1300, baseMs: 65, jitterMs: 55, pauseMs: 900 }
   };
 
   var PRESETS = {
-    budget: { label: "Weekly Budget Check", labor: true, staffing: true, risks: true, focus: "variance" },
-    risk: { label: "Risk Escalation", labor: false, staffing: false, risks: true, focus: "risks" },
-    staffing: { label: "Staffing Audit", labor: true, staffing: true, risks: false, focus: "utilization" }
+    budget: { label: "Weekly Budget Check", labor: true, staffing: true, budget: true, risks: true, focus: "variance" },
+    risk: { label: "Risk Escalation", labor: false, staffing: false, budget: false, risks: true, focus: "risks" },
+    staffing: { label: "Staffing Audit", labor: true, staffing: true, budget: false, risks: false, focus: "utilization" }
   };
 
   document.querySelectorAll(".speed-btn").forEach(function (btn) {
@@ -1717,18 +2626,55 @@ async function runAgentStep(payload) {
     });
   });
 
+  function applyPreset(name) {
+    var p = PRESETS[name];
+    if (!p) return;
+    currentPreset = name;
+    document.querySelectorAll("#presetGroup .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.preset === name); });
+    document.querySelectorAll("#agentCards .agent-card").forEach(function (c) { c.classList.toggle("active", c.dataset.preset === name); });
+    document.getElementById("chkLabor").checked = p.labor;
+    document.getElementById("chkStaffing").checked = p.staffing;
+    document.getElementById("chkBudget").checked = p.budget;
+    document.getElementById("chkRisks").checked = p.risks;
+    document.getElementById("reviewFocus").value = p.focus;
+    updateOntologyHighlight();
+  }
+
   document.querySelectorAll("#presetGroup .seg-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      currentPreset = btn.dataset.preset;
-      var p = PRESETS[currentPreset];
-      document.querySelectorAll("#presetGroup .seg-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
-      document.getElementById("chkLabor").checked = p.labor;
-      document.getElementById("chkStaffing").checked = p.staffing;
-      document.getElementById("chkRisks").checked = p.risks;
-      document.getElementById("reviewFocus").value = p.focus;
-      updateOntologyHighlight();
+    btn.addEventListener("click", function () { applyPreset(btn.dataset.preset); });
+  });
+
+  document.querySelectorAll("#agentCards .agent-card").forEach(function (card) {
+    card.addEventListener("click", function () { applyPreset(card.dataset.preset); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); applyPreset(card.dataset.preset); }
+    });
+    card.querySelector(".agent-configure-btn").addEventListener("click", function (e) {
+      e.stopPropagation();
+      applyPreset(card.dataset.preset);
+      document.getElementById("phase1").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  function renderAgentPreviews() {
+    var D = DATA;
+    var els = {};
+    document.querySelectorAll("#agentCards .agent-live").forEach(function (el) { els[el.dataset.live] = el; });
+    if (!D) {
+      Object.keys(els).forEach(function (k) { els[k].textContent = "LIVE PREVIEW: ./syn_data not loaded."; });
+      return;
+    }
+    var burn = computeLaborBurn(D);
+    var recon = computeReconciliation(D, burn);
+    var escal = computeEscalations(D);
+    var util = computeUtilization(D);
+    els.budget.innerHTML = "LIVE PREVIEW &bull; program cost <strong>" + fmtCents(recon.totalComputed) + "</strong> &bull; " +
+      recon.flagged.length + " of " + recon.rows.length + " TOs outside &plusmn;" + (VARIANCE_THRESHOLD * 100) + "%";
+    els.risk.innerHTML = "LIVE PREVIEW &bull; " + escal.highOpen.length + " High risks open &bull; <strong>" +
+      escal.escalated.length + " to escalate</strong> &bull; " + escal.overdueActions.length + " overdue actions";
+    els.staffing.innerHTML = "LIVE PREVIEW &bull; " + fmtNum(burn.totalHours) + " hrs &bull; median " + util.median.toFixed(2) +
+      " FTE &bull; <strong>" + util.flagged.length + " under-staffed TO" + (util.flagged.length === 1 ? "" : "s") + "</strong>";
+  }
 
   document.querySelectorAll("#triggerCards .trigger-card").forEach(function (card) {
     card.addEventListener("click", function () {
@@ -1779,72 +2725,294 @@ async function runAgentStep(payload) {
     activeTimers.push(startTimer);
   }
 
+  function tableHtml(headers, rows) {
+    return '<div class="table-scroll"><table class="clean-table"><thead><tr>' +
+      headers.map(function (h) { return '<th' + (h.num ? ' class="num"' : '') + '>' + esc(h.label) + '</th>'; }).join("") +
+      '</tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr>' + r.map(function (cell, i) { return '<td' + (headers[i] && headers[i].num ? ' class="num"' : '') + '>' + cell + '</td>'; }).join("") + '</tr>';
+      }).join("") +
+      '</tbody></table></div>';
+  }
+  function statusChip(ok, okText, badText) {
+    return '<span class="tag-chip ' + (ok ? "tag-cyan" : "tag-red") + '">' + (ok ? okText : badText) + '</span>';
+  }
+
+  function diffSnapshots(prev, cur) {
+    var changed = [];
+    DATA_FILES.forEach(function (f) {
+      var a = prev.files[f.name], b = cur.files[f.name];
+      var aHas = !!(a && a.buf), bHas = !!(b && b.buf);
+      if (aHas !== bHas) { changed.push(f.name + (bHas ? " (added)" : " (removed)")); return; }
+      if (!aHas) return;
+      var differs = a.sha && b.sha ? a.sha !== b.sha : a.text !== b.text;
+      if (differs) changed.push(f.name);
+    });
+    return changed;
+  }
+
+  function sourceLabel(D) {
+    return D.source === "folder" ? "local folder picker" : "HTTP GET ./syn_data (cache: no-store)";
+  }
+
+  function offList(names) {
+    return names.filter(function (n) { return n; }).join(" + ");
+  }
+
+  function buildStep1(R, refreshErr, prior) {
+    var D = R.D, o = R.opt, lines = [];
+    if (refreshErr) {
+      lines.push("Refresh failed (" + refreshErr.message + "). Falling back to cached snapshot loaded " + D.loadedAt.toLocaleTimeString() + ".");
+    } else {
+      lines.push("Refreshed ./syn_data via " + sourceLabel(D) + " at " + D.loadedAt.toLocaleTimeString() + " — snapshot as-of " + D.asOf + ".");
+    }
+    var mc = D.manifestCheck;
+    if (D.manifest) {
+      lines.push("SHA-256 vs manifest.json: " + mc.matched + "/" + mc.tracked + " artifacts match" +
+        (mc.mismatched.length ? " — CHANGED SINCE MANIFEST: " + mc.mismatched.join(", ") : "") + ".");
+    }
+    if (prior && !refreshErr) {
+      var changed = diffSnapshots(prior, D);
+      lines.push(changed.length ? "Changed since previous load: " + changed.join(", ") + "." : "No file changes since previous load.");
+    }
+    var pulled = [];
+    if (o.useLabor) pulled.push("labor_rates.csv (" + D.laborRates.length + " rows)");
+    if (o.useStaff) pulled.push("staffing_plan.csv (" + D.staffing.length + " rows)");
+    if (o.useBudget) pulled.push("master_budget.csv (" + D.budget.length + " rows)");
+    if (o.useRisks) pulled.push("risks_actions.json (" + D.risks.length + " risks, " + D.actions.length + " actions)");
+    lines.push("Walking Keystone ontology graph...");
+    lines.push(pulled.length
+      ? "Reading authorized tables: " + pulled.join(", ") + "."
+      : "No data sources selected. Proceeding with empty context warning.");
+    lines.push("Reference tables: task_orders.json (" + D.taskOrders.length + " rows), schedule.json (" + D.milestones.length + " milestones).");
+
+    var toMap = taskOrderMap(D);
+    var extra = "";
+    if (o.useStaff) {
+      var agg = {};
+      D.staffing.forEach(function (s) {
+        var a = agg[s.task_order_id] || (agg[s.task_order_id] = { lines: 0, hours: 0 });
+        a.lines++;
+        if (isFinite(s.hours)) a.hours += s.hours;
+      });
+      var headers = [{ label: "Task Order" }, { label: "Title" }, { label: "Staffing Lines", num: true }, { label: "Hours", num: true }];
+      if (R.burn) headers.push({ label: "Labor $", num: true });
+      extra = tableHtml(headers, taskOrderIds(D).filter(function (id) { return agg[id]; }).map(function (id) {
+        var row = [esc(id), esc((toMap[id] || {}).title || ""), fmtNum(agg[id].lines), fmtNum(agg[id].hours)];
+        if (R.burn) row.push(R.burn.byTO[id] ? fmtCents(R.burn.byTO[id].cents) : "—");
+        return row;
+      }));
+    } else if (o.useRisks) {
+      var rAgg = {};
+      D.risks.forEach(function (r) {
+        var a = rAgg[r.task_order_id] || (rAgg[r.task_order_id] = { total: 0, open: 0, high: 0, actions: 0 });
+        a.total++;
+        if (r.status === "open") { a.open++; if (severityOf(riskScore(r)) === "High") a.high++; }
+      });
+      D.actions.forEach(function (ac) {
+        if (ac.status !== "closed" && rAgg[ac.task_order_id]) rAgg[ac.task_order_id].actions++;
+      });
+      extra = tableHtml(
+        [{ label: "Task Order" }, { label: "Title" }, { label: "Risks", num: true }, { label: "Open", num: true }, { label: "High Open", num: true }, { label: "Active Actions", num: true }],
+        taskOrderIds(D).filter(function (id) { return rAgg[id]; }).map(function (id) {
+          var a = rAgg[id];
+          return [esc(id), esc((toMap[id] || {}).title || ""), a.total, a.open, a.high, a.actions];
+        })
+      );
+    }
+    return { title: "Step 1 — Gather Data (Ontology-Scoped Pull)", stream: lines.join("\n"), extraHtml: extra };
+  }
+
+  function buildStep2(R) {
+    var D = R.D, o = R.opt, burn = R.burn;
+    var title = "Step 2 — Check & Calculate (Deterministic Code Gate)";
+    if (!burn) {
+      return {
+        title: title,
+        stream: "Labor rollup skipped: requires labor_rates.csv and staffing_plan.csv (" +
+          offList([o.useLabor ? "" : "labor_rates.csv", o.useStaff ? "" : "staffing_plan.csv"]) + " toggled off).\n" +
+          "No totals will be produced — the LLM is not permitted to estimate them.",
+        extraHtml: ""
+      };
+    }
+    var lines = [
+      "Routing arithmetic out of LLM prose into deterministic evaluator (integer cents)...",
+      "Joined " + fmtNum(burn.lines) + " staffing lines to " + D.laborRates.length + " labor rates on labor_category."
+    ];
+    if (burn.unmatched.length) {
+      lines.push("WARNING: " + burn.unmatched.length + " labor category(ies) have no rate; " + fmtNum(burn.unmatchedHours) + " hrs excluded: " + burn.unmatched.join(", ") + ".");
+    }
+    lines.push("Exact calculation: SUM(hours × hourly_rate) = " + fmtCents(burn.totalCents) + " across " + fmtNum(burn.totalHours) + " hrs.");
+    if (R.recon) {
+      lines.push("Adding ODC " + fmtCents(R.recon.odcCents) + " + travel " + fmtCents(R.recon.travelCents) + " from task_orders.json = " +
+        fmtCents(R.recon.totalComputed) + " vs master_budget.csv " + fmtCents(R.recon.totalBudget) +
+        (R.recon.totalVariance !== null ? " (" + fmtPct(R.recon.totalVariance) + ")." : " (no budget lines)."));
+    }
+    var n = R.naive;
+    var driftPct = burn.totalCents ? n.driftCents / burn.totalCents : 0;
+    return {
+      title: title,
+      stream: lines.join("\n"),
+      extraHtml:
+        '<div class="det-compare">' +
+          '<div class="det-box det-bad"><strong style="color:#e01b24;">UNCHECKED AI ESTIMATE (PROSE MATH)</strong><br/>' +
+            'Shortcut: avg of ' + D.laborRates.length + ' rates (' + fmtRate(n.avgRate) + '/hr) &times; ' + fmtNum(burn.totalHours) + ' hrs<br/>' +
+            'Estimated total: <strong>' + fmtCents(n.cents) + '</strong><br/>' +
+            '<span class="mono" style="font-size:11px;color:#991b1b;">DRIFT: ' + (n.driftCents >= 0 ? "+" : "-") + fmtCents(Math.abs(n.driftCents)) + ' (' + fmtPct(driftPct) + ') off target</span></div>' +
+          '<div class="det-box det-good"><strong style="color:#0e7490;">VERIFIED CODE CALCULATION</strong><br/>' +
+            'Row-level join: ' + fmtNum(burn.lines) + ' lines &times; exact rate<br/>' +
+            'Exact total: <strong>' + fmtCents(burn.totalCents) + '</strong> (' + fmtNum(burn.totalHours) + ' hrs)<br/>' +
+            '<span class="mono" style="font-size:11px;color:#0e7490;">STATUS: VERIFIED &bull; ZERO LLM MATH</span></div>' +
+        '</div>'
+    };
+  }
+
+  function buildStep3(R) {
+    var D = R.D, o = R.opt;
+    var title = "Step 3 — Review & Escalate (Subagent Reasoning)";
+    var toMap = taskOrderMap(D);
+    if (o.focus === "variance") {
+      if (!R.recon) {
+        return {
+          title: title,
+          stream: "Variance review needs labor_rates.csv, staffing_plan.csv and master_budget.csv (" +
+            offList([o.useLabor ? "" : "labor_rates.csv", o.useStaff ? "" : "staffing_plan.csv", o.useBudget ? "" : "master_budget.csv"]) +
+            " toggled off). Skipping the ±" + (VARIANCE_THRESHOLD * 100) + "% variance gate.",
+          extraHtml: ""
+        };
+      }
+      var rc = R.recon;
+      var msg = rc.flagged.length
+        ? "Flagged " + rc.flagged.length + " of " + rc.rows.length + ": " + rc.flagged.map(function (r) { return r.task_order_id + " (" + (r.variance === null ? "no budget" : fmtPct(r.variance)) + ")"; }).join(", ") + "."
+        : "All " + rc.rows.length + " Task Orders within ±" + (VARIANCE_THRESHOLD * 100) + "%" +
+          (rc.maxRow ? " — largest |variance| " + fmtPct(rc.maxRow.variance) + " on " + rc.maxRow.task_order_id : "") + ".";
+      return {
+        title: title,
+        stream: "Comparing each Task Order's computed cost (labor + ODC + travel) to its master_budget.csv cap (threshold ±" + (VARIANCE_THRESHOLD * 100) + "%)...\n" + msg,
+        extraHtml: tableHtml(
+          [{ label: "Task Order" }, { label: "Labor", num: true }, { label: "ODC", num: true }, { label: "Travel", num: true }, { label: "Computed", num: true }, { label: "Budget", num: true }, { label: "Variance", num: true }, { label: "Status" }],
+          rc.rows.map(function (r) {
+            return [esc(r.task_order_id), fmtCents(r.laborCents), fmtCents(r.odcCents), fmtCents(r.travelCents), fmtCents(r.computedCents),
+              fmtCents(r.budgetCents), r.variance === null ? "—" : fmtPct(r.variance), statusChip(!r.flagged, "OK", "FLAG")];
+          })
+        )
+      };
+    }
+    if (o.focus === "risks") {
+      if (!R.escal) {
+        return { title: title, stream: "risks_actions.json toggled off — cannot run the High-risk escalation review.", extraHtml: "" };
+      }
+      var e = R.escal;
+      return {
+        title: title,
+        stream: "Scoring " + e.total + " risks (likelihood × impact; High ≥ " + HIGH_RISK_SCORE + ") as of " + D.asOf + "...\n" +
+          e.highOpen.length + " High-severity risks are open; " + e.overdueActions.length + " actions are past due.\n" +
+          (e.escalated.length
+            ? "Escalating " + e.escalated.length + " with no active, on-time mitigation owner: " + e.escalated.map(function (x) { return x.risk.risk_id; }).join(", ") + "."
+            : "Every open High risk has an active, on-time mitigation owner. No escalations."),
+        extraHtml: e.escalated.length ? tableHtml(
+          [{ label: "Risk" }, { label: "Task Order" }, { label: "Score", num: true }, { label: "Title" }, { label: "Action Owner" }, { label: "Due" }, { label: "Reason" }],
+          e.escalated.map(function (x) {
+            var a = x.actions[0];
+            return [esc(x.risk.risk_id), esc(x.risk.task_order_id), x.score, esc(x.risk.title), a ? esc(a.owner) : "—",
+              a ? esc(a.due_date) : "—", '<span class="tag-chip tag-red">' + esc(x.reason) + '</span>'];
+          })
+        ) : ""
+      };
+    }
+    if (!R.util) {
+      return { title: title, stream: "staffing_plan.csv toggled off — cannot compute Task Order utilization.", extraHtml: "" };
+    }
+    var u = R.util;
+    return {
+      title: title,
+      stream: "Converting staffing hours to FTE over each Task Order's period of performance (" + fmtNum(FTE_HOURS_PER_YEAR) + " hrs per FTE-year)...\n" +
+        "Median " + u.median.toFixed(2) + " FTE; flag threshold < " + u.threshold.toFixed(2) + " FTE (" + (UNDERSTAFF_RATIO * 100) + "% of median).\n" +
+        (u.flagged.length
+          ? "Under-staffed: " + u.flagged.map(function (r) { return r.task_order_id + " (" + r.fte.toFixed(2) + " FTE)"; }).join(", ") + "."
+          : "No Task Order falls below the utilization threshold."),
+      extraHtml: tableHtml(
+        [{ label: "Task Order" }, { label: "Title" }, { label: "Hours", num: true }, { label: "PoP Days", num: true }, { label: "FTE", num: true }, { label: "Status" }],
+        u.rows.map(function (r) {
+          return [esc(r.task_order_id), esc((toMap[r.task_order_id] || {}).title || ""), fmtNum(r.hours), fmtNum(r.days), r.fte.toFixed(2), statusChip(!r.flagged, "OK", "UNDER")];
+        })
+      )
+    };
+  }
+
+  function buildStep4(R) {
+    var parts = [];
+    if (R.burn) parts.push("labor burn " + fmtCents(R.burn.totalCents));
+    if (R.recon) parts.push("budget variance " + (R.recon.totalVariance === null ? "n/a" : fmtPct(R.recon.totalVariance)));
+    if (R.escal) parts.push(R.escal.escalated.length + " risk escalation" + (R.escal.escalated.length === 1 ? "" : "s"));
+    if (R.util) parts.push(R.util.flagged.length + " under-staffed Task Order" + (R.util.flagged.length === 1 ? "" : "s"));
+    return {
+      title: "Step 4 — Draft Executive Brief",
+      stream: "Synthesizing verified metrics into briefing card: " + (parts.length ? parts.join(", ") : "no metrics (all sources off)") + "...\n" +
+        "Every figure is copied from Step 2/3 tool outputs — none are generated by the model.",
+      extraHtml: ""
+    };
+  }
+
+  var kickoffRun = 0;
+  var LOAD_HELP_TEXT = "Serve the project over HTTP (e.g. `python3 -m http.server` from the folder containing index.html) " +
+    "or use “Load syn_data Folder” in the Data tab.";
+
   document.getElementById("kickOffBtn").addEventListener("click", function () {
     clearTimers();
-    var cfg = SPEED_CFG[currentSpeed] || SPEED_CFG.normal;
-    var useLabor = document.getElementById("chkLabor").checked;
-    var useStaff = document.getElementById("chkStaffing").checked;
-    var useRisks = document.getElementById("chkRisks").checked;
-    var useStep3 = document.getElementById("chkStep3").checked;
-    var requireApproval = document.getElementById("chkApproval").checked;
-
-    var burn = computeExactBurn();
-    var highUnassigned = RISKS_ACTIONS.filter(function (r) { return r.severity === "High" && r.owner === "Unassigned"; });
-    var fakeEstimate = burn.total + 4250;
+    var runId = ++kickoffRun;
+    var cfg = SPEED_CFG.slow;
+    var opt = {
+      useLabor: document.getElementById("chkLabor").checked,
+      useStaff: document.getElementById("chkStaffing").checked,
+      useBudget: document.getElementById("chkBudget").checked,
+      useRisks: document.getElementById("chkRisks").checked,
+      useStep3: document.getElementById("chkStep3").checked,
+      requireApproval: document.getElementById("chkApproval").checked,
+      focus: document.getElementById("reviewFocus").value
+    };
 
     var phase2 = document.getElementById("phase2");
     var phase3 = document.getElementById("phase3");
     var timeline = document.getElementById("execTimeline");
     phase2.classList.remove("hidden");
     phase3.classList.add("hidden");
-    timeline.innerHTML = "";
+    timeline.innerHTML =
+      '<div class="exec-step running"><div class="exec-head"><span>Step 0 — Refresh ./syn_data Snapshot</span><span class="tag-chip tag-cyan">LOADING</span></div>' +
+      '<div class="stream-box">Re-reading ' + DATA_FILES.length + ' files (cache bypassed) and fingerprinting with SHA-256...</div></div>';
     phase2.scrollIntoView({ behavior: "smooth", block: "start" });
 
-    var pulledFiles = [];
-    if (useLabor) pulledFiles.push("labor_rates.csv (4 rows)");
-    if (useStaff) pulledFiles.push("staffing_plan.csv (5 rows)");
-    if (useRisks) pulledFiles.push("risks_actions.csv (4 rows)");
-
-    var staffRowsHtml = STAFFING_PLAN.map(function (r) {
-      return "<tr><td>" + r.task_order_id + "</td><td>" + r.labor_category + "</td><td>" + r.hours + "</td></tr>";
-    }).join("");
-
-    var steps = [
-      {
-        title: "Step 1 — Gather Data (Ontology-Scoped Pull)",
-        stream: pulledFiles.length
-          ? "Walking Keystone ontology graph...\nReading authorized tables: " + pulledFiles.join(", ") + "."
-          : "No CSV sources selected. Proceeding with empty context warning.",
-        extraHtml: useStaff
-          ? '<table class="clean-table"><thead><tr><th>Task Order</th><th>Labor Category</th><th>Hours</th></tr></thead><tbody>' + staffRowsHtml + '</tbody></table>'
-          : ""
-      },
-      {
-        title: "Step 2 — Check & Calculate (Deterministic Code Gate)",
-        stream: "Routing arithmetic out of LLM prose into deterministic evaluator...\nExact calculation: SUM(hours × hourly_rate) = " + fmtUSD(burn.total) + " across " + burn.totalHours + " hrs.",
-        extraHtml:
-          '<div class="det-compare">' +
-            '<div class="det-box det-bad"><strong style="color:#e01b24;">UNCHECKED AI ESTIMATE (PROSE MATH)</strong><br/>Estimated total: <strong>' + fmtUSD(fakeEstimate) + '</strong><br/><span class="mono" style="font-size:11px;color:#991b1b;">DRIFT: +$4,250 off target</span></div>' +
-            '<div class="det-box det-good"><strong style="color:#0e7490;">VERIFIED CODE CALCULATION</strong><br/>Exact total: <strong>' + fmtUSD(burn.total) + '</strong> (' + burn.totalHours + ' hrs)<br/><span class="mono" style="font-size:11px;color:#0e7490;">STATUS: VERIFIED &bull; ZERO LLM MATH</span></div>' +
-          '</div>'
+    var prior = DATA;
+    refreshData().then(function () { return null; }, function (err) { return err; }).then(function (err) {
+      if (runId !== kickoffRun) return;
+      if (!DATA) {
+        timeline.innerHTML =
+          '<div class="exec-step"><div class="exec-head"><span>Step 0 — Refresh ./syn_data Snapshot</span><span class="tag-chip tag-red">BLOCKED</span></div>' +
+          '<div class="stream-box">' + esc(err ? err.message : "No data loaded.") + "\n\n" + esc(LOAD_HELP_TEXT) + '</div></div>';
+        return;
       }
-    ];
-
-    if (useStep3) {
-      steps.push({
-        title: "Step 3 — Review & Escalate (Subagent Reasoning)",
-        stream: useRisks
-          ? "Checking " + RISKS_ACTIONS.length + " risk items against governance rules...\nFound " + highUnassigned.length + " High-severity risks with NO owner: " + highUnassigned.map(function (r) { return r.risk_id; }).join(", ") + "."
-          : "risks_actions.csv toggled off. Reviewing staffing utilization and variance threshold (5%) only.",
-        extraHtml: ""
-      });
-    }
-
-    steps.push({
-      title: "Step 4 — Draft Executive Brief",
-      stream: "Synthesizing verified total (" + fmtUSD(burn.total) + ") and " + (useRisks ? highUnassigned.length + " escalations" : "staffing summary") + " into briefing card...",
-      extraHtml: ""
+      runWorkflow(cfg, opt, err, prior);
     });
+  });
+
+  function runWorkflow(cfg, opt, refreshErr, prior) {
+    var D = DATA;
+    var timeline = document.getElementById("execTimeline");
+    timeline.innerHTML = "";
+    var burn = opt.useLabor && opt.useStaff ? computeLaborBurn(D) : null;
+    var R = {
+      D: D,
+      opt: opt,
+      burn: burn,
+      naive: burn ? computeNaiveEstimate(D, burn) : null,
+      recon: burn && opt.useBudget ? computeReconciliation(D, burn) : null,
+      escal: opt.useRisks ? computeEscalations(D) : null,
+      util: opt.useStaff ? computeUtilization(D) : null
+    };
+
+    var steps = [buildStep1(R, refreshErr, prior), buildStep2(R)];
+    if (opt.useStep3) steps.push(buildStep3(R));
+    steps.push(buildStep4(R));
 
     steps.forEach(function (st, idx) {
       var card = document.createElement("div");
@@ -1859,7 +3027,7 @@ async function runAgentStep(payload) {
 
     function runStep(idx) {
       if (idx >= steps.length) {
-        renderPhase3(burn, highUnassigned, useRisks, requireApproval);
+        renderPhase3(R);
         return;
       }
       var card = document.getElementById("execStep-" + idx);
@@ -1882,29 +3050,97 @@ async function runAgentStep(payload) {
       });
     }
     runStep(0);
-  });
+  }
 
-  function renderPhase3(burn, highUnassigned, useRisks, requireApproval) {
+  function kpiCard(cls, label, val, sub) {
+    return '<div class="kpi-card ' + cls + '"><div class="kpi-label">' + label + '</div><div class="kpi-val">' + val + '</div>' +
+      (sub ? '<div class="kpi-sub">' + sub + '</div>' : '') + '</div>';
+  }
+
+  function renderPhase3(R) {
+    var D = R.D, o = R.opt, burn = R.burn, recon = R.recon, escal = R.escal, util = R.util;
     var phase3 = document.getElementById("phase3");
     phase3.classList.remove("hidden");
+
+    var staffHours = util ? util.rows.reduce(function (a, r) { return a + r.hours; }, 0) : null;
+    var fourth;
+    if (o.focus === "variance") {
+      fourth = kpiCard(recon && recon.flagged.length ? "red-top" : "cyan-top", "Max TO Variance vs Budget",
+        recon && recon.maxRow ? fmtPct(recon.maxRow.variance) : "—",
+        recon ? recon.flagged.length + " of " + recon.rows.length + " flagged (±" + (VARIANCE_THRESHOLD * 100) + "%)" : "needs rates + staffing + budget");
+    } else if (o.focus === "utilization") {
+      fourth = kpiCard(util && util.flagged.length ? "red-top" : "cyan-top", "Under-Staffed Task Orders",
+        util ? String(util.flagged.length) : "—",
+        util ? "median " + util.median.toFixed(2) + " FTE" : "staffing_plan.csv off");
+    } else {
+      fourth = kpiCard(escal && escal.overdueActions.length ? "red-top" : "cyan-top", "Overdue Actions",
+        escal ? String(escal.overdueActions.length) : "—",
+        escal ? "as of " + D.asOf : "risks_actions.json off");
+    }
     document.getElementById("kpiRow").innerHTML =
-      '<div class="kpi-card cyan-top"><div class="kpi-label">Verified Burn Total</div><div class="kpi-val">' + fmtUSD(burn.total) + '</div></div>' +
-      '<div class="kpi-card"><div class="kpi-label">Total Planned Hours</div><div class="kpi-val">' + burn.totalHours + ' hrs</div></div>' +
-      '<div class="kpi-card red-top"><div class="kpi-label">High Unassigned Risks</div><div class="kpi-val">' + (useRisks ? highUnassigned.length : "—") + '</div></div>' +
-      '<div class="kpi-card cyan-top"><div class="kpi-label">Manual Time Saved</div><div class="kpi-val">4.2h &rarr; 8s</div></div>';
+      kpiCard("cyan-top", "Verified Labor Burn", burn ? fmtCents(burn.totalCents) : "—",
+        burn ? fmtNum(burn.lines) + " staffing lines" : "labor + staffing required") +
+      kpiCard("", "Total Planned Hours", staffHours !== null ? fmtNum(staffHours) + " hrs" : "—",
+        util ? util.rows.length + " task orders" : "staffing_plan.csv off") +
+      kpiCard("red-top", "High Risks Escalated", escal ? String(escal.escalated.length) : "—",
+        escal ? escal.highOpen.length + " High risks open" : "risks_actions.json off") +
+      fourth;
 
     var presetName = PRESETS[currentPreset].label;
     document.getElementById("briefTitle").textContent = presetName + " — Executive Briefing";
-    var bullets = [
-      "<strong>Verified Labor Burn:</strong> Deterministic calculation across 5 Task Order lines totals <strong>" + fmtUSD(burn.total) + "</strong> (" + burn.totalHours + " hours).",
-      "<strong>Determinism Check Passed:</strong> Unchecked prose estimate (+" + fmtUSD(4250) + " drift) was rejected; code rollup is locked."
-    ];
-    bullets.push(useRisks
-      ? "<strong>Escalations Required:</strong> " + highUnassigned.length + " High-severity risks lack an owner (" + highUnassigned.map(function (r) { return r.risk_id + " on " + r.task_order_id; }).join("; ") + ")."
-      : "<strong>Risk Scope:</strong> <code>risks_actions.csv</code> was toggled off; no risks were scanned.");
-    bullets.push("<strong>Recommended Action:</strong> Confirm task order allocations and assign risk owners prior to weekly closeout.");
+    var bullets = [];
+    var actions = [];
+
+    if (burn) {
+      bullets.push("<strong>Verified Labor Burn:</strong> Deterministic join of " + fmtNum(burn.lines) + " staffing lines across " +
+        Object.keys(burn.byTO).length + " Task Orders totals <strong>" + fmtCents(burn.totalCents) + "</strong> (" + fmtNum(burn.totalHours) + " hours)" +
+        (recon ? "; with ODC " + fmtCents(recon.odcCents) + " and travel " + fmtCents(recon.travelCents) + ", total program cost is <strong>" + fmtCents(recon.totalComputed) + "</strong>." : "."));
+      var n = R.naive;
+      bullets.push("<strong>Determinism Check Passed:</strong> Unchecked prose estimate (average-rate shortcut, " +
+        (n.driftCents >= 0 ? "+" : "-") + fmtCents(Math.abs(n.driftCents)) + " drift) was rejected; code rollup is locked.");
+      if (burn.unmatched.length) actions.push("add rates for " + esc(burn.unmatched.join(", ")));
+    } else {
+      bullets.push("<strong>Labor Burn:</strong> Not computed — <code>labor_rates.csv</code> and <code>staffing_plan.csv</code> are both required.");
+    }
+
+    if (recon) {
+      if (recon.flagged.length) {
+        bullets.push("<strong>Budget Variance:</strong> " + recon.flagged.length + " Task Order(s) exceed ±" + (VARIANCE_THRESHOLD * 100) + "% vs <code>master_budget.csv</code>: " +
+          recon.flagged.map(function (r) { return esc(r.task_order_id) + " (" + (r.variance === null ? "no budget" : fmtPct(r.variance)) + ")"; }).join(", ") + ".");
+        actions.push("re-baseline " + recon.flagged.map(function (r) { return esc(r.task_order_id); }).join(", "));
+      } else {
+        bullets.push("<strong>Budget Reconciled:</strong> All " + recon.rows.length + " Task Orders are within ±" + (VARIANCE_THRESHOLD * 100) +
+          "% of <code>master_budget.csv</code> (program variance " + (recon.totalVariance === null ? "n/a" : fmtPct(recon.totalVariance)) + ").");
+      }
+    }
+
+    if (escal) {
+      if (escal.escalated.length) {
+        bullets.push("<strong>Escalations Required:</strong> " + escal.escalated.length + " open High-severity risks lack an active, on-time mitigation owner (" +
+          escal.escalated.map(function (x) { return esc(x.risk.risk_id) + " on " + esc(x.risk.task_order_id); }).join("; ") + ").");
+        actions.push("assign owners and start mitigation for " + escal.escalated.map(function (x) { return esc(x.risk.risk_id); }).join(", "));
+      } else {
+        bullets.push("<strong>Risk Posture:</strong> All " + escal.highOpen.length + " open High-severity risks have an active, on-time mitigation owner.");
+      }
+      if (escal.overdueActions.length) actions.push("close out " + escal.overdueActions.length + " overdue action(s)");
+    } else {
+      bullets.push("<strong>Risk Scope:</strong> <code>risks_actions.json</code> was toggled off; no risks were scanned.");
+    }
+
+    if (util && util.flagged.length) {
+      bullets.push("<strong>Staffing Watch:</strong> " + util.flagged.map(function (r) { return esc(r.task_order_id) + " at " + r.fte.toFixed(2) + " FTE"; }).join(", ") +
+        " vs " + util.median.toFixed(2) + " FTE median.");
+      actions.push("review staffing on " + util.flagged.map(function (r) { return esc(r.task_order_id); }).join(", "));
+    }
+
+    bullets.push("<strong>Recommended Action:</strong> " + (actions.length
+      ? actions.join("; ").replace(/^./, function (c) { return c.toUpperCase(); }) + " before weekly closeout."
+      : "No exceptions found — publish the brief and keep the weekly cadence."));
+    bullets.push("<strong>Data Provenance:</strong> <code>./syn_data</code> snapshot as-of " + esc(D.asOf) + ", loaded " + esc(D.loadedAt.toLocaleTimeString()) +
+      (D.manifest ? "; SHA-256 " + D.manifestCheck.matched + "/" + D.manifestCheck.tracked + " match <code>manifest.json</code>." : "."));
     document.getElementById("briefBullets").innerHTML = bullets.map(function (b) { return '<li style="margin-bottom:6px;">' + b + '</li>'; }).join("");
 
+    var requireApproval = o.requireApproval;
     var approvalBadge = document.getElementById("approvalBadge");
     var approvalBar = document.getElementById("approvalBar");
     if (requireApproval) {
@@ -1920,7 +3156,8 @@ async function runAgentStep(payload) {
     var trigDesc = "MANUAL_RUN (On Demand)";
     if (currentTrigger === "file") trigDesc = "EVENT_TRIGGER (SHA-256 File Change)";
     if (currentTrigger === "schedule") trigDesc = document.getElementById("cronReadout").textContent;
-    document.getElementById("savedScheduleCard").textContent = "SAVED_RULE // " + presetName.toUpperCase() + " :: " + trigDesc;
+    document.getElementById("savedScheduleCard").textContent = "SAVED_RULE // " + presetName.toUpperCase() + " :: " + trigDesc +
+      " • WATCHING ./syn_data (" + DATA_FILES.filter(function (f) { return D.files[f.name] && D.files[f.name].buf; }).length + " files)";
     phase3.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -1933,17 +3170,125 @@ async function runAgentStep(payload) {
 
   document.getElementById("resetWorkflowBtn").addEventListener("click", function () {
     clearTimers();
+    kickoffRun++;
     document.getElementById("phase2").classList.add("hidden");
     document.getElementById("phase3").classList.add("hidden");
     document.getElementById("phase1").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   // 7. ANIMATED GLOSSARY — LOOPING BUBBLE-DOT ENGINE (Anime.js + Safe rAF Fallback)
-  var cardActive = [true, true, true, true, true, true, true, true, true];
+  var cardActive = [true, true, true, true, true, true, true, true, true, true, true, true];
   var allPlaying = true;
   var dotItems = [];
   var orbitNodes = [];
   var pulseEl = null;
+  var cardTickers = [];
+
+  function setupMcpTicker() {
+    var el = document.getElementById("mcpMsg");
+    if (!el) return;
+    var msgs = [
+      "→ tools/list  (what can you do?)",
+      "← 4 tools, each with a JSON schema",
+      "→ tools/call get_budget {to: TO-03}",
+      "← result {ok: true, rows: 12}"
+    ];
+    var acc = 0, i = 0;
+    cardTickers.push({
+      gidx: 9,
+      step: function (dt) {
+        acc += dt;
+        if (acc < 1800) return;
+        acc = 0;
+        i = (i + 1) % msgs.length;
+        el.textContent = msgs[i];
+        el.setAttribute("fill", msgs[i].charAt(0) === "→" ? "#24d0db" : "#f59e0b");
+      }
+    });
+  }
+
+  function setupShaTicker() {
+    var digitEl = document.getElementById("shaInputDigit");
+    if (!digitEl) return;
+    var labelEl = document.getElementById("shaInputLabel");
+    var h1 = document.getElementById("shaHash1");
+    var h2 = document.getElementById("shaHash2");
+    var statusEl = document.getElementById("shaStatus");
+    var dotEl = document.getElementById("shaDot");
+    var blender = document.getElementById("shaBlender");
+    var CYAN = "#24d0db", CRIMSON = "#e01b24";
+    var demo = [
+      { text: "amount = $9,516,580", digit: "0", label: "INPUT FILE • ORIGINAL", hash: "6c43344919e3d96effa85f79711e5c4616192de6360a0518e3bcc3b4f652a56d" },
+      { text: "amount = $9,516,581", digit: "1", label: "INPUT FILE • ONE DIGIT EDITED", hash: "19fc2eec4494464f1dc2ae52bb1fc1771b7138b3612ed50eba14c654347138f6" }
+    ];
+    if (window.TextEncoder) {
+      demo.forEach(function (d) {
+        sha256Hex(new TextEncoder().encode(d.text)).then(function (h) { if (h) d.hash = h; });
+      });
+    }
+    var HEX = "0123456789abcdef";
+    function scramble() {
+      var s = "";
+      for (var k = 0; k < 32; k++) s += HEX.charAt(Math.floor(Math.random() * 16));
+      return s;
+    }
+    function diffCount(a, b) {
+      var n = 0;
+      for (var k = 0; k < a.length; k++) if (a.charAt(k) !== b.charAt(k)) n++;
+      return n;
+    }
+    function settle(idx) {
+      var d = demo[idx];
+      var color = idx === 0 ? CYAN : CRIMSON;
+      h1.textContent = d.hash.slice(0, 32);
+      h2.textContent = d.hash.slice(32);
+      h1.setAttribute("fill", color);
+      h2.setAttribute("fill", color);
+      blender.classList.add("active-lit");
+      if (idx === 0) {
+        statusEl.textContent = "✓ FINGERPRINT MATCHES THE MANIFEST";
+      } else {
+        statusEl.textContent = "✗ 1 DIGIT CHANGED → " + diffCount(demo[0].hash, d.hash) + " OF 64 CHARACTERS CHANGED";
+      }
+      statusEl.setAttribute("fill", color);
+    }
+    var idx = 0, mode = "show", acc = 0, scrambleAcc = 0;
+    settle(0);
+    cardTickers.push({
+      gidx: 10,
+      step: function (dt) {
+        acc += dt;
+        if (mode === "show") {
+          if (acc < 3200) return;
+          idx = 1 - idx;
+          var d = demo[idx];
+          digitEl.textContent = d.digit;
+          digitEl.setAttribute("fill", idx === 0 ? CYAN : CRIMSON);
+          labelEl.textContent = d.label;
+          dotEl.setAttribute("fill", idx === 0 ? CYAN : CRIMSON);
+          statusEl.textContent = "HASHING…";
+          statusEl.setAttribute("fill", "#f59e0b");
+          blender.classList.remove("active-lit");
+          mode = "hash";
+          acc = 0;
+          return;
+        }
+        scrambleAcc += dt;
+        if (scrambleAcc >= 60) {
+          scrambleAcc = 0;
+          h1.textContent = scramble();
+          h2.textContent = scramble();
+          h1.setAttribute("fill", "#f59e0b");
+          h2.setAttribute("fill", "#f59e0b");
+        }
+        if (acc >= 1000) {
+          settle(idx);
+          mode = "show";
+          acc = 0;
+        }
+      }
+    });
+  }
 
   function startBubbleDotEngine() {
     var dots = document.querySelectorAll(".gdot");
@@ -1961,9 +3306,14 @@ async function runAgentStep(payload) {
         speed: parseFloat(el.dataset.speed || "0.00022"),
         yoyo: el.dataset.yoyo === "1",
         fade: el.dataset.fade === "1",
+        litEl: el.dataset.lit ? document.getElementById(el.dataset.lit) : null,
+        litMin: parseFloat(el.dataset.litMin || "0.85"),
+        litMax: parseFloat(el.dataset.litMax || "1"),
         phase: parseFloat(el.dataset.offset || "0")
       });
     });
+    setupMcpTicker();
+    setupShaTicker();
 
     orbitNodes = Array.prototype.slice.call(document.querySelectorAll("#orbitNodes circle"));
     pulseEl = document.querySelector(".gpulse");
@@ -1976,6 +3326,18 @@ async function runAgentStep(payload) {
           r: [20, 26, 20],
           opacity: [0.45, 0.95, 0.45],
           duration: 2400,
+          loop: true,
+          easing: "easeInOutSine"
+        });
+      } catch (e) {}
+    }
+    var mcpHub = document.querySelector(".mcp-hub");
+    if (typeof window.anime === "function" && mcpHub) {
+      try {
+        window.anime({
+          targets: mcpHub,
+          strokeWidth: [1.2, 2.6, 1.2],
+          duration: 2000,
           loop: true,
           easing: "easeInOutSine"
         });
@@ -1999,6 +3361,7 @@ async function runAgentStep(payload) {
           if (d.fade) {
             d.el.setAttribute("opacity", (1 - t * 0.9).toFixed(2));
           }
+          if (d.litEl) d.litEl.classList.toggle("active-lit", t >= d.litMin && t <= d.litMax);
           // Highlight nearest orbit node in Card 2
           if (d.gidx === 1 && orbitNodes.length === 8 && d.offset === 0) {
             var activeIdx = Math.floor(raw * 8) % 8;
@@ -2008,6 +3371,7 @@ async function runAgentStep(payload) {
           }
         } catch (err) {}
       });
+      cardTickers.forEach(function (ct) { if (cardActive[ct.gidx]) ct.step(dt); });
 
       requestAnimationFrame(tick);
     }
@@ -2062,6 +3426,638 @@ async function runAgentStep(payload) {
       }, 1500);
     });
   });
+
+  // 8b. RECIPE BOOK — ANIMATED EXECUTIVE PATTERNS WITH DRILL-DOWN TOUR
+  function pGlow(p) {
+    return '<defs><filter id="' + p + '-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5" result="b"/>' +
+      '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  }
+  function pDot(p, pathId, o) {
+    return '<circle class="pdot" data-path="' + p + '-' + pathId + '" data-offset="' + (o.offset || 0) + '" data-speed="' + (o.speed || 0.0003) + '"' +
+      (o.yoyo ? ' data-yoyo="1"' : '') + (o.fade ? ' data-fade="1"' : '') +
+      (o.hold !== undefined ? ' data-hold="' + o.hold + '"' : '') + (o.after ? ' data-after="' + o.after + '"' : '') +
+      ' r="' + (o.r || 4) + '" fill="' + o.fill + '" filter="url(#' + p + '-glow)" />';
+  }
+  function pBox(step, x, y, w, h, lines, color) {
+    var cy = y + h / 2 + 3 - (lines.length - 1) * 5;
+    return '<rect class="svg-node-box pnode" data-step="' + step + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" />' +
+      lines.map(function (l, i) {
+        return '<text class="svg-label" x="' + (x + w / 2) + '" y="' + (cy + i * 10) + '"' + (color ? ' fill="' + color + '"' : '') + '>' + l + '</text>';
+      }).join("");
+  }
+  var C_CYAN = "#24d0db", C_AMBER = "#f59e0b", C_RED = "#e01b24";
+
+  var PATTERNS = [
+    {
+      key: "coord", num: "01", accent: "cyan-top", title: "Coordinator + Fast Workers",
+      tagline: "A senior planner model hands scoped tasks to fast, low-cost worker agents.",
+      problem: "One large model doing every chore is slow, expensive, and hard to troubleshoot.",
+      steps: [
+        { t: "Plan", d: "A high-reasoning coordinator breaks the business goal into small, clearly scoped tasks." },
+        { t: "Delegate", d: "Fast, low-cost worker agents run those tasks in parallel, each with only the data it needs." },
+        { t: "Merge", d: "The coordinator checks the workers' results and combines them into one answer." }
+      ],
+      value: "Faster turnaround, lower cost per run, and you can see exactly which step went wrong.",
+      ask: "Which of our tasks truly need our most expensive model — and which could a fast worker handle?",
+      see: { label: "See it: Multi-Agent Architecture card", tab: "glossary", target: '[data-gcard="11"]' },
+      svg: function (p) {
+        return pGlow(p) +
+          '<path id="' + p + '-in" class="svg-track" d="M 46 60 L 62 60" />' +
+          '<path id="' + p + '-w1" class="svg-track" d="M 96 60 Q 112 25, 130 25 L 176 25 Q 188 25, 196 54" />' +
+          '<path id="' + p + '-w2" class="svg-track" d="M 96 60 L 196 60" />' +
+          '<path id="' + p + '-w3" class="svg-track" d="M 96 60 Q 112 95, 130 95 L 176 95 Q 188 95, 196 66" />' +
+          pBox(1, 6, 48, 40, 24, ["GOAL"]) +
+          '<circle class="svg-node-circle pnode" data-step="1" cx="79" cy="60" r="18" /><text class="svg-label" x="79" y="63" fill="' + C_CYAN + '">COORD</text>' +
+          pBox(2, 130, 14, 46, 22, ["WORKER A"]) + pBox(2, 130, 49, 46, 22, ["WORKER B"]) + pBox(2, 130, 84, 46, 22, ["WORKER C"]) +
+          pBox(3, 196, 46, 40, 28, ["MERGE"], C_CYAN) +
+          pDot(p, "in", { speed: 0.0006, fill: C_AMBER, yoyo: true }) +
+          pDot(p, "w1", { offset: 0, speed: 0.0003, fill: C_CYAN }) +
+          pDot(p, "w2", { offset: 0.33, speed: 0.0003, fill: C_CYAN }) +
+          pDot(p, "w3", { offset: 0.66, speed: 0.0003, fill: C_CYAN });
+      }
+    },
+    {
+      key: "math", num: "02", accent: "", title: "Deterministic Math Gate",
+      tagline: "Never trust numbers written by a language model — route every total through code.",
+      problem: "Language models can produce numbers that sound right but are wrong, and look identical to correct ones.",
+      steps: [
+        { t: "Detect", d: "Any total, rate, or count in the AI's draft is flagged before it can reach a report." },
+        { t: "Compute", d: "Plain calculator code recomputes the number directly from the source data." },
+        { t: "Replace", d: "Only the code's exact number reaches the brief; prose guesses are rejected." }
+      ],
+      value: "Zero arithmetic errors in executive reports, plus an audit trail showing where every number came from.",
+      ask: "For each number in our AI outputs — did it come from the model, or from code?",
+      see: { label: "See it: Workflow Sandbox, Step 2", tab: "sandbox", target: "#phase1" },
+      svg: function (p) {
+        return pGlow(p) +
+          '<path id="' + p + '-ok" class="svg-track" d="M 50 84 L 192 84" />' +
+          '<path id="' + p + '-bad" class="svg-track-dash" d="M 50 44 L 104 44 C 96 30, 80 22, 62 20" />' +
+          pBox(1, 6, 30, 44, 66, ["AI", "DRAFT"]) +
+          '<rect class="pnode" data-step="1" x="104" y="18" width="10" height="90" fill="rgba(24,203,212,0.22)" stroke="' + C_CYAN + '" stroke-width="1.4" />' +
+          '<text class="svg-label" x="142" y="13" fill="' + C_CYAN + '">MATH GATE</text>' +
+          '<text class="svg-label" x="40" y="13" fill="' + C_RED + '">PROSE MATH ✗</text>' +
+          pBox(2, 126, 72, 52, 24, ["CODE CALC"]) +
+          pBox(3, 192, 72, 44, 24, ["EXACT $"], C_CYAN) +
+          pDot(p, "ok", { offset: 0, speed: 0.00028, fill: C_CYAN, r: 4.5 }) +
+          pDot(p, "ok", { offset: 0.5, speed: 0.00028, fill: C_CYAN }) +
+          pDot(p, "bad", { offset: 0.2, speed: 0.0003, fill: C_RED, fade: true });
+      }
+    },
+    {
+      key: "mcp", num: "03", accent: "cyan-top", title: "MCP Tool Decoupling",
+      tagline: "Agents reach tools through one standard connector, behind a visible permission policy.",
+      problem: "Hard-wiring every tool into every agent hides who can touch what, and makes every change risky.",
+      steps: [
+        { t: "Publish", d: "Each business system exposes its tools once, through a standard MCP connector." },
+        { t: "Govern", d: "A policy decides which agent may use which tool, and every call is logged." },
+        { t: "Swap", d: "Tools can be upgraded or replaced without rebuilding the agents that use them." }
+      ],
+      value: "Auditable access, faster integrations, and freedom to change vendors without re-engineering.",
+      ask: "Can we list every tool our agents can touch today — and who approved that access?",
+      see: { label: "See it: MCP glossary card", tab: "glossary", target: '[data-gcard="9"]' },
+      svg: function (p) {
+        return pGlow(p) +
+          '<path id="' + p + '-t1" class="svg-track-dash" d="M 50 60 L 112 60 Q 150 60, 162 21 L 180 21" />' +
+          '<path id="' + p + '-t2" class="svg-track-dash" d="M 50 60 L 180 60" />' +
+          '<path id="' + p + '-t3" class="svg-track-dash" d="M 50 60 L 112 60 Q 150 60, 162 99 L 180 99" />' +
+          pBox(1, 6, 48, 44, 24, ["AGENT"]) +
+          pBox(1, 66, 42, 40, 36, ["MCP", "PLUG"], C_CYAN) +
+          '<rect class="pnode" data-step="2" x="128" y="26" width="12" height="68" fill="rgba(245,158,11,0.18)" stroke="' + C_AMBER + '" stroke-width="1.4" />' +
+          '<text class="svg-label" x="134" y="20" fill="' + C_AMBER + '">POLICY</text>' +
+          pBox(3, 180, 10, 56, 22, ["CRM"]) + pBox(3, 180, 49, 56, 22, ["ERP"]) + pBox(3, 180, 88, 56, 22, ["FILES v2"], C_AMBER) +
+          pDot(p, "t1", { offset: 0, speed: 0.00034, fill: C_CYAN, yoyo: true }) +
+          pDot(p, "t2", { offset: 0.6, speed: 0.0003, fill: C_CYAN, yoyo: true }) +
+          pDot(p, "t3", { offset: 1.2, speed: 0.00032, fill: C_AMBER, yoyo: true });
+      }
+    },
+    {
+      key: "hitl", num: "04", accent: "red-top", title: "Human Approval Gate",
+      tagline: "The agent prepares; a named person decides before anything is sent or changed.",
+      problem: "Some actions — sending a brief, changing a master file — are too important to automate end-to-end.",
+      steps: [
+        { t: "Prepare", d: "The agent drafts the brief or change, with the evidence behind it." },
+        { t: "Pause", d: "The workflow stops and shows a reviewer exactly what will happen and why." },
+        { t: "Decide", d: "Approve to send — or reject with notes so the agent revises and resubmits." }
+      ],
+      value: "Clear accountability, higher trust from leadership, and a compliance record of every sign-off.",
+      ask: "Which actions must always have a named human approver before they happen?",
+      see: { label: "See it: Phase 3 \u201cApprove & Send\u201d", tab: "sandbox", target: "#phase1" },
+      svg: function (p) {
+        return pGlow(p) +
+          '<path id="' + p + '-ok" class="svg-track" d="M 50 60 L 120 60 L 160 60 Q 176 60, 190 41" />' +
+          '<path id="' + p + '-no" class="svg-track-dash" d="M 140 60 Q 168 60, 190 82" />' +
+          pBox(1, 6, 48, 44, 24, ["DRAFT"]) +
+          '<circle class="svg-node-circle pnode" data-step="2" cx="120" cy="60" r="20" />' +
+          '<text class="svg-label" x="120" y="58" fill="' + C_AMBER + '">HUMAN</text><text class="svg-label" x="120" y="68" fill="' + C_AMBER + '">REVIEW</text>' +
+          pBox(3, 190, 29, 46, 24, ["SEND ✓"], C_CYAN) +
+          pBox(3, 190, 70, 46, 24, ["REVISE"], C_RED) +
+          pDot(p, "ok", { offset: 0, speed: 0.00022, fill: C_AMBER, hold: 0.48, after: C_CYAN, r: 4.5 }) +
+          pDot(p, "no", { offset: 0.5, speed: 0.00026, fill: C_RED, fade: true });
+      }
+    }
+  ];
+
+  var patternDots = [];
+  var patternPaused = {};
+  var detailKey = null;
+  var tourStep = 0;
+  var tourPlaying = true;
+  var tourAcc = 0;
+  var TOUR_STEP_MS = 4000;
+  var patternLoopStarted = false;
+
+  function patternByKey(key) {
+    for (var i = 0; i < PATTERNS.length; i++) if (PATTERNS[i].key === key) return PATTERNS[i];
+    return null;
+  }
+
+  function collectPatternDots(root, key, scope) {
+    root.querySelectorAll(".pdot").forEach(function (el) {
+      var pathEl = document.getElementById(el.dataset.path);
+      if (!pathEl || typeof pathEl.getTotalLength !== "function") return;
+      patternDots.push({
+        el: el, key: key, scope: scope, path: pathEl, len: 0,
+        speed: parseFloat(el.dataset.speed), phase: parseFloat(el.dataset.offset || "0"),
+        yoyo: el.dataset.yoyo === "1", fade: el.dataset.fade === "1",
+        hold: el.dataset.hold !== undefined ? parseFloat(el.dataset.hold) : null,
+        baseFill: el.getAttribute("fill"), afterFill: el.dataset.after || null
+      });
+    });
+  }
+
+  function holdProgress(raw, h) {
+    if (raw < 0.4) return raw / 0.4 * h;
+    if (raw < 0.6) return h;
+    return h + (raw - 0.6) / 0.4 * (1 - h);
+  }
+
+  function renderPatternTiles() {
+    var grid = document.getElementById("patternGrid");
+    grid.innerHTML = PATTERNS.map(function (pt) {
+      return '<div class="pattern-tile ' + pt.accent + '" data-pattern="' + pt.key + '">' +
+        '<div class="kpi-label">Pattern ' + pt.num + '</div>' +
+        '<div class="glossary-stage"><svg class="pattern-svg" viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">' + pt.svg("pt-" + pt.key) + '</svg></div>' +
+        '<h4>' + esc(pt.title) + '</h4><p>' + esc(pt.tagline) + '</p>' +
+        '<div class="pattern-actions">' +
+          '<button class="btn-sharp-outline pattern-pause-btn" type="button">Pause</button>' +
+          '<button class="btn-black pattern-drill-btn" type="button">Drill Down</button>' +
+        '</div></div>';
+    }).join("");
+    grid.querySelectorAll(".pattern-tile").forEach(function (tile) {
+      var key = tile.dataset.pattern;
+      collectPatternDots(tile, key, "tile");
+      tile.querySelector(".pattern-pause-btn").addEventListener("click", function () {
+        patternPaused[key] = !patternPaused[key];
+        this.textContent = patternPaused[key] ? "Play" : "Pause";
+      });
+      tile.querySelector(".pattern-drill-btn").addEventListener("click", function () { openPatternDetail(key); });
+    });
+  }
+
+  function openPatternDetail(key) {
+    var pt = patternByKey(key);
+    if (!pt) return;
+    detailKey = key;
+    tourStep = 0;
+    tourAcc = 0;
+    tourPlaying = true;
+    document.querySelectorAll("#patternGrid .pattern-tile").forEach(function (t) { t.classList.toggle("active", t.dataset.pattern === key); });
+    patternDots = patternDots.filter(function (d) { return d.scope !== "detail"; });
+
+    var panel = document.getElementById("patternDetail");
+    panel.innerHTML =
+      '<div class="section-head" style="margin-bottom:14px;">' +
+        '<div><span class="tag-chip tag-dark">PATTERN ' + pt.num + ' &bull; DRILL DOWN</span>' +
+          '<h3 class="section-title" style="margin-top:6px;">' + esc(pt.title) + '</h3>' +
+          '<p class="section-desc">' + esc(pt.tagline) + '</p></div>' +
+        '<div class="btn-group">' +
+          '<button id="tourPrevBtn" class="btn-sharp-outline" type="button">&larr; Prev</button>' +
+          '<button id="tourPlayBtn" class="btn-black" type="button">Pause Tour</button>' +
+          '<button id="tourNextBtn" class="btn-sharp-outline" type="button">Next &rarr;</button>' +
+          '<button id="tourCloseBtn" class="btn-sharp-outline" type="button">Close</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pattern-detail-grid">' +
+        '<div>' +
+          '<div class="glossary-stage"><svg class="pattern-detail-svg" id="patternDetailSvg" viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">' + pt.svg("pd-" + pt.key) + '</svg></div>' +
+          '<div class="sub-label" style="margin-top:12px;">The problem it solves</div>' +
+          '<p style="margin:0;font-size:13px;">' + esc(pt.problem) + '</p>' +
+        '</div>' +
+        '<div>' +
+          '<div class="sub-label" style="margin-top:0;">How it works &mdash; 3 steps</div>' +
+          pt.steps.map(function (s, i) {
+            return '<div class="pstep" data-step="' + (i + 1) + '"><span class="tag-chip">STEP ' + (i + 1) + '</span> <strong>' + esc(s.t) + '</strong>' +
+              '<p>' + esc(s.d) + '</p><div class="pstep-progress"><i></i></div></div>';
+          }).join("") +
+          '<div class="sub-label">Business value</div>' +
+          '<p style="margin:0;font-size:13px;">' + esc(pt.value) + '</p>' +
+          '<div class="ask-box"><strong>Ask your team:</strong> ' + esc(pt.ask) + '</div>' +
+          '<button id="tourSeeBtn" class="btn-cyan" type="button" style="margin-top:12px;">' + esc(pt.see.label) + ' &rarr;</button>' +
+        '</div>' +
+      '</div>';
+    panel.classList.remove("hidden");
+    collectPatternDots(panel, key, "detail");
+
+    panel.querySelectorAll(".pstep").forEach(function (el) {
+      el.addEventListener("click", function () {
+        tourStep = Number(el.dataset.step) - 1;
+        tourAcc = 0;
+        setTourPlaying(false);
+        highlightTourStep();
+      });
+    });
+    document.getElementById("tourPrevBtn").addEventListener("click", function () { stepTour(-1); });
+    document.getElementById("tourNextBtn").addEventListener("click", function () { stepTour(1); });
+    document.getElementById("tourPlayBtn").addEventListener("click", function () { setTourPlaying(!tourPlaying); });
+    document.getElementById("tourCloseBtn").addEventListener("click", closePatternDetail);
+    document.getElementById("tourSeeBtn").addEventListener("click", function () {
+      switchTab(pt.see.tab);
+      var target = document.querySelector(pt.see.target);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    highlightTourStep();
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function closePatternDetail() {
+    detailKey = null;
+    patternDots = patternDots.filter(function (d) { return d.scope !== "detail"; });
+    var panel = document.getElementById("patternDetail");
+    panel.classList.add("hidden");
+    panel.innerHTML = "";
+    document.querySelectorAll("#patternGrid .pattern-tile").forEach(function (t) { t.classList.remove("active"); });
+  }
+
+  function setTourPlaying(on) {
+    tourPlaying = on;
+    var btn = document.getElementById("tourPlayBtn");
+    if (btn) btn.textContent = on ? "Pause Tour" : "Play Tour";
+  }
+
+  function stepTour(delta) {
+    var pt = patternByKey(detailKey);
+    if (!pt) return;
+    tourStep = (tourStep + delta + pt.steps.length) % pt.steps.length;
+    tourAcc = 0;
+    setTourPlaying(false);
+    highlightTourStep();
+  }
+
+  function highlightTourStep() {
+    var n = tourStep + 1;
+    document.querySelectorAll("#patternDetail .pstep").forEach(function (el) {
+      var active = Number(el.dataset.step) === n;
+      el.classList.toggle("active", active);
+      var bar = el.querySelector(".pstep-progress i");
+      if (bar && !active) bar.style.width = "0%";
+    });
+    var svg = document.getElementById("patternDetailSvg");
+    if (svg) svg.querySelectorAll(".pnode").forEach(function (node) {
+      node.classList.toggle("active-lit", Number(node.dataset.step) === n);
+      node.style.opacity = Number(node.dataset.step) === n ? "1" : "0.55";
+    });
+  }
+
+  function startPatternLoop() {
+    if (patternLoopStarted) return;
+    patternLoopStarted = true;
+    var panel = document.getElementById("panelRecipes");
+    var last = performance.now();
+    function tick(now) {
+      var dt = Math.min(now - last, 64);
+      last = now;
+      if (!panel.classList.contains("hidden")) {
+        patternDots.forEach(function (d) {
+          if (d.scope === "tile" && patternPaused[d.key]) return;
+          if (d.scope === "detail" && !tourPlaying) return;
+          d.phase += dt * d.speed;
+          var raw = d.phase % 1;
+          var t = d.yoyo ? (d.phase % 2 <= 1 ? raw : 1 - raw) : raw;
+          if (d.hold !== null) t = holdProgress(raw, d.hold);
+          try {
+            if (!d.len) d.len = d.path.getTotalLength();
+            var pt = d.path.getPointAtLength(t * d.len);
+            d.el.setAttribute("cx", pt.x.toFixed(2));
+            d.el.setAttribute("cy", pt.y.toFixed(2));
+            if (d.fade) d.el.setAttribute("opacity", (1 - t * 0.9).toFixed(2));
+            if (d.afterFill) d.el.setAttribute("fill", raw >= 0.6 ? d.afterFill : d.baseFill);
+          } catch (err) {}
+        });
+        if (detailKey && tourPlaying) {
+          tourAcc += dt;
+          var active = document.querySelector("#patternDetail .pstep.active .pstep-progress i");
+          if (active) active.style.width = Math.min(100, tourAcc / TOUR_STEP_MS * 100).toFixed(1) + "%";
+          if (tourAcc >= TOUR_STEP_MS) {
+            tourAcc = 0;
+            tourStep = (tourStep + 1) % 3;
+            highlightTourStep();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var patternsAllPaused = false;
+  document.getElementById("patternPauseAllBtn").addEventListener("click", function () {
+    patternsAllPaused = !patternsAllPaused;
+    PATTERNS.forEach(function (pt) { patternPaused[pt.key] = patternsAllPaused; });
+    document.querySelectorAll("#patternGrid .pattern-pause-btn").forEach(function (b) { b.textContent = patternsAllPaused ? "Play" : "Pause"; });
+    if (detailKey) setTourPlaying(!patternsAllPaused);
+    this.textContent = patternsAllPaused ? "Play All" : "Pause All";
+  });
+
+  renderPatternTiles();
+  startPatternLoop();
+
+  // 9. DATA TAB — SIMPLE EDA OVER ./syn_data
+  var currentProfile = "staffing_plan.csv";
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}/;
+
+  function isBlank(v) { return v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length); }
+  function displayVal(v) {
+    if (v === null || v === undefined) return "";
+    if (Array.isArray(v)) return v.map(displayVal).join("; ");
+    if (typeof v === "object") return JSON.stringify(v);
+    return String(v);
+  }
+  function clip(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+  function fmtStat(x) { return Number.isInteger(x) ? fmtNum(x) : fmtNum(x, 2); }
+
+  function profileColumn(rows, col) {
+    var present = rows.map(function (r) { return r[col]; }).filter(function (v) { return !isBlank(v); });
+    var type = "text";
+    if (!present.length) type = "empty";
+    else if (present.every(Array.isArray)) type = "list";
+    else if (present.every(function (v) { return typeof v === "boolean"; })) type = "bool";
+    else if (present.every(function (v) { return typeof v !== "object" && isFinite(toNum(v)); })) type = "number";
+    else if (present.every(function (v) { return typeof v === "string" && DATE_RE.test(v); })) type = "date";
+
+    var counts = {};
+    present.forEach(function (v) { var k = displayVal(v); counts[k] = (counts[k] || 0) + 1; });
+    var stats = "—";
+    if (type === "number") {
+      var nums = present.map(toNum);
+      var sum = nums.reduce(function (a, b) { return a + b; }, 0);
+      stats = "min " + fmtStat(Math.min.apply(null, nums)) + " • mean " + fmtStat(sum / nums.length) + " • max " + fmtStat(Math.max.apply(null, nums));
+    } else if (type === "date") {
+      var ds = present.slice().sort();
+      stats = ds[0] + " → " + ds[ds.length - 1];
+    } else if (type === "list") {
+      var items = {};
+      var totalLen = 0;
+      present.forEach(function (arr) { totalLen += arr.length; arr.forEach(function (x) { items[displayVal(x)] = true; }); });
+      stats = "avg len " + fmtStat(totalLen / present.length) + " • " + Object.keys(items).length + " distinct items";
+    } else if (type === "text" || type === "bool") {
+      var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+      stats = 'top "' + clip(top, 38) + '" (' + counts[top] + ")";
+    }
+    return { col: col, type: type, count: present.length, nulls: rows.length - present.length, unique: Object.keys(counts).length, stats: stats };
+  }
+
+  function renderProfile() {
+    var D = DATA;
+    if (!D) return;
+    var names = Object.keys(D.tables);
+    if (names.indexOf(currentProfile) === -1) currentProfile = names[0];
+    var group = document.getElementById("profileGroup");
+    group.innerHTML = names.map(function (n) {
+      return '<button class="seg-btn' + (n === currentProfile ? " active" : "") + '" data-profile="' + esc(n) + '" type="button">' + esc(n) + '</button>';
+    }).join("");
+    group.querySelectorAll(".seg-btn").forEach(function (b) {
+      b.addEventListener("click", function () { currentProfile = b.dataset.profile; renderProfile(); });
+    });
+
+    var t = D.tables[currentProfile];
+    document.getElementById("dataProfile").innerHTML = tableHtml(
+      [{ label: "Column" }, { label: "Type" }, { label: "Non-null", num: true }, { label: "Nulls", num: true }, { label: "Unique", num: true }, { label: "Summary" }],
+      t.columns.map(function (c) {
+        var p = profileColumn(t.rows, c);
+        return ['<span class="mono">' + esc(c) + '</span>', '<span class="tag-chip' + (p.type === "number" ? " tag-cyan" : "") + '">' + p.type + '</span>',
+          fmtNum(p.count), p.nulls ? '<strong style="color:var(--crimson);">' + fmtNum(p.nulls) + '</strong>' : "0", fmtNum(p.unique), esc(p.stats)];
+      })
+    );
+    document.getElementById("dataPreview").innerHTML = tableHtml(
+      t.columns.map(function (c) { return { label: c }; }),
+      t.rows.slice(0, 8).map(function (r) {
+        return t.columns.map(function (c) { return esc(clip(displayVal(r[c]), 60)); });
+      })
+    );
+  }
+
+  function renderInventory() {
+    var D = DATA;
+    var mc = D.manifestCheck;
+    var rowsDesc = {
+      "labor_rates.csv": D.laborRates.length + " rows",
+      "staffing_plan.csv": D.staffing.length + " rows",
+      "master_budget.csv": D.budget.length + " rows",
+      "task_orders.json": D.taskOrders.length + " task orders",
+      "schedule.json": D.scheduleTOs.length + " TOs / " + D.milestones.length + " milestones",
+      "risks_actions.json": D.risks.length + " risks / " + D.actions.length + " actions",
+      "tracked_items.json": D.trackedItems.length + " items",
+      "manifest.json": D.manifest && D.manifest.artifacts ? Object.keys(D.manifest.artifacts).length + " artifacts" : "—"
+    };
+    var colsDesc = {
+      "labor_rates.csv": D.tables["labor_rates.csv"].columns.length,
+      "staffing_plan.csv": D.tables["staffing_plan.csv"].columns.length,
+      "master_budget.csv": D.tables["master_budget.csv"].columns.length,
+      "task_orders.json": D.tables["task_orders.json"].columns.length,
+      "tracked_items.json": D.tables["tracked_items.json"].columns.length
+    };
+    document.getElementById("dataInventory").innerHTML = tableHtml(
+      [{ label: "File" }, { label: "Format" }, { label: "Records" }, { label: "Cols", num: true }, { label: "Size", num: true }, { label: "SHA-256" }, { label: "Manifest" }, { label: "Manifest Updated" }],
+      DATA_FILES.map(function (f) {
+        var r = D.files[f.name];
+        var m = mc.byFile[f.name];
+        if (!r || !r.buf) {
+          return [esc(f.name), f.kind.toUpperCase(), "—", "—", "—", "—", '<span class="tag-chip tag-red">MISSING</span>', "—"];
+        }
+        if (f.name === "synthetic_pws.md") rowsDesc[f.name] = r.text.split("\n").length + " lines";
+        var chip = !m ? '<span class="tag-chip">UNTRACKED</span>'
+          : m.status === "match" ? '<span class="tag-chip tag-cyan">MATCH</span>'
+          : m.status === "mismatch" ? '<span class="tag-chip tag-red">CHANGED</span>'
+          : '<span class="tag-chip">' + esc(m.status.toUpperCase()) + '</span>';
+        return ['<span class="mono">' + esc(f.name) + '</span>', f.kind.toUpperCase(), esc(rowsDesc[f.name] || "—"),
+          colsDesc[f.name] !== undefined ? colsDesc[f.name] : "—", fmtBytes(r.bytes),
+          '<span class="mono" title="' + esc(r.sha || "") + '">' + (r.sha ? r.sha.slice(0, 12) + "…" : "n/a") + '</span>',
+          chip, m && m.updated_at ? esc(m.updated_at.replace("T", " ").slice(0, 19)) : "—"];
+      })
+    );
+  }
+
+  function renderDataKpis() {
+    var D = DATA;
+    var budgetCents = D.budget.reduce(function (a, b) { return a + (isFinite(b.amount) ? toCents(b.amount) : 0); }, 0);
+    var hours = D.staffing.reduce(function (a, s) { return a + (isFinite(s.hours) ? s.hours : 0); }, 0);
+    var rates = D.laborRates.map(function (r) { return r.hourly_rate; }).filter(isFinite);
+    var escal = computeEscalations(D);
+    var deliverables = D.trackedItems.reduce(function (a, t) { return a + (t.deliverables || []).length; }, 0);
+    var milestoneTOs = {};
+    D.milestones.forEach(function (m) { milestoneTOs[m.task_order_id] = true; });
+    document.getElementById("dataKpis").innerHTML =
+      kpiCard("cyan-top", "Program Budget", fmtCents(budgetCents), D.budget.length + " lines in master_budget.csv") +
+      kpiCard("", "Planned Labor Hours", fmtNum(hours), D.staffing.length + " staffing lines") +
+      kpiCard("", "Task Orders", String(D.taskOrders.length), D.pop.start ? "PoP " + esc(D.pop.start) + " → " + esc(D.pop.end) : "") +
+      kpiCard("", "Labor Categories", String(D.laborRates.length), rates.length ? fmtRate(Math.min.apply(null, rates)) + " – " + fmtRate(Math.max.apply(null, rates)) + " /hr" : "") +
+      kpiCard("red-top", "Open Risks", String(escal.open.length), escal.highOpen.length + " High • " + D.risks.length + " total") +
+      kpiCard(escal.overdueActions.length ? "red-top" : "", "Actions", String(D.actions.length), escal.overdueActions.length + " overdue as of " + esc(D.asOf)) +
+      kpiCard("", "Milestones", String(D.milestones.length), "across " + Object.keys(milestoneTOs).length + " task orders") +
+      kpiCard("", "Tracked PWS Items", String(D.trackedItems.length), deliverables + " deliverables");
+  }
+
+  function renderBudgetChart() {
+    var D = DATA;
+    var by = {};
+    D.budget.forEach(function (b) {
+      var t = by[b.task_order_id] || (by[b.task_order_id] = { labor: 0, odc: 0, travel: 0, total: 0 });
+      var c = isFinite(b.amount) ? toCents(b.amount) : 0;
+      if (t.hasOwnProperty(b.cost_type) && b.cost_type !== "total") t[b.cost_type] += c;
+      t.total += c;
+    });
+    var ids = Object.keys(by).sort();
+    var max = Math.max.apply(null, ids.map(function (id) { return by[id].total; }).concat([1]));
+    var toMap = taskOrderMap(D);
+    document.getElementById("chartBudget").innerHTML =
+      '<div class="chart-legend"><span><i class="seg-navy"></i>labor</span><span><i class="seg-cyan"></i>odc</span><span><i class="seg-amber"></i>travel</span></div>' +
+      ids.map(function (id) {
+        var t = by[id];
+        function seg(cls, v) { return v > 0 ? '<div class="bar-seg ' + cls + '" style="width:' + (v / max * 100).toFixed(2) + '%"></div>' : ""; }
+        return '<div class="bar-row" style="grid-template-columns:70px 1fr 100px;" title="' + esc(id + " — " + ((toMap[id] || {}).title || "") +
+          " | labor " + fmtCents(t.labor) + ", odc " + fmtCents(t.odc) + ", travel " + fmtCents(t.travel)) + '">' +
+          '<span class="bar-label">' + esc(id) + '</span><div class="bar-track">' + seg("seg-navy", t.labor) + seg("seg-cyan", t.odc) + seg("seg-amber", t.travel) + '</div>' +
+          '<span class="bar-val">' + fmtCents(t.total) + '</span></div>';
+      }).join("");
+  }
+
+  function renderHoursChart() {
+    var D = DATA;
+    var rate = {};
+    D.laborRates.forEach(function (r) { rate[r.labor_category] = r.hourly_rate; });
+    var hrs = {};
+    D.staffing.forEach(function (s) { if (isFinite(s.hours)) hrs[s.labor_category] = (hrs[s.labor_category] || 0) + s.hours; });
+    var cats = Object.keys(hrs).sort(function (a, b) { return hrs[b] - hrs[a]; });
+    var max = Math.max.apply(null, cats.map(function (c) { return hrs[c]; }).concat([1]));
+    document.getElementById("chartHours").innerHTML = cats.map(function (c) {
+      var r = rate.hasOwnProperty(c) ? fmtRate(rate[c]) : "NO RATE";
+      return '<div class="bar-row" style="grid-template-columns:170px 1fr 120px;" title="' + esc(c + " — " + fmtNum(hrs[c]) + " hrs @ " + r + "/hr") + '">' +
+        '<span class="bar-label">' + esc(c) + '</span>' +
+        '<div class="bar-track"><div class="bar-seg ' + (rate.hasOwnProperty(c) ? "seg-cyan" : "seg-amber") + '" style="width:' + (hrs[c] / max * 100).toFixed(2) + '%"></div></div>' +
+        '<span class="bar-val">' + fmtNum(hrs[c]) + 'h @ ' + r + '</span></div>';
+    }).join("");
+  }
+
+  function renderRiskChart() {
+    var D = DATA;
+    var grid = {}, max = 0, status = {}, sev = { High: 0, Medium: 0, Low: 0 };
+    D.risks.forEach(function (r) {
+      var k = toNum(r.likelihood) + "|" + toNum(r.impact);
+      grid[k] = (grid[k] || 0) + 1;
+      if (grid[k] > max) max = grid[k];
+      status[r.status] = (status[r.status] || 0) + 1;
+      sev[severityOf(riskScore(r))]++;
+    });
+    var html = '<div class="heat-grid">';
+    for (var l = 5; l >= 1; l--) {
+      html += '<div class="heat-axis">L' + l + '</div>';
+      for (var i = 1; i <= 5; i++) {
+        var n = grid[l + "|" + i] || 0;
+        var tier = severityOf(l * i);
+        var rgb = tier === "High" ? "224,27,36" : tier === "Medium" ? "245,158,11" : "24,203,212";
+        var alpha = n ? 0.2 + 0.8 * n / max : 0.05;
+        html += '<div class="heat-cell" title="likelihood ' + l + ' × impact ' + i + ' = ' + (l * i) + ' (' + tier + ')" style="background:rgba(' + rgb + ',' + alpha.toFixed(2) + ');color:' +
+          (alpha > 0.6 ? "#ffffff" : "var(--void-navy)") + ';">' + (n || "") + '</div>';
+      }
+    }
+    html += '<div></div>';
+    for (var j = 1; j <= 5; j++) html += '<div class="heat-axis">I' + j + '</div>';
+    html += '</div>';
+    html += '<div class="chart-legend" style="margin:12px 0 0;">' +
+      '<span><i style="background:#e01b24;"></i>High ' + sev.High + '</span>' +
+      '<span><i style="background:#f59e0b;"></i>Medium ' + sev.Medium + '</span>' +
+      '<span><i style="background:#18cbd4;"></i>Low ' + sev.Low + '</span>' +
+      Object.keys(status).sort().map(function (s) { return '<span class="tag-chip">' + esc(s) + ' ' + status[s] + '</span>'; }).join("") +
+      '</div>';
+    document.getElementById("chartRisk").innerHTML = html;
+  }
+
+  function renderChecks() {
+    document.getElementById("dataChecks").innerHTML = computeIntegrity(DATA).map(function (c) {
+      return '<div class="check-item"><div>' + esc(c.label) + '<div class="check-detail">' + esc(c.detail) + '</div></div>' +
+        statusChip(c.pass, "PASS", "FAIL") + '</div>';
+    }).join("");
+  }
+
+  function renderDataTab() {
+    renderDataKpis();
+    renderInventory();
+    renderProfile();
+    renderBudgetChart();
+    renderHoursChart();
+    renderRiskChart();
+    renderChecks();
+  }
+
+  function setStatus(el, cls, html) {
+    el.className = "data-status" + (cls ? " " + cls : "");
+    el.innerHTML = html;
+  }
+
+  function onDataLoaded() {
+    var D = DATA;
+    var loaded = DATA_FILES.filter(function (f) { return D.files[f.name] && D.files[f.name].buf; }).length;
+    var mc = D.manifestCheck;
+    var shaText = D.manifest ? "SHA-256 " + mc.matched + "/" + mc.tracked + " match manifest" + (mc.mismatched.length ? " (changed: " + mc.mismatched.join(", ") + ")" : "") : "no manifest.json";
+    var cls = mc.mismatched.length ? "" : "ok";
+    var summary = "LOADED ./syn_data via " + (D.source === "folder" ? "folder picker" : "HTTP") + " • " + loaded + "/" + DATA_FILES.length +
+      " files • as-of " + D.asOf + " • " + shaText + " • " + D.loadedAt.toLocaleTimeString();
+    setStatus(document.getElementById("dataStatus"), cls, "<span>" + esc(summary) + "</span>");
+    var dataBar = document.getElementById("sandboxDataBar");
+    dataBar.className = "data-status " + cls;
+    dataBar.style.marginBottom = "14px";
+    document.getElementById("sandboxDataText").textContent = "DATA: " + summary;
+    renderDataTab();
+    var burn = computeLaborBurn(D);
+    document.getElementById("heroRollup").textContent = fmtCents(burn.totalCents) + " labor rollup across " + fmtNum(burn.totalHours) + " hrs";
+    renderAgentPreviews();
+    updateOntologyHighlight();
+  }
+
+  function onDataError(err) {
+    var msg = (err && err.message) || String(err);
+    var stale = DATA ? " Showing previous snapshot loaded " + DATA.loadedAt.toLocaleTimeString() + "." : "";
+    var html = "<span><strong style=\"color:#ff6b72;\">LOAD FAILED:</strong> " + esc(msg) + "." + esc(stale) +
+      "<br/>Serve over HTTP (<code>python3 -m http.server</code> in the folder containing index.html) or click <strong>Load syn_data Folder</strong>.</span>";
+    setStatus(document.getElementById("dataStatus"), "error", html);
+    var dataBar = document.getElementById("sandboxDataBar");
+    dataBar.className = "data-status error";
+    dataBar.style.marginBottom = "14px";
+    document.getElementById("sandboxDataText").textContent = "DATA: load failed — " + msg + "." + stale;
+    if (!DATA) {
+      document.getElementById("heroRollup").textContent = "load ./syn_data to compute the exact rollup";
+      renderAgentPreviews();
+    }
+    updateOntologyHighlight();
+  }
+
+  function refreshQuietly() { refreshData().catch(function () {}); }
+  document.getElementById("dataRefreshBtn").addEventListener("click", refreshQuietly);
+  document.getElementById("sandboxRefreshBtn").addEventListener("click", refreshQuietly);
+  document.getElementById("sandboxViewDataBtn").addEventListener("click", function () {
+    switchTab("data");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  var folderInput = document.getElementById("dataFolderInput");
+  document.getElementById("dataPickBtn").addEventListener("click", function () { folderInput.click(); });
+  folderInput.addEventListener("change", function () {
+    if (!folderInput.files || !folderInput.files.length) return;
+    pickedFiles = Array.prototype.slice.call(folderInput.files);
+    folderInput.value = "";
+    loadData(true).catch(function () {});
+  });
+
+  loadData(false).catch(function () {});
 })();
 </script>
 </body>

@@ -1,0 +1,400 @@
+[
+  {
+    "item_id": "5.1.1",
+    "title": "Integrated Program Management and EVM",
+    "text": "Integrated Program Management and EVM The Contractor shall maintain the Integrated Master Schedule, monthly EVM reporting, and Group 3 UAS milestone tracking.",
+    "standards": [
+      "Monthly status and EVM reports delivered by the 5th business day with zero arithmetic errors."
+    ],
+    "deliverables": [
+      "CDRL A001 Monthly Status Report",
+      "CDRL A002 Integrated Master Schedule"
+    ]
+  },
+  {
+    "item_id": "5.1.2",
+    "title": "OMS and UCI MOSA Architecture Compliance",
+    "text": "OMS and UCI MOSA Architecture Compliance The Contractor shall design and verify Open Mission Systems and Universal Command and Control Interface compliance across mission modules.",
+    "standards": [
+      "100% of autonomy service interfaces pass automated UCI schema validation at PDR and CDR."
+    ],
+    "deliverables": [
+      "CDRL A003 MOSA Interface Control Document"
+    ]
+  },
+  {
+    "item_id": "5.1.3",
+    "title": "Systems Configuration and Model Version Management",
+    "text": "Systems Configuration and Model Version Management The Contractor shall maintain deterministic baselines for airframe avionics firmware, autonomy software, and quantized edge AI weights.",
+    "standards": [
+      "All flight-released artifacts carry reproducible SHA-256 manifests prior to flight readiness review."
+    ],
+    "deliverables": [
+      "CDRL A004 Configuration Management Plan"
+    ]
+  },
+  {
+    "item_id": "5.1.4",
+    "title": "MIL-HDBK-516C Airworthiness Certification Package",
+    "text": "MIL-HDBK-516C Airworthiness Certification Package The Contractor shall compile airworthiness compliance artifacts for Group 3 UAS autonomous mission computer integration.",
+    "standards": [
+      "Airworthiness certification basis and compliance matrix accepted with zero unresolved safety-critical findings."
+    ],
+    "deliverables": [
+      "CDRL A005 Airworthiness Certification Package"
+    ]
+  },
+  {
+    "item_id": "5.1.5",
+    "title": "System Safety and Hazard Analysis",
+    "text": "System Safety and Hazard Analysis The Contractor shall execute MIL-STD-882E functional hazard assessments for onboard autonomous decision-making and runtime assurance.",
+    "standards": [
+      "All catastrophic and critical autonomy hazards mitigated to acceptable residual risk prior to range flight."
+    ],
+    "deliverables": [
+      "CDRL A006 System Safety Assessment Report"
+    ]
+  },
+  {
+    "item_id": "5.1.6",
+    "title": "Flight Readiness Review Governance",
+    "text": "Flight Readiness Review Governance The Contractor shall conduct formal Technical Interchange Meetings, Test Readiness Reviews, and Flight Readiness Reviews with the COR.",
+    "standards": [
+      "FRR briefing packages submitted 10 business days ahead of each Group 3 flight campaign."
+    ],
+    "deliverables": [
+      "CDRL A007 Flight Readiness Review Package"
+    ]
+  },
+  {
+    "item_id": "5.2.1",
+    "title": "Multi-Modal EO/IR and SAR Automatic Target Recognition",
+    "text": "Multi-Modal EO/IR and SAR Automatic Target Recognition The Contractor shall train and validate onboard deep learning ATR models across electro-optical, thermal infrared, and SAR imagery.",
+    "standards": [
+      "ATR models achieve >= 0.92 mAP at < 2% false-alarm rate across day, night, and degraded-weather test sets."
+    ],
+    "deliverables": [
+      "CDRL A008 Edge ATR Model Evaluation Report"
+    ]
+  },
+  {
+    "item_id": "5.2.2",
+    "title": "INT8 and FP8 TensorRT Edge Quantization",
+    "text": "INT8 and FP8 TensorRT Edge Quantization The Contractor shall quantize and compile perception and tracking networks for airborne low-SWaP-C Jetson Orin mission computers.",
+    "standards": [
+      "End-to-end onboard perception latency <= 35 ms at 30 Hz with <= 1.0% accuracy delta versus FP16 baseline."
+    ],
+    "deliverables": [
+      "CDRL A009 Edge Quantization Benchmark Report"
+    ]
+  },
+  {
+    "item_id": "5.2.3",
+    "title": "Multi-Sensor Fusion and Track Association",
+    "text": "Multi-Sensor Fusion and Track Association The Contractor shall fuse EO/IR detections, SAR returns, and IMU kinematics into a unified onboard tactical track picture.",
+    "standards": [
+      "Track association maintains < 3.0 m CEP geolocation error at 5 km slant range."
+    ],
+    "deliverables": [
+      "CDRL A010 Sensor Fusion Architecture Specification"
+    ]
+  },
+  {
+    "item_id": "5.2.4",
+    "title": "GPS-Denied Visual-Inertial Odometry",
+    "text": "GPS-Denied Visual-Inertial Odometry The Contractor shall develop optical terrain-relative navigation and visual-inertial odometry for sustained GNSS-denied operations.",
+    "standards": [
+      "Navigation drift remains <= 0.5% of distance traveled over 45-minute GPS-denied sorties."
+    ],
+    "deliverables": [
+      "CDRL A011 GPS-Denied Navigation Test Report"
+    ]
+  },
+  {
+    "item_id": "5.2.5",
+    "title": "Sense-and-Avoid and Obstacle Perception",
+    "text": "Sense-and-Avoid and Obstacle Perception The Contractor shall implement onboard non-cooperative aircraft detection, terrain avoidance, and dynamic obstacle avoidance.",
+    "standards": [
+      "Detect-and-avoid maintains >= 500 ft horizontal and 100 ft vertical well-clear separation in 99.9% of encounters."
+    ],
+    "deliverables": [
+      "CDRL A012 Detect-and-Avoid Verification Report"
+    ]
+  },
+  {
+    "item_id": "5.2.6",
+    "title": "Low-SWaP-C Thermal and Power Budgeting",
+    "text": "Low-SWaP-C Thermal and Power Budgeting The Contractor shall engineer conduction-cooled edge-GPU payload enclosures and dynamic power governors for Group 3 endurance.",
+    "standards": [
+      "Mission computer operates continuously at <= 45 W peak draw from -40 C to +70 C without thermal throttling."
+    ],
+    "deliverables": [
+      "CDRL A013 SWaP-C Thermal and Power Report"
+    ]
+  },
+  {
+    "item_id": "5.3.1",
+    "title": "Onboard Autonomy Core and Mission Executive",
+    "text": "Onboard Autonomy Core and Mission Executive The Contractor shall implement deterministic behavior-tree mission executive coordinating perception, routing, and payload tasking.",
+    "standards": [
+      "Mission executive executes state transitions in <= 10 ms with 100% deterministic replay from flight logs."
+    ],
+    "deliverables": [
+      "CDRL A014 Autonomy Core Software Design Document"
+    ]
+  },
+  {
+    "item_id": "5.3.2",
+    "title": "Dynamic Threat-Aware Path Planning",
+    "text": "Dynamic Threat-Aware Path Planning The Contractor shall develop real-time 3D trajectory replanning around pop-up RF/EW threat rings, weather cells, and no-fly zones.",
+    "standards": [
+      "Onboard replanner computes kinematically feasible Group 3 avoidance routes in <= 250 ms."
+    ],
+    "deliverables": [
+      "CDRL A015 Dynamic Path Planning Validation Report"
+    ]
+  },
+  {
+    "item_id": "5.3.3",
+    "title": "Autonomous Runway-Independent Launch and Recovery",
+    "text": "Autonomous Runway-Independent Launch and Recovery The Contractor shall automate pneumatic catapult launch, autonomous pattern entry, and net/deep-stall recovery under crosswinds.",
+    "standards": [
+      "Autonomous recovery achieves >= 99% capture success in crosswinds up to 25 knots."
+    ],
+    "deliverables": [
+      "CDRL A016 Autonomous Launch and Recovery Report"
+    ]
+  },
+  {
+    "item_id": "5.3.4",
+    "title": "Multi-Ship Manned-Unmanned Teaming Coordination",
+    "text": "Multi-Ship Manned-Unmanned Teaming Coordination The Contractor shall enable collaborative task allocation and deconflicted routing across up to 8 Group 3 UAS in MUM-T formations.",
+    "standards": [
+      "Distributed task reallocation converges within 2.0 seconds after simulated wingman attrition."
+    ],
+    "deliverables": [
+      "CDRL A017 MUM-T Collaborative Autonomy Specification"
+    ]
+  },
+  {
+    "item_id": "5.3.5",
+    "title": "Deterministic Runtime Assurance and Safety Geofencing",
+    "text": "Deterministic Runtime Assurance and Safety Geofencing The Contractor shall deploy an independent hardware-isolated runtime assurance monitor enforcing flight envelope and geofence bounds.",
+    "standards": [
+      "Zero geofence or flight-envelope violations across 10,000 Monte Carlo SIL runs and all live range sorties."
+    ],
+    "deliverables": [
+      "CDRL A018 Runtime Assurance Verification Package"
+    ]
+  },
+  {
+    "item_id": "5.3.6",
+    "title": "Lost-Link and Degraded-Comms Contingency Autonomy",
+    "text": "Lost-Link and Degraded-Comms Contingency Autonomy The Contractor shall implement autonomous mission continuation, silent loiter, and safe return-to-base behaviors during link loss.",
+    "standards": [
+      "100% of lost-link transitions execute pre-briefed contingency behaviors within 5 seconds of link timeout."
+    ],
+    "deliverables": [
+      "CDRL A019 Contingency Autonomy Test Matrix"
+    ]
+  },
+  {
+    "item_id": "5.4.1",
+    "title": "Anti-Jam Tactical Mesh Datalink Integration",
+    "text": "Anti-Jam Tactical Mesh Datalink Integration The Contractor shall integrate low-probability-of-intercept MANET mesh radios for air-to-air and air-to-ground autonomy coordination.",
+    "standards": [
+      "Mesh datalink sustains >= 2 Mbps aggregate throughput under benchmark jamming profiles at 80 km range."
+    ],
+    "deliverables": [
+      "CDRL A020 Tactical Datalink Integration Report"
+    ]
+  },
+  {
+    "item_id": "5.4.2",
+    "title": "Encrypted Command and Control Telemetry",
+    "text": "Encrypted Command and Control Telemetry The Contractor shall implement NSA Type-1 and CSfC dual-layer encryption for C2 uplinks and target-track downlinks.",
+    "standards": [
+      "Zero unencrypted C2 frames observed in packet inspection across all bench and flight tests."
+    ],
+    "deliverables": [
+      "CDRL A021 C2 Cryptographic Compliance Report"
+    ]
+  },
+  {
+    "item_id": "5.4.3",
+    "title": "Onboard Mission Computer RMF and ATO Artifacts",
+    "text": "Onboard Mission Computer RMF and ATO Artifacts The Contractor shall maintain NIST SP 800-53 RMF security controls, STIG hardening, and continuous monitoring for tactical avionics.",
+    "standards": [
+      "Zero open CAT-I findings and all CAT-II findings remediated within 14 calendar days."
+    ],
+    "deliverables": [
+      "CDRL A022 Tactical Mission Computer ATO Package"
+    ]
+  },
+  {
+    "item_id": "5.4.4",
+    "title": "Edge AI Model Signing and Supply-Chain Integrity",
+    "text": "Edge AI Model Signing and Supply-Chain Integrity The Contractor shall enforce cryptographic signing, SBOM attestation, and secure boot verification for all onboard AI model weights.",
+    "standards": [
+      "Mission computer rejects 100% of unsigned or tampered model artifacts at boot and OTA load."
+    ],
+    "deliverables": [
+      "CDRL A023 AI Supply-Chain Integrity Report"
+    ]
+  },
+  {
+    "item_id": "5.4.5",
+    "title": "Electronic Protection and RF Emission Control",
+    "text": "Electronic Protection and RF Emission Control The Contractor shall implement autonomous EMCON scheduling and passive-only sensor modes when operating in contested RF environments.",
+    "standards": [
+      "EMCON mode switches complete within 500 ms of EW threat cueing with zero stray RF transmissions."
+    ],
+    "deliverables": [
+      "CDRL A024 EMCON and EP Verification Report"
+    ]
+  },
+  {
+    "item_id": "5.4.6",
+    "title": "Low-Bandwidth Edge Track and Chip Compression",
+    "text": "Low-Bandwidth Edge Track and Chip Compression The Contractor shall compress onboard ATR target chips and track metadata for dissemination over constrained SATCOM/BLOS links.",
+    "standards": [
+      "Target-chip transmission consumes <= 64 kbps while preserving operator-verified identification fidelity."
+    ],
+    "deliverables": [
+      "CDRL A025 Low-Bandwidth Dissemination Specification"
+    ]
+  },
+  {
+    "item_id": "5.5.1",
+    "title": "High-Fidelity 6-DOF Physics and Sensor Simulator",
+    "text": "High-Fidelity 6-DOF Physics and Sensor Simulator The Contractor shall build and correlate a 6-DOF Group 3 aerodynamic and synthetic EO/IR-SAR sensor simulation environment.",
+    "standards": [
+      "Simulated flight dynamics correlate within 5% of measured flight-test telemetry across the envelope."
+    ],
+    "deliverables": [
+      "CDRL A026 Simulation Correlation Report"
+    ]
+  },
+  {
+    "item_id": "5.5.2",
+    "title": "Hardware-in-the-Loop Avionics and Edge-GPU Bench",
+    "text": "Hardware-in-the-Loop Avionics and Edge-GPU Bench The Contractor shall construct and operate a full-rate HIL test bench hosting flight-representative avionics and edge-AI payloads.",
+    "standards": [
+      "HIL bench runs >= 500 automated mission hours per quarter with real-time sensor injection."
+    ],
+    "deliverables": [
+      "CDRL A027 HIL Test Bench Acceptance Report"
+    ]
+  },
+  {
+    "item_id": "5.5.3",
+    "title": "Nightly Software-in-the-Loop Regression CI",
+    "text": "Nightly Software-in-the-Loop Regression CI The Contractor shall operate deterministic containerized SIL regression suites covering perception, path planning, and safety monitors.",
+    "standards": [
+      "Nightly SIL suite completes >= 200 scenario runs with 100% pass gate prior to branch merge."
+    ],
+    "deliverables": [
+      "CDRL A028 SIL Regression Summary Report"
+    ]
+  },
+  {
+    "item_id": "5.5.4",
+    "title": "Captive-Carry and Surrogate Flight Test Campaign",
+    "text": "Captive-Carry and Surrogate Flight Test Campaign The Contractor shall execute surrogate aircraft captive-carry sorties to validate onboard ATR and GPS-denied navigation before Group 3 flight.",
+    "standards": [
+      "Complete >= 20 captive-carry flight hours with full synchronized EO/IR, SAR, and IMU truth logs."
+    ],
+    "deliverables": [
+      "CDRL A029 Captive-Carry Test Report"
+    ]
+  },
+  {
+    "item_id": "5.5.5",
+    "title": "Group 3 Range Flight Test Execution and Telemetry",
+    "text": "Group 3 Range Flight Test Execution and Telemetry The Contractor shall plan and execute live Group 3 UAS range flight tests demonstrating autonomous mission execution and MUM-T.",
+    "standards": [
+      "Execute >= 30 Group 3 autonomous sorties with 100% telemetry capture and zero Class A/B mishaps."
+    ],
+    "deliverables": [
+      "CDRL A030 Group 3 Range Flight Test Report"
+    ]
+  },
+  {
+    "item_id": "5.5.6",
+    "title": "Adversarial and Edge-Case Autonomy Stress Testing",
+    "text": "Adversarial and Edge-Case Autonomy Stress Testing The Contractor shall validate autonomy resilience against spoofed GNSS, sensor occlusion, adversarial clutter, and actuator faults.",
+    "standards": [
+      "Runtime assurance recovers aircraft to safe state in 100% of injected fault and spoofing scenarios."
+    ],
+    "deliverables": [
+      "CDRL A031 Adversarial Resilience Test Report"
+    ]
+  },
+  {
+    "item_id": "5.6.1",
+    "title": "Tactical Edge MLOps and OTA Model Pipeline",
+    "text": "Tactical Edge MLOps and OTA Model Pipeline The Contractor shall deliver a disconnected-capable tactical MLOps pipeline for rapid field retraining, quantization, and signed OTA updates.",
+    "standards": [
+      "Field model retraining-to-flight-ready signed bundle completes within 24 hours of sortie data ingest."
+    ],
+    "deliverables": [
+      "CDRL A032 Tactical Edge MLOps Operations Guide"
+    ]
+  },
+  {
+    "item_id": "5.6.2",
+    "title": "Ground Control Station Operator UI and HMT",
+    "text": "Ground Control Station Operator UI and HMT The Contractor shall deliver a supervisory-control GCS interface enabling one operator to task and monitor 4+ autonomous Group 3 UAS.",
+    "standards": [
+      "Operator cognitive workload stays below NASA-TLX 45 during 4-ship multi-tasking evaluations."
+    ],
+    "deliverables": [
+      "CDRL A033 GCS Human-Machine Teaming Report"
+    ]
+  },
+  {
+    "item_id": "5.6.3",
+    "title": "Flight-Line FSR and Depot Sustainment Support",
+    "text": "Flight-Line FSR and Depot Sustainment Support The Contractor shall provide Field Service Representatives for launch/recovery operations, payload swaps, and LRU turnaround.",
+    "standards": [
+      "Maintain >= 95% mission-capable aircraft availability across deployed test and exercise windows."
+    ],
+    "deliverables": [
+      "CDRL A034 Field Sustainment Availability Report"
+    ]
+  },
+  {
+    "item_id": "5.6.4",
+    "title": "Airframe and Edge Payload Spares and Reliability Tracking",
+    "text": "Airframe and Edge Payload Spares and Reliability Tracking The Contractor shall track MTBF, LRU spares inventory, and environmental wear across airborne mission computers and gimbals.",
+    "standards": [
+      "Critical LRU spare stock maintained at >= 98% fill rate with quarterly reliability growth tracking."
+    ],
+    "deliverables": [
+      "CDRL A035 Reliability and Spares Status Report"
+    ]
+  },
+  {
+    "item_id": "5.6.5",
+    "title": "Operator and Maintainer Training Curriculum",
+    "text": "Operator and Maintainer Training Curriculum The Contractor shall develop and deliver classroom, simulator, and flight-line training for military UAS operators and maintainers.",
+    "standards": [
+      "100% of initial cadre operators pass practical supervisory autonomy and contingency proficiency checks."
+    ],
+    "deliverables": [
+      "CDRL A036 Operator Training Curriculum"
+    ]
+  },
+  {
+    "item_id": "5.6.6",
+    "title": "Government Technical Data Package and Phase-Out Transition",
+    "text": "Government Technical Data Package and Phase-Out Transition The Contractor shall deliver complete source code, model training recipes, CAD/wiring drawings, and transition plan to government depot.",
+    "standards": [
+      "Government engineering team independently builds, signs, and flies a baseline autonomy release."
+    ],
+    "deliverables": [
+      "CDRL A037 Technical Data Package",
+      "CDRL A038 Transition Plan"
+    ]
+  }
+]

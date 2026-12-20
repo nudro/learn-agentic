@@ -1,0 +1,2332 @@
+{
+  "risks": [
+    {
+      "risk_id": "R-01",
+      "task_order_id": "TO-01",
+      "title": "UCI schema drift between government GCS and onboard autonomy modules",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Pin UCI release 2.4 schema in nightly CI and run joint interface checks.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-01-M2",
+      "score": 12
+    },
+    {
+      "risk_id": "R-02",
+      "task_order_id": "TO-01",
+      "title": "Subcontractor schedule slip on Group 3 airframe avionics bay ICD",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Hold bi-weekly mechanical/electrical ICD working groups with airframe OEM.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-01-M3",
+      "score": 9
+    },
+    {
+      "risk_id": "R-03",
+      "task_order_id": "TO-01",
+      "title": "EVM baseline variance from late GFE sensor delivery",
+      "likelihood": 2,
+      "impact": 4,
+      "mitigation": "Maintain surrogate EO/IR sensor bench to decouple software schedule.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-01-M4",
+      "score": 8
+    },
+    {
+      "risk_id": "R-04",
+      "task_order_id": "TO-01",
+      "title": "Configuration drift between flight-test and depot model repositories",
+      "likelihood": 2,
+      "impact": 3,
+      "mitigation": "Enforce signed SHA-256 release manifests before every flight build.",
+      "status": "closed",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-01-M5",
+      "score": 6
+    },
+    {
+      "risk_id": "R-05",
+      "task_order_id": "TO-02",
+      "title": "MIL-HDBK-516C airworthiness board review backlog",
+      "likelihood": 4,
+      "impact": 5,
+      "mitigation": "Submit incremental compliance artifacts 45 days ahead of FRR gates.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-02-M2",
+      "score": 20
+    },
+    {
+      "risk_id": "R-06",
+      "task_order_id": "TO-02",
+      "title": "Incomplete MIL-STD-882E hazard closure evidence for ML perception",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Bound ML perception outputs with deterministic runtime assurance monitor.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-02-M3",
+      "score": 16
+    },
+    {
+      "risk_id": "R-07",
+      "task_order_id": "TO-02",
+      "title": "Unresolved flight-termination system EMI coupling with edge GPU",
+      "likelihood": 3,
+      "impact": 5,
+      "mitigation": "Execute MIL-STD-461G pre-compliance chamber testing prior to HIL freeze.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-02-M4",
+      "score": 15
+    },
+    {
+      "risk_id": "R-08",
+      "task_order_id": "TO-02",
+      "title": "FRR documentation rework from late telemetry format changes",
+      "likelihood": 2,
+      "impact": 3,
+      "mitigation": "Freeze flight-test telemetry dictionary 30 days prior to TRR.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-02-M5",
+      "score": 6
+    },
+    {
+      "risk_id": "R-09",
+      "task_order_id": "TO-03",
+      "title": "INT8 TensorRT quantization recall drop on low-contrast thermal targets",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Use mixed FP8/INT8 per-channel calibration with 512 domain-matched frames.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-03-M2",
+      "score": 16
+    },
+    {
+      "risk_id": "R-10",
+      "task_order_id": "TO-03",
+      "title": "EO/IR gimbal vibration blur degrading ATR bounding-box confidence",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Add vibration-isolated mount and motion-blur augmentation in training.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-03-M3",
+      "score": 12
+    },
+    {
+      "risk_id": "R-11",
+      "task_order_id": "TO-03",
+      "title": "SAR-to-EO/IR timestamp skew causing track association splits",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Synchronize payloads via hardware PPS and PTP disciplined clocks.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-03-M4",
+      "score": 9
+    },
+    {
+      "risk_id": "R-12",
+      "task_order_id": "TO-03",
+      "title": "Training dataset class imbalance for maritime clutter backgrounds",
+      "likelihood": 2,
+      "impact": 4,
+      "mitigation": "Synthesize 20k photorealistic maritime frames in 6-DOF sensor simulator.",
+      "status": "closed",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-03-M5",
+      "score": 8
+    },
+    {
+      "risk_id": "R-13",
+      "task_order_id": "TO-04",
+      "title": "Airborne Jetson Orin thermal throttling above 15,000 ft MSL",
+      "likelihood": 4,
+      "impact": 5,
+      "mitigation": "Validate conduction-cooled chassis at altitude chamber +70 C soak.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-04-M2",
+      "score": 20
+    },
+    {
+      "risk_id": "R-14",
+      "task_order_id": "TO-04",
+      "title": "GPS-denied visual-inertial odometry drift over featureless desert terrain",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Fuse barometric altimeter and terrain-elevation matching into VIO filter.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-04-M3",
+      "score": 16
+    },
+    {
+      "risk_id": "R-15",
+      "task_order_id": "TO-04",
+      "title": "Non-cooperative aircraft detection false positives from cloud edges",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Add temporal multi-frame velocity gating to sense-and-avoid tracker.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-04-M4",
+      "score": 12
+    },
+    {
+      "risk_id": "R-16",
+      "task_order_id": "TO-04",
+      "title": "Payload power surge exceeding Group 3 alternator bus margin",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Enforce hardware 45 W power cap and staggered payload boot sequence.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-04-M5",
+      "score": 12
+    },
+    {
+      "risk_id": "R-17",
+      "task_order_id": "TO-05",
+      "title": "Onboard 3D replanner latency spike in dense pop-up threat corridors",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Bound anytime A* horizon and warm-start trajectories from prior cycle.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-05-M2",
+      "score": 12
+    },
+    {
+      "risk_id": "R-18",
+      "task_order_id": "TO-05",
+      "title": "Crosswind gust exceedance during autonomous net-recovery approach",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Add gust-rejection feedforward controller and automated go-around logic.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-05-M3",
+      "score": 16
+    },
+    {
+      "risk_id": "R-19",
+      "task_order_id": "TO-05",
+      "title": "Behavior-tree state race condition during simultaneous payload retasking",
+      "likelihood": 2,
+      "impact": 4,
+      "mitigation": "Verify state-machine invariants with formal model checking in SIL.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-05-M4",
+      "score": 8
+    },
+    {
+      "risk_id": "R-20",
+      "task_order_id": "TO-05",
+      "title": "Catapult rail launch sensor dropout on cold-weather mornings",
+      "likelihood": 2,
+      "impact": 3,
+      "mitigation": "Add redundant IMU launch-acceleration trigger with heated housing.",
+      "status": "closed",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-05-M5",
+      "score": 6
+    },
+    {
+      "risk_id": "R-21",
+      "task_order_id": "TO-06",
+      "title": "MUM-T collaborative task oscillation during intermittent mesh loss",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Use hysteresis-damped consensus auctions with 3-second hold timers.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-06-M2",
+      "score": 12
+    },
+    {
+      "risk_id": "R-22",
+      "task_order_id": "TO-06",
+      "title": "Runtime assurance monitor false-triggering during high-G evasive turns",
+      "likelihood": 3,
+      "impact": 5,
+      "mitigation": "Tune kinematic safety envelope margins against 6-DOF flight-test data.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-06-M3",
+      "score": 15
+    },
+    {
+      "risk_id": "R-23",
+      "task_order_id": "TO-06",
+      "title": "Lost-link return-to-base corridor conflict with active range traffic",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Pre-load altitude-stratified lost-link corridors per aircraft tail number.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-06-M4",
+      "score": 12
+    },
+    {
+      "risk_id": "R-24",
+      "task_order_id": "TO-06",
+      "title": "Multi-ship deconfliction latency scaling beyond 8 Group 3 airframes",
+      "likelihood": 2,
+      "impact": 4,
+      "mitigation": "Partition swarm into 4-ship tactical cells with hierarchical relay.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-06-M5",
+      "score": 8
+    },
+    {
+      "risk_id": "R-25",
+      "task_order_id": "TO-07",
+      "title": "Anti-jam MANET radio throughput collapse under wideband barrage EW",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Enable adaptive waveform hopping and fallback low-rate track mode.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-07-M2",
+      "score": 16
+    },
+    {
+      "risk_id": "R-26",
+      "task_order_id": "TO-07",
+      "title": "NSA Type-1 crypto key-fill unit lead-time delay",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Order long-lead crypto fill cables in Q1 and test with CSfC emulator.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-07-M3",
+      "score": 16
+    },
+    {
+      "risk_id": "R-27",
+      "task_order_id": "TO-07",
+      "title": "RMF ATO package CAT-II STIG findings on embedded Linux kernel",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Automate STIG hardening in Yocto/Buildroot image build pipeline.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-07-M4",
+      "score": 9
+    },
+    {
+      "risk_id": "R-28",
+      "task_order_id": "TO-07",
+      "title": "Antenna pattern nulling during steep Group 3 banking maneuvers",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Install dual-diversity top/bottom L-band blade antennas.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-07-M5",
+      "score": 9
+    },
+    {
+      "risk_id": "R-29",
+      "task_order_id": "TO-08",
+      "title": "Unsigned OTA model bundle rejected during field exercise rehearsal",
+      "likelihood": 2,
+      "impact": 3,
+      "mitigation": "Automate HSM signing and verification gate inside tactical MLOps CI.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-08-M2",
+      "score": 6
+    },
+    {
+      "risk_id": "R-30",
+      "task_order_id": "TO-08",
+      "title": "EMCON passive-mode switch leaving residual radar altimeter emission",
+      "likelihood": 3,
+      "impact": 5,
+      "mitigation": "Wire hardware RF-inhibit discrete from mission computer to all emitters.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-08-M3",
+      "score": 15
+    },
+    {
+      "risk_id": "R-31",
+      "task_order_id": "TO-08",
+      "title": "BLOS SATCOM link congestion dropping high-priority ATR target chips",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Implement priority-queued ROI compression capped at 64 kbps.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-08-M4",
+      "score": 9
+    },
+    {
+      "risk_id": "R-32",
+      "task_order_id": "TO-08",
+      "title": "Third-party CUDA/TensorRT library CVE discovered pre-flight",
+      "likelihood": 2,
+      "impact": 4,
+      "mitigation": "Maintain pinned air-gapped SBOM and rapid patch-verification bench.",
+      "status": "closed",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-08-M5",
+      "score": 8
+    },
+    {
+      "risk_id": "R-33",
+      "task_order_id": "TO-09",
+      "title": "6-DOF aerodynamic model mismatch at high angle-of-attack recovery",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Update stability derivatives from wind-tunnel and captive-carry logs.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-09-M2",
+      "score": 12
+    },
+    {
+      "risk_id": "R-34",
+      "task_order_id": "TO-09",
+      "title": "HIL sensor-injection frame drops causing artificial latency jitter",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Migrate HIL video injection to deterministic DMA capture cards.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-09-M3",
+      "score": 9
+    },
+    {
+      "risk_id": "R-35",
+      "task_order_id": "TO-09",
+      "title": "Nightly SIL cluster queue saturation before major release freezes",
+      "likelihood": 2,
+      "impact": 3,
+      "mitigation": "Shard 200-scenario suite across local DGX Spark worker nodes.",
+      "status": "closed",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-09-M4",
+      "score": 6
+    },
+    {
+      "risk_id": "R-36",
+      "task_order_id": "TO-09",
+      "title": "Avionics harness pinout mismatch on HIL bench Rev B",
+      "likelihood": 2,
+      "impact": 4,
+      "mitigation": "Run automated continuity and voltage-rail self-test before power-up.",
+      "status": "closed",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-09-M5",
+      "score": 8
+    },
+    {
+      "risk_id": "R-37",
+      "task_order_id": "TO-10",
+      "title": "Range airspace weather scrub compressing Group 3 flight-test window",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Reserve backup range days and prioritize high-risk test cards first.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-10-M2",
+      "score": 16
+    },
+    {
+      "risk_id": "R-38",
+      "task_order_id": "TO-10",
+      "title": "RF spectrum frequency deconfliction conflict with adjacent range user",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Submit DD Form 1494 spectrum allocation 120 days ahead of campaign.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-10-M3",
+      "score": 12
+    },
+    {
+      "risk_id": "R-39",
+      "task_order_id": "TO-10",
+      "title": "Captive-carry surrogate aircraft maintenance grounding",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Maintain secondary surrogate pod mount qualification.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-10-M4",
+      "score": 9
+    },
+    {
+      "risk_id": "R-40",
+      "task_order_id": "TO-10",
+      "title": "Telemetry ground-station recording gap during long-range BLOS leg",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Buffer full-rate telemetry on onboard NVMe with post-flight sync.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-10-M5",
+      "score": 12
+    },
+    {
+      "risk_id": "R-41",
+      "task_order_id": "TO-11",
+      "title": "Disconnected tactical MLOps retraining exceeding 24-hour SLA",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Pre-stage incremental LoRA/fine-tuning recipes on ruggedized edge server.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-11-M2",
+      "score": 12
+    },
+    {
+      "risk_id": "R-42",
+      "task_order_id": "TO-11",
+      "title": "GCS operator alert fatigue during 4-ship simultaneous target cueing",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Aggregate low-confidence cues and run NASA-TLX usability iterations.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-11-M3",
+      "score": 16
+    },
+    {
+      "risk_id": "R-43",
+      "task_order_id": "TO-11",
+      "title": "Flight-line FSR coverage gap across overlapping range deployments",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Cross-train two backup depot technicians for flight-line certification.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-11-M4",
+      "score": 9
+    },
+    {
+      "risk_id": "R-44",
+      "task_order_id": "TO-11",
+      "title": "OTA model sync interrupted by intermittent flight-line Wi-Fi",
+      "likelihood": 2,
+      "impact": 3,
+      "mitigation": "Use resumable content-addressed chunk transfers with SHA-256 checks.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-11-M5",
+      "score": 6
+    },
+    {
+      "risk_id": "R-45",
+      "task_order_id": "TO-12",
+      "title": "Long-lead EO/IR gimbal spare replenishment exceeding 90 days",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Procure 20% initial spares buffer and qualify secondary optics vendor.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-12-M2",
+      "score": 16
+    },
+    {
+      "risk_id": "R-46",
+      "task_order_id": "TO-12",
+      "title": "Initial military cadre training delayed by range simulator downtime",
+      "likelihood": 3,
+      "impact": 3,
+      "mitigation": "Deploy portable laptop-based GCS/SIL trainer kits for classroom phase.",
+      "status": "mitigated",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-12-M3",
+      "score": 9
+    },
+    {
+      "risk_id": "R-47",
+      "task_order_id": "TO-12",
+      "title": "Government depot build-environment divergence during TDP handoff",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Deliver reproducible container images and run shadow depot build dry-run.",
+      "status": "open",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-12-M4",
+      "score": 12
+    },
+    {
+      "risk_id": "R-48",
+      "task_order_id": "TO-12",
+      "title": "Incomplete LRU reliability data from early prototype sorties",
+      "likelihood": 2,
+      "impact": 3,
+      "mitigation": "Automate post-flight LRU health-log ingestion into FRACAS database.",
+      "status": "closed",
+      "linked_task_order_ids": [],
+      "trigger_milestone_id": "TO-12-M5",
+      "score": 6
+    },
+    {
+      "risk_id": "R-49",
+      "task_order_id": "TO-02",
+      "title": "TO-01 critical design slip cascades into TO-02 integration readiness (Program Governance, MOSA/UCI Architecture & Baselines -> MIL-HDBK-516C Airworthiness, Safety & FRR Governance)",
+      "likelihood": 3,
+      "impact": 5,
+      "mitigation": "Track TO-01-M3 weekly against TO-02-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-01"
+      ],
+      "trigger_milestone_id": "TO-01-M3",
+      "score": 15
+    },
+    {
+      "risk_id": "R-50",
+      "task_order_id": "TO-02",
+      "title": "TO-05 critical design slip cascades into TO-02 integration readiness (Autonomy Core, Threat-Aware Routing & Auto Launch/Recovery -> MIL-HDBK-516C Airworthiness, Safety & FRR Governance)",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Track TO-05-M3 weekly against TO-02-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-05"
+      ],
+      "trigger_milestone_id": "TO-05-M3",
+      "score": 12
+    },
+    {
+      "risk_id": "R-51",
+      "task_order_id": "TO-03",
+      "title": "TO-01 critical design slip cascades into TO-03 integration readiness (Program Governance, MOSA/UCI Architecture & Baselines -> Onboard EO/IR-SAR ATR, TensorRT Quantization & Fusion)",
+      "likelihood": 2,
+      "impact": 5,
+      "mitigation": "Track TO-01-M3 weekly against TO-03-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-01"
+      ],
+      "trigger_milestone_id": "TO-01-M3",
+      "score": 10
+    },
+    {
+      "risk_id": "R-52",
+      "task_order_id": "TO-04",
+      "title": "TO-01 critical design slip cascades into TO-04 integration readiness (Program Governance, MOSA/UCI Architecture & Baselines -> GPS-Denied Navigation, Sense-and-Avoid & Low-SWaP-C Payload)",
+      "likelihood": 4,
+      "impact": 5,
+      "mitigation": "Track TO-01-M3 weekly against TO-04-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-01"
+      ],
+      "trigger_milestone_id": "TO-01-M3",
+      "score": 20
+    },
+    {
+      "risk_id": "R-53",
+      "task_order_id": "TO-04",
+      "title": "TO-03 critical design slip cascades into TO-04 integration readiness (Onboard EO/IR-SAR ATR, TensorRT Quantization & Fusion -> GPS-Denied Navigation, Sense-and-Avoid & Low-SWaP-C Payload)",
+      "likelihood": 4,
+      "impact": 5,
+      "mitigation": "Track TO-03-M3 weekly against TO-04-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-03"
+      ],
+      "trigger_milestone_id": "TO-03-M3",
+      "score": 20
+    },
+    {
+      "risk_id": "R-54",
+      "task_order_id": "TO-04",
+      "title": "TO-09 critical design slip cascades into TO-04 integration readiness (6-DOF Physics Simulator, HIL Avionics Bench & Nightly SIL CI -> GPS-Denied Navigation, Sense-and-Avoid & Low-SWaP-C Payload)",
+      "likelihood": 4,
+      "impact": 5,
+      "mitigation": "Track TO-09-M3 weekly against TO-04-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-09"
+      ],
+      "trigger_milestone_id": "TO-09-M3",
+      "score": 20
+    },
+    {
+      "risk_id": "R-55",
+      "task_order_id": "TO-05",
+      "title": "TO-01 critical design slip cascades into TO-05 integration readiness (Program Governance, MOSA/UCI Architecture & Baselines -> Autonomy Core, Threat-Aware Routing & Auto Launch/Recovery)",
+      "likelihood": 3,
+      "impact": 5,
+      "mitigation": "Track TO-01-M3 weekly against TO-05-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-01"
+      ],
+      "trigger_milestone_id": "TO-01-M3",
+      "score": 15
+    },
+    {
+      "risk_id": "R-56",
+      "task_order_id": "TO-05",
+      "title": "TO-09 critical design slip cascades into TO-05 integration readiness (6-DOF Physics Simulator, HIL Avionics Bench & Nightly SIL CI -> Autonomy Core, Threat-Aware Routing & Auto Launch/Recovery)",
+      "likelihood": 3,
+      "impact": 5,
+      "mitigation": "Track TO-09-M3 weekly against TO-05-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-09"
+      ],
+      "trigger_milestone_id": "TO-09-M3",
+      "score": 15
+    },
+    {
+      "risk_id": "R-57",
+      "task_order_id": "TO-06",
+      "title": "TO-05 critical design slip cascades into TO-06 integration readiness (Autonomy Core, Threat-Aware Routing & Auto Launch/Recovery -> MUM-T Swarm Teaming, Runtime Assurance & Lost-Link Autonomy)",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Track TO-05-M3 weekly against TO-06-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-05"
+      ],
+      "trigger_milestone_id": "TO-05-M3",
+      "score": 12
+    },
+    {
+      "risk_id": "R-58",
+      "task_order_id": "TO-06",
+      "title": "TO-07 critical design slip cascades into TO-06 integration readiness (Anti-Jam Mesh Datalinks, Type-1 C2 & Tactical RMF/ATO -> MUM-T Swarm Teaming, Runtime Assurance & Lost-Link Autonomy)",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Track TO-07-M3 weekly against TO-06-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-07"
+      ],
+      "trigger_milestone_id": "TO-07-M3",
+      "score": 12
+    },
+    {
+      "risk_id": "R-59",
+      "task_order_id": "TO-07",
+      "title": "TO-01 critical design slip cascades into TO-07 integration readiness (Program Governance, MOSA/UCI Architecture & Baselines -> Anti-Jam Mesh Datalinks, Type-1 C2 & Tactical RMF/ATO)",
+      "likelihood": 2,
+      "impact": 5,
+      "mitigation": "Track TO-01-M3 weekly against TO-07-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-01"
+      ],
+      "trigger_milestone_id": "TO-01-M3",
+      "score": 10
+    },
+    {
+      "risk_id": "R-60",
+      "task_order_id": "TO-08",
+      "title": "TO-03 critical design slip cascades into TO-08 integration readiness (Onboard EO/IR-SAR ATR, TensorRT Quantization & Fusion -> AI Weight Signing, EMCON Protection & BLOS Compression)",
+      "likelihood": 3,
+      "impact": 5,
+      "mitigation": "Track TO-03-M3 weekly against TO-08-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-03"
+      ],
+      "trigger_milestone_id": "TO-03-M3",
+      "score": 15
+    },
+    {
+      "risk_id": "R-61",
+      "task_order_id": "TO-08",
+      "title": "TO-07 critical design slip cascades into TO-08 integration readiness (Anti-Jam Mesh Datalinks, Type-1 C2 & Tactical RMF/ATO -> AI Weight Signing, EMCON Protection & BLOS Compression)",
+      "likelihood": 3,
+      "impact": 4,
+      "mitigation": "Track TO-07-M3 weekly against TO-08-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-07"
+      ],
+      "trigger_milestone_id": "TO-07-M3",
+      "score": 12
+    },
+    {
+      "risk_id": "R-62",
+      "task_order_id": "TO-09",
+      "title": "TO-01 critical design slip cascades into TO-09 integration readiness (Program Governance, MOSA/UCI Architecture & Baselines -> 6-DOF Physics Simulator, HIL Avionics Bench & Nightly SIL CI)",
+      "likelihood": 2,
+      "impact": 5,
+      "mitigation": "Track TO-01-M3 weekly against TO-09-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-01"
+      ],
+      "trigger_milestone_id": "TO-01-M3",
+      "score": 10
+    },
+    {
+      "risk_id": "R-63",
+      "task_order_id": "TO-10",
+      "title": "TO-02 critical design slip cascades into TO-10 integration readiness (MIL-HDBK-516C Airworthiness, Safety & FRR Governance -> Captive-Carry, Group 3 Range Flight Test & Stress Validation)",
+      "likelihood": 5,
+      "impact": 4,
+      "mitigation": "Track TO-02-M3 weekly against TO-10-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-02"
+      ],
+      "trigger_milestone_id": "TO-02-M3",
+      "score": 20
+    },
+    {
+      "risk_id": "R-64",
+      "task_order_id": "TO-10",
+      "title": "TO-04 critical design slip cascades into TO-10 integration readiness (GPS-Denied Navigation, Sense-and-Avoid & Low-SWaP-C Payload -> Captive-Carry, Group 3 Range Flight Test & Stress Validation)",
+      "likelihood": 5,
+      "impact": 3,
+      "mitigation": "Track TO-04-M3 weekly against TO-10-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-04"
+      ],
+      "trigger_milestone_id": "TO-04-M3",
+      "score": 15
+    },
+    {
+      "risk_id": "R-65",
+      "task_order_id": "TO-10",
+      "title": "TO-06 critical design slip cascades into TO-10 integration readiness (MUM-T Swarm Teaming, Runtime Assurance & Lost-Link Autonomy -> Captive-Carry, Group 3 Range Flight Test & Stress Validation)",
+      "likelihood": 5,
+      "impact": 4,
+      "mitigation": "Track TO-06-M3 weekly against TO-10-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-06"
+      ],
+      "trigger_milestone_id": "TO-06-M3",
+      "score": 20
+    },
+    {
+      "risk_id": "R-66",
+      "task_order_id": "TO-10",
+      "title": "TO-09 critical design slip cascades into TO-10 integration readiness (6-DOF Physics Simulator, HIL Avionics Bench & Nightly SIL CI -> Captive-Carry, Group 3 Range Flight Test & Stress Validation)",
+      "likelihood": 5,
+      "impact": 5,
+      "mitigation": "Track TO-09-M3 weekly against TO-10-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-09"
+      ],
+      "trigger_milestone_id": "TO-09-M3",
+      "score": 25
+    },
+    {
+      "risk_id": "R-67",
+      "task_order_id": "TO-11",
+      "title": "TO-03 critical design slip cascades into TO-11 integration readiness (Onboard EO/IR-SAR ATR, TensorRT Quantization & Fusion -> Tactical Edge MLOps, Multi-Ship GCS UI & Flight-Line FSR)",
+      "likelihood": 4,
+      "impact": 5,
+      "mitigation": "Track TO-03-M3 weekly against TO-11-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-03"
+      ],
+      "trigger_milestone_id": "TO-03-M3",
+      "score": 20
+    },
+    {
+      "risk_id": "R-68",
+      "task_order_id": "TO-11",
+      "title": "TO-06 critical design slip cascades into TO-11 integration readiness (MUM-T Swarm Teaming, Runtime Assurance & Lost-Link Autonomy -> Tactical Edge MLOps, Multi-Ship GCS UI & Flight-Line FSR)",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Track TO-06-M3 weekly against TO-11-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-06"
+      ],
+      "trigger_milestone_id": "TO-06-M3",
+      "score": 16
+    },
+    {
+      "risk_id": "R-69",
+      "task_order_id": "TO-11",
+      "title": "TO-08 critical design slip cascades into TO-11 integration readiness (AI Weight Signing, EMCON Protection & BLOS Compression -> Tactical Edge MLOps, Multi-Ship GCS UI & Flight-Line FSR)",
+      "likelihood": 4,
+      "impact": 4,
+      "mitigation": "Track TO-08-M3 weekly against TO-11-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-08"
+      ],
+      "trigger_milestone_id": "TO-08-M3",
+      "score": 16
+    },
+    {
+      "risk_id": "R-70",
+      "task_order_id": "TO-12",
+      "title": "TO-02 critical design slip cascades into TO-12 integration readiness (MIL-HDBK-516C Airworthiness, Safety & FRR Governance -> LRU Spares Reliability, Cadre Training & Depot Transition)",
+      "likelihood": 5,
+      "impact": 4,
+      "mitigation": "Track TO-02-M3 weekly against TO-12-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-02"
+      ],
+      "trigger_milestone_id": "TO-02-M3",
+      "score": 20
+    },
+    {
+      "risk_id": "R-71",
+      "task_order_id": "TO-12",
+      "title": "TO-08 critical design slip cascades into TO-12 integration readiness (AI Weight Signing, EMCON Protection & BLOS Compression -> LRU Spares Reliability, Cadre Training & Depot Transition)",
+      "likelihood": 5,
+      "impact": 4,
+      "mitigation": "Track TO-08-M3 weekly against TO-12-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-08"
+      ],
+      "trigger_milestone_id": "TO-08-M3",
+      "score": 20
+    },
+    {
+      "risk_id": "R-72",
+      "task_order_id": "TO-12",
+      "title": "TO-10 critical design slip cascades into TO-12 integration readiness (Captive-Carry, Group 3 Range Flight Test & Stress Validation -> LRU Spares Reliability, Cadre Training & Depot Transition)",
+      "likelihood": 5,
+      "impact": 3,
+      "mitigation": "Track TO-10-M3 weekly against TO-12-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-10"
+      ],
+      "trigger_milestone_id": "TO-10-M3",
+      "score": 15
+    },
+    {
+      "risk_id": "R-73",
+      "task_order_id": "TO-12",
+      "title": "TO-11 critical design slip cascades into TO-12 integration readiness (Tactical Edge MLOps, Multi-Ship GCS UI & Flight-Line FSR -> LRU Spares Reliability, Cadre Training & Depot Transition)",
+      "likelihood": 5,
+      "impact": 3,
+      "mitigation": "Track TO-11-M3 weekly against TO-12-M4 entry criteria and hold joint interface working groups.",
+      "status": "open",
+      "linked_task_order_ids": [
+        "TO-11"
+      ],
+      "trigger_milestone_id": "TO-11-M3",
+      "score": 15
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "ACT-01",
+      "task_order_id": "TO-01",
+      "title": "Baseline Group 3 Edge Autonomy IMS and EVM WBS with COR",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2026-10-26",
+      "status": "closed",
+      "risk_id": null,
+      "milestone_id": "TO-01-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-02",
+      "task_order_id": "TO-01",
+      "title": "Publish OMS/UCI 2.4 service interface control document",
+      "owner": "Chief UAS Systems Architect",
+      "due_date": "2026-11-30",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-01-M2",
+      "depends_on": [
+        "ACT-01"
+      ]
+    },
+    {
+      "action_id": "ACT-03",
+      "task_order_id": "TO-01",
+      "title": "Stand up reproducible SHA-256 release manifest pipeline",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2026-12-15",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-01-M3",
+      "depends_on": [
+        "ACT-02"
+      ]
+    },
+    {
+      "action_id": "ACT-04",
+      "task_order_id": "TO-01",
+      "title": "Conduct Q1 architecture alignment TIM with airframe OEM",
+      "owner": "Chief UAS Systems Architect",
+      "due_date": "2026-12-30",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-01-M4",
+      "depends_on": [
+        "ACT-03"
+      ]
+    },
+    {
+      "action_id": "ACT-05",
+      "task_order_id": "TO-01",
+      "title": "Audit subcontractor configuration baseline deliverables",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2027-02-28",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-01-M5",
+      "depends_on": [
+        "ACT-04"
+      ]
+    },
+    {
+      "action_id": "ACT-06",
+      "task_order_id": "TO-02",
+      "title": "Submit MIL-HDBK-516C airworthiness certification basis",
+      "owner": "Airworthiness & Flight Safety Engineer",
+      "due_date": "2026-11-15",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-02-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-07",
+      "task_order_id": "TO-02",
+      "title": "Complete MIL-STD-882E preliminary hazard analysis for ATR",
+      "owner": "Airworthiness & Flight Safety Engineer",
+      "due_date": "2027-01-04",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-02-M2",
+      "depends_on": [
+        "ACT-06"
+      ]
+    },
+    {
+      "action_id": "ACT-08",
+      "task_order_id": "TO-02",
+      "title": "Schedule MIL-STD-461G EMI/EMC chamber slot for mission computer",
+      "owner": "Avionics & Low-SWaP-C Hardware Engineer",
+      "due_date": "2027-01-29",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-02-M3",
+      "depends_on": [
+        "ACT-07"
+      ]
+    },
+    {
+      "action_id": "ACT-09",
+      "task_order_id": "TO-02",
+      "title": "Freeze flight-test telemetry dictionary for TRR",
+      "owner": "UAS Flight Test & Telemetry Engineer",
+      "due_date": "2027-03-10",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-02-M4",
+      "depends_on": [
+        "ACT-08"
+      ]
+    },
+    {
+      "action_id": "ACT-10",
+      "task_order_id": "TO-02",
+      "title": "Assemble Flight Readiness Review board package for Campaign 1",
+      "owner": "Flight Test Director",
+      "due_date": "2027-04-29",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-02-M5",
+      "depends_on": [
+        "ACT-09"
+      ]
+    },
+    {
+      "action_id": "ACT-11",
+      "task_order_id": "TO-03",
+      "title": "Curate 50k annotated EO/IR and SAR ATR validation frames",
+      "owner": "Embedded Computer Vision Engineer",
+      "due_date": "2026-11-20",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-03-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-12",
+      "task_order_id": "TO-03",
+      "title": "Deliver FP8/INT8 TensorRT calibration benchmark on Jetson Orin",
+      "owner": "TensorRT & Edge Optimization Engineer",
+      "due_date": "2026-12-25",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-03-M2",
+      "depends_on": [
+        "ACT-11"
+      ]
+    },
+    {
+      "action_id": "ACT-13",
+      "task_order_id": "TO-03",
+      "title": "Verify hardware PPS/PTP timestamp alignment across payloads",
+      "owner": "Sensor Fusion & Payload Engineer",
+      "due_date": "2027-01-19",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-03-M3",
+      "depends_on": [
+        "ACT-12"
+      ]
+    },
+    {
+      "action_id": "ACT-14",
+      "task_order_id": "TO-03",
+      "title": "Benchmark multi-sensor track geolocation CEP on bench data",
+      "owner": "Sensor Fusion & Payload Engineer",
+      "due_date": "2027-03-05",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-03-M4",
+      "depends_on": [
+        "ACT-13"
+      ]
+    },
+    {
+      "action_id": "ACT-15",
+      "task_order_id": "TO-03",
+      "title": "Publish Edge ATR Model Evaluation Report v1.0",
+      "owner": "Edge AI / ML Architect",
+      "due_date": "2027-04-14",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-03-M5",
+      "depends_on": [
+        "ACT-14"
+      ]
+    },
+    {
+      "action_id": "ACT-16",
+      "task_order_id": "TO-04",
+      "title": "Complete conduction-cooled payload thermal chamber soak test",
+      "owner": "Avionics & Low-SWaP-C Hardware Engineer",
+      "due_date": "2026-12-10",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-04-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-17",
+      "task_order_id": "TO-04",
+      "title": "Validate GPS-denied VIO drift over 45-minute synthetic sortie",
+      "owner": "Embedded Computer Vision Engineer",
+      "due_date": "2027-01-24",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-04-M2",
+      "depends_on": [
+        "ACT-16"
+      ]
+    },
+    {
+      "action_id": "ACT-18",
+      "task_order_id": "TO-04",
+      "title": "Tune detect-and-avoid multi-frame clutter rejection filter",
+      "owner": "Sensor Fusion & Payload Engineer",
+      "due_date": "2027-02-23",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-04-M3",
+      "depends_on": [
+        "ACT-17"
+      ]
+    },
+    {
+      "action_id": "ACT-19",
+      "task_order_id": "TO-04",
+      "title": "Verify 45 W peak power governor under full perception load",
+      "owner": "TensorRT & Edge Optimization Engineer",
+      "due_date": "2027-03-30",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-04-M4",
+      "depends_on": [
+        "ACT-18"
+      ]
+    },
+    {
+      "action_id": "ACT-20",
+      "task_order_id": "TO-04",
+      "title": "Deliver SWaP-C Thermal and Power Compliance Report",
+      "owner": "Avionics & Low-SWaP-C Hardware Engineer",
+      "due_date": "2027-05-09",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-04-M5",
+      "depends_on": [
+        "ACT-19"
+      ]
+    },
+    {
+      "action_id": "ACT-21",
+      "task_order_id": "TO-05",
+      "title": "Implement deterministic behavior-tree mission executive core",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2026-12-05",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-05-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-22",
+      "task_order_id": "TO-05",
+      "title": "Benchmark 3D threat-ring replanner latency under 250 ms budget",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-01-19",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-05-M2",
+      "depends_on": [
+        "ACT-21"
+      ]
+    },
+    {
+      "action_id": "ACT-23",
+      "task_order_id": "TO-05",
+      "title": "Validate 25-knot crosswind autonomous net-recovery controller",
+      "owner": "GNC & Flight Controls Engineer",
+      "due_date": "2027-03-15",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-05-M3",
+      "depends_on": [
+        "ACT-22"
+      ]
+    },
+    {
+      "action_id": "ACT-24",
+      "task_order_id": "TO-05",
+      "title": "Verify deterministic flight-log replay in nightly SIL",
+      "owner": "HIL / SIL Simulation Engineer",
+      "due_date": "2027-04-09",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-05-M4",
+      "depends_on": [
+        "ACT-23"
+      ]
+    },
+    {
+      "action_id": "ACT-25",
+      "task_order_id": "TO-05",
+      "title": "Deliver Autonomy Core Software Design Document",
+      "owner": "Chief UAS Systems Architect",
+      "due_date": "2027-05-19",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-05-M5",
+      "depends_on": [
+        "ACT-24"
+      ]
+    },
+    {
+      "action_id": "ACT-26",
+      "task_order_id": "TO-06",
+      "title": "Run 10,000-case Monte Carlo geofence safety verification",
+      "owner": "Airworthiness & Flight Safety Engineer",
+      "due_date": "2027-01-14",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-06-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-27",
+      "task_order_id": "TO-06",
+      "title": "Demonstrate 8-ship MUM-T wingman-attrition reallocation in SIL",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-02-18",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-06-M2",
+      "depends_on": [
+        "ACT-26"
+      ]
+    },
+    {
+      "action_id": "ACT-28",
+      "task_order_id": "TO-06",
+      "title": "Validate 5-second lost-link contingency transition matrix",
+      "owner": "GNC & Flight Controls Engineer",
+      "due_date": "2027-03-25",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-06-M3",
+      "depends_on": [
+        "ACT-27"
+      ]
+    },
+    {
+      "action_id": "ACT-29",
+      "task_order_id": "TO-06",
+      "title": "Verify hardware-isolated runtime assurance override latency",
+      "owner": "Airworthiness & Flight Safety Engineer",
+      "due_date": "2027-05-04",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-06-M4",
+      "depends_on": [
+        "ACT-28"
+      ]
+    },
+    {
+      "action_id": "ACT-30",
+      "task_order_id": "TO-06",
+      "title": "Publish MUM-T Collaborative Autonomy Specification",
+      "owner": "Chief UAS Systems Architect",
+      "due_date": "2027-06-08",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-06-M5",
+      "depends_on": [
+        "ACT-29"
+      ]
+    },
+    {
+      "action_id": "ACT-31",
+      "task_order_id": "TO-07",
+      "title": "Integrate anti-jam MANET mesh radio on avionics test bed",
+      "owner": "Tactical Datalinks & RF Engineer",
+      "due_date": "2026-12-15",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-07-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-32",
+      "task_order_id": "TO-07",
+      "title": "Complete Type-1 and CSfC dual-layer C2 packet inspection",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-02-03",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-07-M2",
+      "depends_on": [
+        "ACT-31"
+      ]
+    },
+    {
+      "action_id": "ACT-33",
+      "task_order_id": "TO-07",
+      "title": "Remediate all CAT-I and CAT-II STIG findings on mission OS",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-03-10",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-07-M3",
+      "depends_on": [
+        "ACT-32"
+      ]
+    },
+    {
+      "action_id": "ACT-34",
+      "task_order_id": "TO-07",
+      "title": "Measure dual-diversity antenna link margin in bank-angle test",
+      "owner": "Tactical Datalinks & RF Engineer",
+      "due_date": "2027-04-14",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-07-M4",
+      "depends_on": [
+        "ACT-33"
+      ]
+    },
+    {
+      "action_id": "ACT-35",
+      "task_order_id": "TO-07",
+      "title": "Submit Tactical Mission Computer RMF ATO Package",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-05-29",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-07-M5",
+      "depends_on": [
+        "ACT-34"
+      ]
+    },
+    {
+      "action_id": "ACT-36",
+      "task_order_id": "TO-08",
+      "title": "Enable HSM cryptographic signing for all edge AI model weights",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-01-04",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-08-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-37",
+      "task_order_id": "TO-08",
+      "title": "Verify secure-boot rejection of tampered model weights",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-02-08",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-08-M2",
+      "depends_on": [
+        "ACT-36"
+      ]
+    },
+    {
+      "action_id": "ACT-38",
+      "task_order_id": "TO-08",
+      "title": "Test hardware RF-inhibit discrete for 500 ms EMCON switch",
+      "owner": "Tactical Datalinks & RF Engineer",
+      "due_date": "2027-03-20",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-08-M3",
+      "depends_on": [
+        "ACT-37"
+      ]
+    },
+    {
+      "action_id": "ACT-39",
+      "task_order_id": "TO-08",
+      "title": "Validate 64 kbps BLOS ATR target-chip ROI compression",
+      "owner": "TensorRT & Edge Optimization Engineer",
+      "due_date": "2027-04-24",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-08-M4",
+      "depends_on": [
+        "ACT-38"
+      ]
+    },
+    {
+      "action_id": "ACT-40",
+      "task_order_id": "TO-08",
+      "title": "Publish AI Supply-Chain SBOM and Integrity Report",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-06-03",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-08-M5",
+      "depends_on": [
+        "ACT-39"
+      ]
+    },
+    {
+      "action_id": "ACT-41",
+      "task_order_id": "TO-09",
+      "title": "Correlate 6-DOF Group 3 aerodynamic model to baseline flight logs",
+      "owner": "GNC & Flight Controls Engineer",
+      "due_date": "2026-11-25",
+      "status": "closed",
+      "risk_id": null,
+      "milestone_id": "TO-09-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-42",
+      "task_order_id": "TO-09",
+      "title": "Commission Rev B HIL avionics and edge-GPU test bench",
+      "owner": "Avionics & Low-SWaP-C Hardware Engineer",
+      "due_date": "2026-12-30",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-09-M2",
+      "depends_on": [
+        "ACT-41"
+      ]
+    },
+    {
+      "action_id": "ACT-43",
+      "task_order_id": "TO-09",
+      "title": "Deploy 200-scenario nightly SIL regression suite on DGX Spark",
+      "owner": "HIL / SIL Simulation Engineer",
+      "due_date": "2027-01-24",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-09-M3",
+      "depends_on": [
+        "ACT-42"
+      ]
+    },
+    {
+      "action_id": "ACT-44",
+      "task_order_id": "TO-09",
+      "title": "Validate zero-drop DMA sensor injection on HIL bench",
+      "owner": "HIL / SIL Simulation Engineer",
+      "due_date": "2027-02-28",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-09-M4",
+      "depends_on": [
+        "ACT-43"
+      ]
+    },
+    {
+      "action_id": "ACT-45",
+      "task_order_id": "TO-09",
+      "title": "Deliver HIL Test Bench Acceptance Report",
+      "owner": "HIL / SIL Simulation Engineer",
+      "due_date": "2027-04-19",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-09-M5",
+      "depends_on": [
+        "ACT-44"
+      ]
+    },
+    {
+      "action_id": "ACT-46",
+      "task_order_id": "TO-10",
+      "title": "Submit DD Form 1494 RF spectrum allocation for range campaign",
+      "owner": "Tactical Datalinks & RF Engineer",
+      "due_date": "2027-01-24",
+      "status": "in_progress",
+      "risk_id": null,
+      "milestone_id": "TO-10-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-47",
+      "task_order_id": "TO-10",
+      "title": "Execute 20-hour captive-carry surrogate perception campaign",
+      "owner": "Flight Test Director",
+      "due_date": "2027-03-25",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-10-M2",
+      "depends_on": [
+        "ACT-46"
+      ]
+    },
+    {
+      "action_id": "ACT-48",
+      "task_order_id": "TO-10",
+      "title": "Complete 30-sortie Group 3 autonomous range flight campaign",
+      "owner": "Flight Test Director",
+      "due_date": "2027-06-23",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-10-M3",
+      "depends_on": [
+        "ACT-47"
+      ]
+    },
+    {
+      "action_id": "ACT-49",
+      "task_order_id": "TO-10",
+      "title": "Run adversarial GNSS-spoofing and fault-injection test cards",
+      "owner": "UAS Flight Test & Telemetry Engineer",
+      "due_date": "2027-07-18",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-10-M4",
+      "depends_on": [
+        "ACT-48"
+      ]
+    },
+    {
+      "action_id": "ACT-50",
+      "task_order_id": "TO-10",
+      "title": "Publish Group 3 Range Flight Test and Resilience Reports",
+      "owner": "Flight Test Director",
+      "due_date": "2027-08-17",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-10-M5",
+      "depends_on": [
+        "ACT-49"
+      ]
+    },
+    {
+      "action_id": "ACT-51",
+      "task_order_id": "TO-11",
+      "title": "Demonstrate 24-hour disconnected tactical MLOps OTA turnaround",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-04-04",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-11-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-52",
+      "task_order_id": "TO-11",
+      "title": "Conduct 4-ship GCS NASA-TLX operator workload evaluation",
+      "owner": "GCS & Human-Machine Teaming Engineer",
+      "due_date": "2027-05-14",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-11-M2",
+      "depends_on": [
+        "ACT-51"
+      ]
+    },
+    {
+      "action_id": "ACT-53",
+      "task_order_id": "TO-11",
+      "title": "Certify flight-line FSR team for Group 3 launch and recovery",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-06-13",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-11-M3",
+      "depends_on": [
+        "ACT-52"
+      ]
+    },
+    {
+      "action_id": "ACT-54",
+      "task_order_id": "TO-11",
+      "title": "Validate resumable SHA-256 OTA model sync over tactical link",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-07-13",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-11-M4",
+      "depends_on": [
+        "ACT-53"
+      ]
+    },
+    {
+      "action_id": "ACT-55",
+      "task_order_id": "TO-11",
+      "title": "Deliver Field Sustainment Availability Report",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-08-27",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-11-M5",
+      "depends_on": [
+        "ACT-54"
+      ]
+    },
+    {
+      "action_id": "ACT-56",
+      "task_order_id": "TO-12",
+      "title": "Establish 98% fill-rate critical LRU spares inventory",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-05-04",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-12-M1",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-57",
+      "task_order_id": "TO-12",
+      "title": "Deliver classroom and SIL operator training curriculum",
+      "owner": "GCS & Human-Machine Teaming Engineer",
+      "due_date": "2027-06-18",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-12-M2",
+      "depends_on": [
+        "ACT-56"
+      ]
+    },
+    {
+      "action_id": "ACT-58",
+      "task_order_id": "TO-12",
+      "title": "Certify initial military operator and maintainer cadre",
+      "owner": "Flight Test Director",
+      "due_date": "2027-07-23",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-12-M3",
+      "depends_on": [
+        "ACT-57"
+      ]
+    },
+    {
+      "action_id": "ACT-59",
+      "task_order_id": "TO-12",
+      "title": "Run shadow government depot build and signing dry-run",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-08-22",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-12-M4",
+      "depends_on": [
+        "ACT-58"
+      ]
+    },
+    {
+      "action_id": "ACT-60",
+      "task_order_id": "TO-12",
+      "title": "Deliver final Technical Data Package and Transition Plan",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2027-09-16",
+      "status": "open",
+      "risk_id": null,
+      "milestone_id": "TO-12-M5",
+      "depends_on": [
+        "ACT-59"
+      ]
+    },
+    {
+      "action_id": "ACT-61",
+      "task_order_id": "TO-01",
+      "title": "Mitigate R-01: Pin UCI release 2.4 schema in nightly CI and run joint interface checks.",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2026-11-13",
+      "status": "open",
+      "risk_id": "R-01",
+      "milestone_id": "TO-01-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-62",
+      "task_order_id": "TO-01",
+      "title": "Mitigate R-02: Hold bi-weekly mechanical/electrical ICD working groups with airframe OEM.",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2027-01-10",
+      "status": "open",
+      "risk_id": "R-02",
+      "milestone_id": "TO-01-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-63",
+      "task_order_id": "TO-02",
+      "title": "Mitigate R-05: Submit incremental compliance artifacts 45 days ahead of FRR gates.",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2026-11-22",
+      "status": "open",
+      "risk_id": "R-05",
+      "milestone_id": "TO-02-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-64",
+      "task_order_id": "TO-02",
+      "title": "Mitigate R-06: Bound ML perception outputs with deterministic runtime assurance monitor.",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2027-01-12",
+      "status": "open",
+      "risk_id": "R-06",
+      "milestone_id": "TO-02-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-65",
+      "task_order_id": "TO-02",
+      "title": "Mitigate R-07: Execute MIL-STD-461G pre-compliance chamber testing prior to HIL freeze.",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2027-03-08",
+      "status": "open",
+      "risk_id": "R-07",
+      "milestone_id": "TO-02-M4",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-66",
+      "task_order_id": "TO-03",
+      "title": "Mitigate R-09: Use mixed FP8/INT8 per-channel calibration with 512 domain-matched frames.",
+      "owner": "Edge AI / ML Architect",
+      "due_date": "2026-11-06",
+      "status": "open",
+      "risk_id": "R-09",
+      "milestone_id": "TO-03-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-67",
+      "task_order_id": "TO-03",
+      "title": "Mitigate R-10: Add vibration-isolated mount and motion-blur augmentation in training.",
+      "owner": "Edge AI / ML Architect",
+      "due_date": "2026-12-24",
+      "status": "open",
+      "risk_id": "R-10",
+      "milestone_id": "TO-03-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-68",
+      "task_order_id": "TO-04",
+      "title": "Mitigate R-13: Validate conduction-cooled chassis at altitude chamber +70 C soak.",
+      "owner": "Embedded Computer Vision Engineer",
+      "due_date": "2026-12-05",
+      "status": "open",
+      "risk_id": "R-13",
+      "milestone_id": "TO-04-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-69",
+      "task_order_id": "TO-04",
+      "title": "Mitigate R-14: Fuse barometric altimeter and terrain-elevation matching into VIO filter.",
+      "owner": "Embedded Computer Vision Engineer",
+      "due_date": "2027-01-20",
+      "status": "open",
+      "risk_id": "R-14",
+      "milestone_id": "TO-04-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-70",
+      "task_order_id": "TO-04",
+      "title": "Mitigate R-15: Add temporal multi-frame velocity gating to sense-and-avoid tracker.",
+      "owner": "Embedded Computer Vision Engineer",
+      "due_date": "2027-03-10",
+      "status": "open",
+      "risk_id": "R-15",
+      "milestone_id": "TO-04-M4",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-71",
+      "task_order_id": "TO-05",
+      "title": "Mitigate R-17: Bound anytime A* horizon and warm-start trajectories from prior cycle.",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2026-11-22",
+      "status": "open",
+      "risk_id": "R-17",
+      "milestone_id": "TO-05-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-72",
+      "task_order_id": "TO-05",
+      "title": "Mitigate R-18: Add gust-rejection feedforward controller and automated go-around logic.",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-01-12",
+      "status": "open",
+      "risk_id": "R-18",
+      "milestone_id": "TO-05-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-73",
+      "task_order_id": "TO-06",
+      "title": "Mitigate R-21: Use hysteresis-damped consensus auctions with 3-second hold timers.",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2026-12-21",
+      "status": "open",
+      "risk_id": "R-21",
+      "milestone_id": "TO-06-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-74",
+      "task_order_id": "TO-06",
+      "title": "Mitigate R-22: Tune kinematic safety envelope margins against 6-DOF flight-test data.",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-02-08",
+      "status": "open",
+      "risk_id": "R-22",
+      "milestone_id": "TO-06-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-75",
+      "task_order_id": "TO-06",
+      "title": "Mitigate R-24: Partition swarm into 4-ship tactical cells with hierarchical relay.",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-05-22",
+      "status": "open",
+      "risk_id": "R-24",
+      "milestone_id": "TO-06-M5",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-76",
+      "task_order_id": "TO-07",
+      "title": "Mitigate R-25: Enable adaptive waveform hopping and fallback low-rate track mode.",
+      "owner": "Tactical Datalinks & RF Engineer",
+      "due_date": "2026-11-22",
+      "status": "open",
+      "risk_id": "R-25",
+      "milestone_id": "TO-07-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-77",
+      "task_order_id": "TO-07",
+      "title": "Mitigate R-26: Order long-lead crypto fill cables in Q1 and test with CSfC emulator.",
+      "owner": "Tactical Datalinks & RF Engineer",
+      "due_date": "2027-01-12",
+      "status": "open",
+      "risk_id": "R-26",
+      "milestone_id": "TO-07-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-78",
+      "task_order_id": "TO-07",
+      "title": "Mitigate R-28: Install dual-diversity top/bottom L-band blade antennas.",
+      "owner": "Tactical Datalinks & RF Engineer",
+      "due_date": "2027-05-01",
+      "status": "open",
+      "risk_id": "R-28",
+      "milestone_id": "TO-07-M5",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-79",
+      "task_order_id": "TO-08",
+      "title": "Mitigate R-30: Wire hardware RF-inhibit discrete from mission computer to all emitters.",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-02-19",
+      "status": "open",
+      "risk_id": "R-30",
+      "milestone_id": "TO-08-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-80",
+      "task_order_id": "TO-08",
+      "title": "Mitigate R-31: Implement priority-queued ROI compression capped at 64 kbps.",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-04-09",
+      "status": "open",
+      "risk_id": "R-31",
+      "milestone_id": "TO-08-M4",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-81",
+      "task_order_id": "TO-09",
+      "title": "Mitigate R-33: Update stability derivatives from wind-tunnel and captive-carry logs.",
+      "owner": "HIL / SIL Simulation Engineer",
+      "due_date": "2026-11-06",
+      "status": "open",
+      "risk_id": "R-33",
+      "milestone_id": "TO-09-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-82",
+      "task_order_id": "TO-10",
+      "title": "Mitigate R-37: Reserve backup range days and prioritize high-risk test cards first.",
+      "owner": "Flight Test Director",
+      "due_date": "2027-02-13",
+      "status": "open",
+      "risk_id": "R-37",
+      "milestone_id": "TO-10-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-83",
+      "task_order_id": "TO-10",
+      "title": "Mitigate R-38: Submit DD Form 1494 spectrum allocation 120 days ahead of campaign.",
+      "owner": "Flight Test Director",
+      "due_date": "2027-03-24",
+      "status": "open",
+      "risk_id": "R-38",
+      "milestone_id": "TO-10-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-84",
+      "task_order_id": "TO-10",
+      "title": "Mitigate R-40: Buffer full-rate telemetry on onboard NVMe with post-flight sync.",
+      "owner": "Flight Test Director",
+      "due_date": "2027-06-14",
+      "status": "open",
+      "risk_id": "R-40",
+      "milestone_id": "TO-10-M5",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-85",
+      "task_order_id": "TO-11",
+      "title": "Mitigate R-41: Pre-stage incremental LoRA/fine-tuning recipes on ruggedized edge server.",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-02-02",
+      "status": "open",
+      "risk_id": "R-41",
+      "milestone_id": "TO-11-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-86",
+      "task_order_id": "TO-11",
+      "title": "Mitigate R-42: Aggregate low-confidence cues and run NASA-TLX usability iterations.",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-03-18",
+      "status": "open",
+      "risk_id": "R-42",
+      "milestone_id": "TO-11-M3",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-87",
+      "task_order_id": "TO-11",
+      "title": "Mitigate R-43: Cross-train two backup depot technicians for flight-line certification.",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-05-03",
+      "status": "open",
+      "risk_id": "R-43",
+      "milestone_id": "TO-11-M4",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-88",
+      "task_order_id": "TO-12",
+      "title": "Mitigate R-45: Procure 20% initial spares buffer and qualify secondary optics vendor.",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-03-26",
+      "status": "open",
+      "risk_id": "R-45",
+      "milestone_id": "TO-12-M2",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-89",
+      "task_order_id": "TO-12",
+      "title": "Mitigate R-47: Deliver reproducible container images and run shadow depot build dry-run.",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-06-04",
+      "status": "open",
+      "risk_id": "R-47",
+      "milestone_id": "TO-12-M4",
+      "depends_on": []
+    },
+    {
+      "action_id": "ACT-90",
+      "task_order_id": "TO-02",
+      "title": "Hold TO-01 -> TO-02 interface readiness review",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2027-03-08",
+      "status": "open",
+      "risk_id": "R-49",
+      "milestone_id": "TO-02-M4",
+      "depends_on": [
+        "ACT-05"
+      ]
+    },
+    {
+      "action_id": "ACT-91",
+      "task_order_id": "TO-02",
+      "title": "Hold TO-05 -> TO-02 interface readiness review",
+      "owner": "Autonomy Program Manager",
+      "due_date": "2027-03-08",
+      "status": "open",
+      "risk_id": "R-50",
+      "milestone_id": "TO-02-M4",
+      "depends_on": [
+        "ACT-22"
+      ]
+    },
+    {
+      "action_id": "ACT-92",
+      "task_order_id": "TO-03",
+      "title": "Hold TO-01 -> TO-03 interface readiness review",
+      "owner": "Edge AI / ML Architect",
+      "due_date": "2027-02-14",
+      "status": "open",
+      "risk_id": "R-51",
+      "milestone_id": "TO-03-M4",
+      "depends_on": [
+        "ACT-04"
+      ]
+    },
+    {
+      "action_id": "ACT-93",
+      "task_order_id": "TO-04",
+      "title": "Hold TO-01 -> TO-04 interface readiness review",
+      "owner": "Embedded Computer Vision Engineer",
+      "due_date": "2027-03-10",
+      "status": "open",
+      "risk_id": "R-52",
+      "milestone_id": "TO-04-M4",
+      "depends_on": [
+        "ACT-05"
+      ]
+    },
+    {
+      "action_id": "ACT-94",
+      "task_order_id": "TO-04",
+      "title": "Hold TO-03 -> TO-04 interface readiness review",
+      "owner": "Embedded Computer Vision Engineer",
+      "due_date": "2027-03-10",
+      "status": "open",
+      "risk_id": "R-53",
+      "milestone_id": "TO-04-M4",
+      "depends_on": [
+        "ACT-14"
+      ]
+    },
+    {
+      "action_id": "ACT-95",
+      "task_order_id": "TO-04",
+      "title": "Hold TO-09 -> TO-04 interface readiness review",
+      "owner": "Embedded Computer Vision Engineer",
+      "due_date": "2027-03-10",
+      "status": "open",
+      "risk_id": "R-54",
+      "milestone_id": "TO-04-M4",
+      "depends_on": [
+        "ACT-44"
+      ]
+    },
+    {
+      "action_id": "ACT-96",
+      "task_order_id": "TO-05",
+      "title": "Hold TO-01 -> TO-05 interface readiness review",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-03-08",
+      "status": "open",
+      "risk_id": "R-55",
+      "milestone_id": "TO-05-M4",
+      "depends_on": [
+        "ACT-05"
+      ]
+    },
+    {
+      "action_id": "ACT-97",
+      "task_order_id": "TO-05",
+      "title": "Hold TO-09 -> TO-05 interface readiness review",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-03-08",
+      "status": "open",
+      "risk_id": "R-56",
+      "milestone_id": "TO-05-M4",
+      "depends_on": [
+        "ACT-44"
+      ]
+    },
+    {
+      "action_id": "ACT-98",
+      "task_order_id": "TO-06",
+      "title": "Hold TO-05 -> TO-06 interface readiness review",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-03-31",
+      "status": "open",
+      "risk_id": "R-57",
+      "milestone_id": "TO-06-M4",
+      "depends_on": [
+        "ACT-23"
+      ]
+    },
+    {
+      "action_id": "ACT-99",
+      "task_order_id": "TO-06",
+      "title": "Hold TO-07 -> TO-06 interface readiness review",
+      "owner": "Autonomy & Mission Planning Engineer",
+      "due_date": "2027-03-31",
+      "status": "open",
+      "risk_id": "R-58",
+      "milestone_id": "TO-06-M4",
+      "depends_on": [
+        "ACT-33"
+      ]
+    },
+    {
+      "action_id": "ACT-100",
+      "task_order_id": "TO-07",
+      "title": "Hold TO-01 -> TO-07 interface readiness review",
+      "owner": "Tactical Datalinks & RF Engineer",
+      "due_date": "2027-03-08",
+      "status": "open",
+      "risk_id": "R-59",
+      "milestone_id": "TO-07-M4",
+      "depends_on": [
+        "ACT-05"
+      ]
+    },
+    {
+      "action_id": "ACT-101",
+      "task_order_id": "TO-08",
+      "title": "Hold TO-03 -> TO-08 interface readiness review",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-04-09",
+      "status": "open",
+      "risk_id": "R-60",
+      "milestone_id": "TO-08-M4",
+      "depends_on": [
+        "ACT-14"
+      ]
+    },
+    {
+      "action_id": "ACT-102",
+      "task_order_id": "TO-08",
+      "title": "Hold TO-07 -> TO-08 interface readiness review",
+      "owner": "UAS Cybersecurity & RMF Engineer",
+      "due_date": "2027-04-09",
+      "status": "open",
+      "risk_id": "R-61",
+      "milestone_id": "TO-08-M4",
+      "depends_on": [
+        "ACT-33"
+      ]
+    },
+    {
+      "action_id": "ACT-103",
+      "task_order_id": "TO-09",
+      "title": "Hold TO-01 -> TO-09 interface readiness review",
+      "owner": "HIL / SIL Simulation Engineer",
+      "due_date": "2027-02-14",
+      "status": "open",
+      "risk_id": "R-62",
+      "milestone_id": "TO-09-M4",
+      "depends_on": [
+        "ACT-04"
+      ]
+    },
+    {
+      "action_id": "ACT-104",
+      "task_order_id": "TO-10",
+      "title": "Hold TO-02 -> TO-10 interface readiness review",
+      "owner": "Flight Test Director",
+      "due_date": "2027-05-04",
+      "status": "open",
+      "risk_id": "R-63",
+      "milestone_id": "TO-10-M4",
+      "depends_on": [
+        "ACT-10"
+      ]
+    },
+    {
+      "action_id": "ACT-105",
+      "task_order_id": "TO-10",
+      "title": "Hold TO-04 -> TO-10 interface readiness review",
+      "owner": "Flight Test Director",
+      "due_date": "2027-05-04",
+      "status": "open",
+      "risk_id": "R-64",
+      "milestone_id": "TO-10-M4",
+      "depends_on": [
+        "ACT-19"
+      ]
+    },
+    {
+      "action_id": "ACT-106",
+      "task_order_id": "TO-10",
+      "title": "Hold TO-06 -> TO-10 interface readiness review",
+      "owner": "Flight Test Director",
+      "due_date": "2027-05-04",
+      "status": "open",
+      "risk_id": "R-65",
+      "milestone_id": "TO-10-M4",
+      "depends_on": [
+        "ACT-29"
+      ]
+    },
+    {
+      "action_id": "ACT-107",
+      "task_order_id": "TO-10",
+      "title": "Hold TO-09 -> TO-10 interface readiness review",
+      "owner": "Flight Test Director",
+      "due_date": "2027-05-04",
+      "status": "open",
+      "risk_id": "R-66",
+      "milestone_id": "TO-10-M4",
+      "depends_on": [
+        "ACT-45"
+      ]
+    },
+    {
+      "action_id": "ACT-108",
+      "task_order_id": "TO-11",
+      "title": "Hold TO-03 -> TO-11 interface readiness review",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-05-03",
+      "status": "open",
+      "risk_id": "R-67",
+      "milestone_id": "TO-11-M4",
+      "depends_on": [
+        "ACT-15"
+      ]
+    },
+    {
+      "action_id": "ACT-109",
+      "task_order_id": "TO-11",
+      "title": "Hold TO-06 -> TO-11 interface readiness review",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-05-03",
+      "status": "open",
+      "risk_id": "R-68",
+      "milestone_id": "TO-11-M4",
+      "depends_on": [
+        "ACT-28"
+      ]
+    },
+    {
+      "action_id": "ACT-110",
+      "task_order_id": "TO-11",
+      "title": "Hold TO-08 -> TO-11 interface readiness review",
+      "owner": "Edge MLOps & DevSecOps Engineer",
+      "due_date": "2027-05-03",
+      "status": "open",
+      "risk_id": "R-69",
+      "milestone_id": "TO-11-M4",
+      "depends_on": [
+        "ACT-39"
+      ]
+    },
+    {
+      "action_id": "ACT-111",
+      "task_order_id": "TO-12",
+      "title": "Hold TO-02 -> TO-12 interface readiness review",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-06-04",
+      "status": "open",
+      "risk_id": "R-70",
+      "milestone_id": "TO-12-M4",
+      "depends_on": [
+        "ACT-10"
+      ]
+    },
+    {
+      "action_id": "ACT-112",
+      "task_order_id": "TO-12",
+      "title": "Hold TO-08 -> TO-12 interface readiness review",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-06-04",
+      "status": "open",
+      "risk_id": "R-71",
+      "milestone_id": "TO-12-M4",
+      "depends_on": [
+        "ACT-40"
+      ]
+    },
+    {
+      "action_id": "ACT-113",
+      "task_order_id": "TO-12",
+      "title": "Hold TO-10 -> TO-12 interface readiness review",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-06-04",
+      "status": "open",
+      "risk_id": "R-72",
+      "milestone_id": "TO-12-M4",
+      "depends_on": [
+        "ACT-47"
+      ]
+    },
+    {
+      "action_id": "ACT-114",
+      "task_order_id": "TO-12",
+      "title": "Hold TO-11 -> TO-12 interface readiness review",
+      "owner": "Field Service & Logistics Specialist",
+      "due_date": "2027-06-04",
+      "status": "open",
+      "risk_id": "R-73",
+      "milestone_id": "TO-12-M4",
+      "depends_on": [
+        "ACT-52"
+      ]
+    }
+  ]
+}
