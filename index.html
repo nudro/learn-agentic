@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KEYSTONE. — Executive Agentic AI Training Sandbox</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/5.1.0/anime.umd.min.js"></script>
+<style>
+  :root {
+    --void-navy: #080e14;
+    --pure-black: #000000;
+    --arch-gray: #c8cacb;
+    --off-white: #f2f3f4;
+    --white: #ffffff;
+    --hairline-light: #d1d5db;
+    --hairline-dark: #242c33;
+    --cyan: #18cbd4;
+    --cyan-bright: #24d0db;
+    --cyan-glow: rgba(36, 208, 219, 0.35);
+    --amber: #f59e0b;
+    --crimson: #e01b24;
+    --crimson-soft: #fdf2f2;
+    --text-dark: #080e14;
+    --text-muted: #4b5563;
+    --sans: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--off-white);
+    color: var(--text-dark);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, select, input {
+    font-family: inherit;
+    font-size: 13px;
+    border-radius: 0px;
+  }
+
+  .mono { font-family: var(--mono); }
+  .hidden { display: none !important; }
+
+  /* TOP STICKY HEADER */
+  header.app-header {
+    background: var(--void-navy);
+    color: var(--white);
+    border-bottom: 1px solid var(--hairline-dark);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 20px 0;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand-wordmark {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--white);
+  }
+  .brand-wordmark span { color: var(--cyan-bright); }
+  .brand-tagline {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #cbd5e1;
+    letter-spacing: 0.01em;
+  }
+  .invert-chip {
+    background: var(--white);
+    color: var(--void-navy);
+    font-weight: 700;
+    padding: 1px 5px;
+    display: inline-block;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sandbox-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 5px 10px;
+    border: 1px solid var(--crimson);
+    color: #ff6b72;
+    background: rgba(224, 27, 36, 0.12);
+    text-transform: uppercase;
+  }
+  .btn-header-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--white);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-header-outline:hover {
+    background: var(--white);
+    color: var(--void-navy);
+  }
+
+  /* TABS */
+  nav.main-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    border-top: 1px solid var(--hairline-dark);
+  }
+  .main-tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #94a3b8;
+    padding: 11px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .main-tab-btn:hover { color: var(--white); }
+  .main-tab-btn.active {
+    color: var(--white);
+    border-bottom-color: var(--cyan-bright);
+  }
+
+  /* MAIN LAYOUT */
+  main.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 22px 20px 64px;
+  }
+
+  /* SPLIT-SCREEN EDITORIAL HERO */
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    border: 1px solid var(--hairline-dark);
+    background: var(--pure-black);
+    margin-bottom: 22px;
+  }
+  @media (max-width: 820px) {
+    .hero-split { grid-template-columns: 1fr; }
+  }
+  .hero-left {
+    background: var(--arch-gray);
+    color: var(--pure-black);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-right: 1px solid var(--hairline-dark);
+  }
+  .hero-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    color: #111827;
+  }
+  .hero-title {
+    margin: 0 0 10px;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--pure-black);
+  }
+  .hero-subtitle {
+    margin: 0 0 22px;
+    font-size: 14px;
+    color: #1f2937;
+    max-width: 420px;
+    line-height: 1.5;
+  }
+  .btn-black {
+    background: var(--pure-black);
+    color: var(--white);
+    border: 1px solid var(--pure-black);
+    padding: 11px 22px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .btn-black:hover {
+    background: var(--cyan);
+    color: var(--void-navy);
+    border-color: var(--cyan);
+  }
+  .btn-sharp-outline {
+    background: var(--white);
+    color: var(--void-navy);
+    border: 1px solid var(--void-navy);
+    padding: 7px 13px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-sharp-outline:hover {
+    background: var(--void-navy);
+    color: var(--white);
+  }
+  .btn-cyan {
+    background: var(--cyan);
+    color: var(--void-navy);
+    border: 1px solid var(--cyan);
+    padding: 10px 18px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn-cyan:hover { background: var(--cyan-bright); }
+
+  .hero-right {
+    background: var(--pure-black);
+    position: relative;
+    overflow: hidden;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-svg {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    display: block;
+  }
+  @keyframes pulseAlert {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.6); }
+  }
+  .alert-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseAlert 1.5s ease-in-out infinite;
+  }
+
+  /* SECTIONS & CARDS */
+  .section-card {
+    background: var(--white);
+    border: 1px solid var(--hairline-light);
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--hairline-light);
+  }
+  .section-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--void-navy);
+  }
+  .section-desc {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .tag-chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1px solid var(--hairline-light);
+    background: var(--off-white);
+    color: var(--void-navy);
+  }
+  .tag-cyan {
+    border-color: var(--cyan);
+    background: rgba(24, 203, 212, 0.12);
+    color: #0e7490;
+  }
+  .tag-red {
+    border-color: var(--crimson);
+    background: var(--crimson-soft);
+    color: var(--crimson);
+  }
+  .tag-dark {
+    border-color: var(--void-navy);
+    background: var(--void-navy);
+    color: var(--white);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 980px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 660px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* PRESET & FILTER BUTTONS */
+  .btn-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .seg-btn {
+    padding: 7px 13px;
+    border: 1px solid var(--hairline-light);
+    background: var(--white);
+    color: var(--void-navy);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg-btn:hover { border-color: var(--void-navy); }
+  .seg-btn.active {
+    background: var(--pure-black);
+    border-color: var(--pure-black);
+    color: var(--white);
+  }
+
+  /* SPEED CONTROL PILL */
+  .speed-group {
+    display: inline-flex;
+    border: 1px solid var(--void-navy);
+    background: var(--white);
+  }
+  .speed-btn {
+    border: none;
+    border-right: 1px solid var(--hairline-light);
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px 11px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .speed-btn:last-child { border-right: none; }
+  .speed-btn.active {
+    background: var(--cyan);
+    color: var(--void-navy);
+  }
+
+  /* ONTOLOGY MAP */
+  .ontology-shell {
+    background: var(--void-navy);
+    border: 1px solid var(--hairline-dark);
+    padding: 16px;
+    background-image: radial-gradient(#1c2733 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .ontology-scroll { width: 100%; overflow-x: auto; }
+  .ontology-svg { width: 100%; min-width: 860px; height: auto; display: block; }
+  .onto-node { cursor: pointer; }
+  .onto-node rect {
+    fill: #0f1720;
+    stroke: #2c3844;
+    stroke-width: 1.5;
+    transition: stroke 0.2s, fill 0.2s;
+  }
+  .onto-node:hover rect { stroke: var(--cyan-bright); }
+  .onto-node.active rect {
+    stroke: var(--cyan-bright);
+    stroke-width: 2.2;
+    fill: #0c222a;
+  }
+  .onto-edge {
+    stroke: #3c4856;
+    stroke-width: 1.5;
+    fill: none;
+    transition: stroke 0.2s, stroke-width 0.2s;
+  }
+  .onto-edge.active {
+    stroke: var(--cyan-bright);
+    stroke-width: 2.6;
+  }
+  .onto-edge-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    fill: #94a3b8;
+    font-weight: 600;
+  }
+  .onto-edge-label.active { fill: var(--cyan-bright); }
+  .onto-inspector {
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: #000000;
+    border: 1px solid var(--hairline-dark);
+    color: #e2e8f0;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* TRIGGER & STEP CARDS */
+  .trigger-card {
+    border: 1px solid var(--hairline-light);
+    padding: 14px;
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .trigger-card:hover { border-color: var(--void-navy); }
+  .trigger-card.active {
+    border-color: var(--pure-black);
+    border-width: 2px;
+    background: #eef6f7;
+  }
+  .trigger-card h4 { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; }
+  .trigger-card p { margin: 0; font-size: 12px; color: var(--text-muted); }
+  .cron-bar {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--void-navy);
+    color: var(--white);
+    border: 1px solid var(--hairline-dark);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .cron-bar select {
+    background: #141e28;
+    color: var(--white);
+    border: 1px solid #334155;
+    padding: 4px 8px;
+  }
+
+  .step-card {
+    border: 1px solid var(--hairline-light);
+    padding: 14px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .step-card.locked {
+    border-color: var(--cyan);
+    background: #f0fbfc;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .check-row input { accent-color: var(--pure-black); }
+
+  /* PHASE 2 EXECUTION */
+  .exec-step {
+    border: 1px solid var(--hairline-light);
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--white);
+  }
+  .exec-step.running {
+    border-color: var(--cyan);
+    border-left: 4px solid var(--cyan);
+  }
+  .exec-step.done {
+    border-color: var(--void-navy);
+    border-left: 4px solid var(--void-navy);
+  }
+  .exec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .stream-box {
+    margin-top: 9px;
+    padding: 11px 13px;
+    background: var(--void-navy);
+    color: #e2e8f0;
+    border: 1px solid var(--hairline-dark);
+    font-family: var(--mono);
+    font-size: 12px;
+    min-height: 44px;
+    white-space: pre-wrap;
+  }
+  table.clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  table.clean-table th, table.clean-table td {
+    border: 1px solid var(--hairline-light);
+    padding: 7px 10px;
+    text-align: left;
+  }
+  table.clean-table th {
+    background: var(--void-navy);
+    color: var(--white);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .det-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 680px) { .det-compare { grid-template-columns: 1fr; } }
+  .det-box { padding: 13px; font-size: 12.5px; border: 2px solid var(--hairline-light); }
+  .det-bad { border-color: var(--crimson); background: var(--crimson-soft); }
+  .det-good { border-color: var(--cyan); background: #eefbfc; }
+
+  /* KPI CARDS */
+  .kpi-card {
+    border: 1px solid var(--hairline-light);
+    border-top: 3px solid var(--void-navy);
+    padding: 14px;
+    background: var(--white);
+  }
+  .kpi-card.cyan-top { border-top-color: var(--cyan); }
+  .kpi-card.red-top { border-top-color: var(--crimson); }
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .kpi-val {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-top: 4px;
+    color: var(--void-navy);
+  }
+
+  /* ANIMATED GLOSSARY — LEGEND & SVG CARDS */
+  .glossary-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    background: var(--void-navy);
+    color: #e2e8f0;
+    border: 1px solid var(--hairline-dark);
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .legend-cyan { background: #24d0db; box-shadow: 0 0 8px #24d0db; }
+  .legend-amber { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+  .legend-crimson { background: #e01b24; box-shadow: 0 0 8px #e01b24; }
+
+  .glossary-card {
+    border: 1px solid var(--hairline-light);
+    background: var(--white);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .glossary-stage {
+    background: var(--void-navy);
+    border: 1px solid var(--hairline-dark);
+    width: 100%;
+    overflow: hidden;
+    background-image: radial-gradient(#1b2733 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .glossary-svg {
+    width: 100%;
+    height: 190px;
+    display: block;
+  }
+  .glossary-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .glossary-card h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .glossary-card p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .svg-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 8.5px;
+    font-weight: 700;
+    fill: #cbd5e1;
+    text-anchor: middle;
+  }
+  .svg-node-box {
+    fill: #0f1720;
+    stroke: #334155;
+    stroke-width: 1.2;
+  }
+  .svg-node-box.active-lit {
+    stroke: #24d0db;
+    fill: #0b262d;
+  }
+  .svg-node-circle {
+    fill: #0f1720;
+    stroke: #334155;
+    stroke-width: 1.4;
+  }
+  .svg-node-circle.active-lit {
+    stroke: #24d0db;
+    fill: #0b262d;
+  }
+  .svg-track {
+    fill: none;
+    stroke: #2c3844;
+    stroke-width: 1.5;
+  }
+  .svg-track-dash {
+    fill: none;
+    stroke: #334155;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+  }
+
+  /* RECIPE BOOK */
+  .recipe-card {
+    background: var(--white);
+    border: 1px solid var(--hairline-light);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .code-wrap { position: relative; margin-top: 12px; }
+  pre.code-block {
+    margin: 0;
+    padding: 16px;
+    background: var(--void-navy);
+    color: #e2e8f0;
+    border: 1px solid var(--hairline-dark);
+    font-family: var(--mono);
+    font-size: 12px;
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--white);
+    color: var(--void-navy);
+    border: 1px solid var(--white);
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .copy-btn.copied {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--void-navy);
+  }
+
+  /* DRAWER */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 14, 20, 0.72);
+    z-index: 80;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .drawer-panel {
+    width: 100%;
+    max-width: 500px;
+    background: var(--white);
+    height: 100%;
+    overflow-y: auto;
+    padding: 24px;
+    border-left: 2px solid var(--void-navy);
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand-lockup">
+        <h1 class="brand-wordmark">KEYSTONE<span>.</span></h1>
+        <span class="brand-tagline">&lt;built_for_<span class="invert-chip">execution</span>&gt;</span>
+      </div>
+      <div class="header-actions">
+        <span class="sandbox-tag">Training Sandbox &mdash; Simulated LLM Stream</span>
+        <button id="openHookDrawerBtn" class="btn-header-outline" type="button">Corporate Hook</button>
+      </div>
+    </div>
+    <nav class="main-tabs" role="tablist">
+      <button class="main-tab-btn active" data-tab="sandbox" type="button">1. Workflow Sandbox</button>
+      <button class="main-tab-btn" data-tab="glossary" type="button">2. Animated Glossary</button>
+      <button class="main-tab-btn" data-tab="recipes" type="button">3. Recipe Book</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ========================================================= -->
+  <!-- TAB 1: WORKFLOW SANDBOX                                   -->
+  <!-- ========================================================= -->
+  <section id="panelSandbox">
+
+    <!-- SPLIT-SCREEN EDITORIAL HERO -->
+    <div class="hero-split">
+      <div class="hero-left">
+        <div class="hero-kicker">Agentic AI Training</div>
+        <h2 class="hero-title">Keystone Flow</h2>
+        <p class="hero-subtitle">Build a no-code PMO workflow, verify deterministic math ($96,950 exact rollup), and explore the 10-entity enterprise ontology.</p>
+        <button id="heroStartBtn" class="btn-black" type="button">Start Workflow</button>
+      </div>
+      <div class="hero-right" aria-label="Isometric architecture wireframe diagram">
+        <svg class="hero-svg" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#18cbd4" opacity="0.18" font-family="monospace" font-size="10">
+            <text x="24" y="34">0 1 1 0 1 0 0 1</text>
+            <text x="450" y="28">1 0 1 1 0 0</text>
+            <text x="48" y="256">1 1 0 0 1 0</text>
+            <text x="440" y="252">0 1 0 1 1 0 1</text>
+            <text x="255" y="24">1 0 0 1 0</text>
+          </g>
+          <g stroke="#1b242c" stroke-width="1">
+            <line x1="0" y1="140" x2="280" y2="0" />
+            <line x1="0" y1="220" x2="440" y2="0" />
+            <line x1="80" y1="280" x2="600" y2="20" />
+            <line x1="240" y1="280" x2="600" y2="100" />
+            <line x1="400" y1="280" x2="600" y2="180" />
+            <line x1="0" y1="100" x2="360" y2="280" />
+            <line x1="0" y1="20" x2="520" y2="280" />
+            <line x1="160" y1="0" x2="600" y2="220" />
+            <line x1="320" y1="0" x2="600" y2="140" />
+          </g>
+          <ellipse cx="475" cy="195" rx="68" ry="34" fill="rgba(24,203,212,0.06)" stroke="#24d0db" stroke-width="1.2" opacity="0.65" />
+          <ellipse cx="475" cy="195" rx="44" ry="22" fill="none" stroke="#24d0db" stroke-width="1.2" stroke-dasharray="4 4" />
+          <polyline points="110,95 200,140 295,112 390,158 475,195" fill="none" stroke="#24d0db" stroke-width="2.2" />
+          <polyline points="15,175 160,120 265,165 360,118" fill="none" stroke="#e01b24" stroke-width="1.8" stroke-dasharray="6 5" />
+          <circle class="alert-dot" cx="265" cy="165" r="4" fill="#ffffff" stroke="#e01b24" stroke-width="2" />
+          <g transform="translate(80,55)" fill="rgba(8,14,20,0.75)" stroke="#cbd5e1" stroke-width="1.2">
+            <polygon points="30,0 60,15 30,30 0,15" />
+            <polygon points="0,15 30,30 30,65 0,50" />
+            <polygon points="60,15 30,30 30,65 60,50" />
+          </g>
+          <g transform="translate(260,55)" fill="rgba(24,203,212,0.10)" stroke="#24d0db" stroke-width="1.6">
+            <polygon points="40,0 80,20 40,40 0,20" />
+            <polygon points="0,20 40,40 40,85 0,65" />
+            <polygon points="80,20 40,40 40,85 80,65" />
+          </g>
+          <g transform="translate(440,110)" fill="rgba(8,14,20,0.8)" stroke="#ffffff" stroke-width="1.4">
+            <polygon points="35,0 70,18 35,36 0,18" />
+            <polygon points="0,18 35,36 35,76 0,58" />
+            <polygon points="70,18 35,36 35,76 70,58" />
+          </g>
+          <circle cx="110" cy="95" r="3.5" fill="#24d0db" />
+          <circle cx="295" cy="112" r="3.5" fill="#24d0db" />
+          <circle cx="475" cy="195" r="4" fill="#24d0db" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE 10-ENTITY ONTOLOGY MAP -->
+    <div class="section-card">
+      <div class="section-head" style="margin-bottom:12px;">
+        <div>
+          <h3 class="section-title">Keystone Ontology Map <span class="tag-chip tag-dark" style="margin-left:8px;">10 ENTITIES</span></h3>
+          <p class="section-desc">Helix Foundry-style data graph linking files, keys, and dependencies. Active paths highlight in cyan based on selected CSV sources.</p>
+        </div>
+        <button id="toggleOntologyBtn" class="btn-sharp-outline" type="button">Hide Data Map</button>
+      </div>
+      <div id="ontologyContainer" class="ontology-shell">
+        <div class="ontology-scroll">
+          <svg class="ontology-svg" viewBox="0 0 920 390" xmlns="http://www.w3.org/2000/svg">
+            <path id="edge-act-lab" class="onto-edge" d="M 110 100 C 110 135, 220 130, 220 160" />
+            <path id="edge-act-to" class="onto-edge" d="M 155 100 C 210 135, 390 125, 420 160" />
+            <path id="edge-mil-to" class="onto-edge" d="M 355 100 C 370 130, 445 125, 460 160" />
+            <path id="edge-trk-to" class="onto-edge" d="M 565 100 C 555 130, 515 125, 495 160" />
+            <path id="edge-trk-con" class="onto-edge" d="M 655 60 L 705 60" />
+            <path id="edge-del-trk" class="onto-edge" d="M 680 160 C 680 125, 625 130, 610 100" />
+            <path id="edge-stf-lab" class="onto-edge" d="M 215 280 L 215 235" />
+            <path id="edge-stf-to" class="onto-edge" d="M 275 280 C 330 250, 395 255, 435 235" />
+            <path id="edge-stf-bud" class="onto-edge" d="M 310 320 L 375 320" />
+            <path id="edge-bud-to" class="onto-edge" d="M 465 280 L 465 235" />
+            <path id="edge-rsk-to" class="onto-edge" d="M 705 280 C 660 250, 560 255, 515 235" />
+
+            <text id="lbl-act-lab" class="onto-edge-label" x="112" y="132">Owned by</text>
+            <text id="lbl-act-to" class="onto-edge-label" x="260" y="128">Action on</text>
+            <text id="lbl-mil-to" class="onto-edge-label" x="378" y="135">Milestone of</text>
+            <text id="lbl-trk-to" class="onto-edge-label" x="505" y="135">Assigned to</text>
+            <text id="lbl-trk-con" class="onto-edge-label" x="660" y="52">Part of</text>
+            <text id="lbl-del-trk" class="onto-edge-label" x="615" y="135">Deliverable of</text>
+            <text id="lbl-stf-lab" class="onto-edge-label" x="150" y="262">Staffed as</text>
+            <text id="lbl-stf-to" class="onto-edge-label" x="318" y="260">Staffs</text>
+            <text id="lbl-stf-bud" class="onto-edge-label" x="315" y="313">Funded by</text>
+            <text id="lbl-bud-to" class="onto-edge-label" x="472" y="262">Budget line of</text>
+            <text id="lbl-rsk-to" class="onto-edge-label" x="615" y="260">Risk on</text>
+
+            <g class="onto-node" data-entity="Action" transform="translate(30,25)">
+              <rect width="175" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Action</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: action_id</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">risks_actions.csv</text>
+            </g>
+            <g class="onto-node" data-entity="Milestone" transform="translate(260,25)">
+              <rect width="180" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Milestone</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: task_order_id</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">schedule.json</text>
+            </g>
+            <g class="onto-node" data-entity="TrackedItem" transform="translate(475,25)">
+              <rect width="180" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">TrackedItem</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: item_id</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">tracked_items.csv</text>
+            </g>
+            <g class="onto-node" data-entity="Contract" transform="translate(705,25)">
+              <rect width="185" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Contract</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: contract_number</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">pws_template.pdf</text>
+            </g>
+            <g class="onto-node" data-entity="LaborCategory" transform="translate(130,160)">
+              <rect width="175" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">LaborCategory</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: labor_category</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">labor_rates.csv</text>
+            </g>
+            <g class="onto-node" data-entity="TaskOrder" transform="translate(375,160)">
+              <rect width="180" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">TaskOrder</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: task_order_id</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">task_orders.csv</text>
+            </g>
+            <g class="onto-node" data-entity="Deliverable" transform="translate(615,160)">
+              <rect width="185" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Deliverable</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: deliverable_name</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">tracked_items.csv</text>
+            </g>
+            <g class="onto-node" data-entity="StaffingAssignment" transform="translate(130,280)">
+              <rect width="180" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">StaffingAssignment</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: to_id, labor_cat</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">staffing_plan.csv</text>
+            </g>
+            <g class="onto-node" data-entity="BudgetLine" transform="translate(375,280)">
+              <rect width="180" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">BudgetLine</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: to_id, labor_cat</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">master_budget.csv</text>
+            </g>
+            <g class="onto-node" data-entity="Risk" transform="translate(615,280)">
+              <rect width="185" height="75" />
+              <text x="12" y="22" fill="#ffffff" font-size="13" font-weight="700">Risk</text>
+              <text x="12" y="40" fill="#94a3b8" font-size="10.5" font-family="monospace">key: risk_id</text>
+              <text x="12" y="58" fill="#64748b" font-size="10" font-family="monospace">risks_actions.csv</text>
+            </g>
+          </svg>
+        </div>
+        <div class="onto-inspector" id="ontoInspector">
+          <div><strong style="color:#24d0db;">INSPECTOR:</strong> Click any entity card above to view its primary key, source file, and semantic role.</div>
+          <span class="mono" style="color:#94a3b8;">SYNTHETIC_KEYSTONE_GRAPH</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 1: NO-CODE WORKFLOW BUILDER -->
+    <div id="phase1" class="section-card">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">Phase 1 — Build Your Business Workflow</h3>
+          <p class="section-desc">Select a preset, configure the trigger, and toggle which steps and synthetic files the agent uses.</p>
+        </div>
+        <div class="btn-group" id="presetGroup">
+          <button class="seg-btn active" data-preset="budget" type="button">Weekly Budget Check</button>
+          <button class="seg-btn" data-preset="risk" type="button">Risk Escalation</button>
+          <button class="seg-btn" data-preset="staffing" type="button">Staffing Audit</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:8px;">01. Activation Trigger</div>
+        <div class="grid-3" id="triggerCards">
+          <div class="trigger-card active" data-trigger="manual">
+            <h4>Manual Run</h4>
+            <p>Execute immediately on demand for ad-hoc executive review.</p>
+          </div>
+          <div class="trigger-card" data-trigger="file">
+            <h4>On File Change</h4>
+            <p>Detect SHA-256 hash updates in upstream CSV artifacts.</p>
+          </div>
+          <div class="trigger-card" data-trigger="schedule">
+            <h4>Scheduled Job</h4>
+            <p>Automate weekly execution with a generated cron rule.</p>
+          </div>
+        </div>
+        <div id="scheduleControls" class="cron-bar hidden">
+          <label class="mono">DAY:
+            <select id="schedDay">
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+            </select>
+          </label>
+          <label class="mono">TIME:
+            <select id="schedTime">
+              <option value="8">8:00 AM</option>
+              <option value="9">9:00 AM</option>
+              <option value="12">12:00 PM</option>
+              <option value="17">5:00 PM</option>
+            </select>
+          </label>
+          <span id="cronReadout" class="mono" style="color:var(--cyan-bright);font-weight:700;">CRON: 0 8 * * 1 &bull; Next Monday, 8:00 AM</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:8px;">02. Snap-Together Steps</div>
+        <div class="grid-4">
+          <div class="step-card">
+            <span class="tag-chip tag-dark">STEP 1 &bull; DATA</span>
+            <strong style="font-size:13.5px;">Gather Data</strong>
+            <label class="check-row"><input type="checkbox" id="chkLabor" checked /> <span class="mono">labor_rates.csv</span></label>
+            <label class="check-row"><input type="checkbox" id="chkStaffing" checked /> <span class="mono">staffing_plan.csv</span></label>
+            <label class="check-row"><input type="checkbox" id="chkRisks" checked /> <span class="mono">risks_actions.csv</span></label>
+          </div>
+          <div class="step-card locked">
+            <span class="tag-chip tag-cyan">STEP 2 &bull; LOCKED</span>
+            <strong style="font-size:13.5px;">Check &amp; Calculate</strong>
+            <p style="margin:0;font-size:12px;color:#0e7490;"><strong>DETERMINISTIC CODE — NO LLM MATH.</strong> Always routes totals through verified code.</p>
+          </div>
+          <div class="step-card">
+            <span class="tag-chip tag-dark">STEP 3 &bull; SUBAGENT</span>
+            <strong style="font-size:13.5px;">Review &amp; Escalate</strong>
+            <select id="reviewFocus" style="padding:6px;border:1px solid var(--hairline-light);background:var(--off-white);width:100%;">
+              <option value="variance">Flag variance &gt; 5% vs cap</option>
+              <option value="risks">Escalate High risks w/o owner</option>
+              <option value="utilization">Spot under-staffed Task Orders</option>
+            </select>
+            <label class="check-row"><input type="checkbox" id="chkStep3" checked /> Include Review Step</label>
+          </div>
+          <div class="step-card">
+            <span class="tag-chip tag-dark">STEP 4 &bull; BRIEF</span>
+            <strong style="font-size:13.5px;">Executive Brief</strong>
+            <p style="margin:0;font-size:12px;color:var(--text-muted);">Synthesize verified metrics into a concise executive card.</p>
+            <label class="check-row"><input type="checkbox" id="chkApproval" checked /> Require Human Approval</label>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid var(--hairline-light);">
+        <span id="summaryStatus" class="mono" style="font-size:12px;color:var(--text-muted);">READY: 3 CSV sources &bull; 4 steps (Math Locked)</span>
+        <div class="btn-group">
+          <div class="speed-group" role="group" aria-label="Streaming speed control">
+            <button type="button" class="speed-btn" data-speed="slow">Slow</button>
+            <button type="button" class="speed-btn active" data-speed="normal">Normal</button>
+            <button type="button" class="speed-btn" data-speed="fast">Fast</button>
+          </div>
+          <button id="kickOffBtn" class="btn-black" type="button">Kick Off Agent</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2: LIVE EXECUTION -->
+    <div id="phase2" class="section-card hidden">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">Phase 2 — Live Execution &amp; Determinism Check</h3>
+          <p class="section-desc">Natural thinking pauses, variable-jitter token streaming, exact CSV Data Pulled table, and verified arithmetic.</p>
+        </div>
+        <button id="resetWorkflowBtn" class="btn-sharp-outline" type="button">Reset &amp; Edit Workflow</button>
+      </div>
+      <div id="execTimeline"></div>
+    </div>
+
+    <!-- PHASE 3: DELIVERABLE & ACTIVE SCHEDULE -->
+    <div id="phase3" class="section-card hidden">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">Phase 3 — Executive Brief &amp; Active Schedule</h3>
+          <p class="section-desc">Final synthesized briefing card and saved automation rule.</p>
+        </div>
+        <span id="approvalBadge" class="tag-chip tag-red">AWAITING APPROVAL</span>
+      </div>
+      <div id="kpiRow" class="grid-4" style="margin-bottom:16px;"></div>
+      <div style="border:1px solid var(--hairline-light);background:var(--off-white);padding:18px;">
+        <h4 id="briefTitle" style="margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:-0.015em;">Executive Briefing</h4>
+        <ul id="briefBullets" style="margin:0;padding-left:18px;font-size:13px;"></ul>
+        <div id="approvalBar" style="margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button id="approveBriefBtn" class="btn-cyan" type="button">Approve &amp; Send Brief</button>
+          <span class="mono" style="font-size:11.5px;color:var(--text-muted);">HITL_GATE: paused pending executive sign-off</span>
+        </div>
+      </div>
+      <div id="savedScheduleCard" style="margin-top:14px;padding:12px 14px;background:var(--void-navy);color:var(--white);border:1px solid var(--hairline-dark);font-family:var(--mono);font-size:12px;"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB 2: ANIMATED GLOSSARY (LOOPING BUBBLE-DOT SVG + ANIME) -->
+  <!-- ========================================================= -->
+  <section id="panelGlossary" class="hidden">
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">Animated Agentic Glossary <span class="tag-chip tag-cyan" style="margin-left:8px;">BUBBLE-DOT LOOPS</span></h3>
+          <p class="section-desc">9 unique, non-linear animated geometries showing how data, state, tools, and guardrails flow inside an enterprise agent.</p>
+        </div>
+        <button id="glossaryToggleAllBtn" class="btn-black" type="button">Pause All</button>
+      </div>
+
+      <div class="glossary-legend">
+        <span class="legend-item"><span class="legend-dot legend-cyan"></span>Cyan Dot = Verified / Active Data</span>
+        <span class="legend-item"><span class="legend-dot legend-amber"></span>Amber Dot = State / Memory / Pending</span>
+        <span class="legend-item"><span class="legend-dot legend-crimson"></span>Crimson Dot = Blocked / Hallucinated / Rejected</span>
+      </div>
+
+      <div class="grid-3" id="glossaryGrid">
+
+        <!-- 1. Overall Architecture -->
+        <div class="glossary-card" data-gcard="0">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-0" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-overall" class="svg-track" d="M 65 48 C 125 22, 195 22, 245 55 C 282 80, 282 128, 240 148 C 190 172, 120 172, 68 145 C 32 125, 30 72, 65 48 Z" />
+              <rect class="svg-node-box" x="18" y="34" width="76" height="28" />
+              <text class="svg-label" x="56" y="51">CONTEXT</text>
+              <rect class="svg-node-box active-lit" x="122" y="20" width="78" height="28" />
+              <text class="svg-label" x="161" y="37" fill="#24d0db">MODEL (CoT)</text>
+              <rect class="svg-node-box" x="224" y="50" width="74" height="28" />
+              <text class="svg-label" x="261" y="67">HARNESS</text>
+              <rect class="svg-node-box" x="206" y="132" width="84" height="28" />
+              <text class="svg-label" x="248" y="149">TOOLS/REPLY</text>
+              <rect class="svg-node-box" x="30" y="132" width="78" height="28" />
+              <text class="svg-label" x="69" y="149">STATE</text>
+              <circle class="gdot" data-path="gpath-overall" data-offset="0" data-speed="0.00018" r="5" fill="#24d0db" filter="url(#glow-c-0)" />
+              <circle class="gdot" data-path="gpath-overall" data-offset="0.33" data-speed="0.00018" r="4.5" fill="#24d0db" filter="url(#glow-c-0)" />
+              <circle class="gdot" data-path="gpath-overall" data-offset="0.66" data-speed="0.00018" r="4" fill="#f59e0b" filter="url(#glow-c-0)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Overall Architecture</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="0" type="button">Pause</button>
+          </div>
+          <p>Closed feedback loop: Context + State flow to the Model (CoT), through the Harness to Tools &amp; Reply, and loop back to update State.</p>
+        </div>
+
+        <!-- 2. The Agent Loop -->
+        <div class="glossary-card" data-gcard="1">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-1" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-orbit" class="svg-track" d="M 160 28 A 67 67 0 1 1 159.9 28 Z" />
+              <circle class="gpulse" cx="160" cy="95" r="22" fill="rgba(36,208,219,0.08)" stroke="#24d0db" stroke-width="1" stroke-dasharray="3 3" />
+              <text class="svg-label" x="160" y="93" fill="#24d0db">GOAL</text>
+              <text class="svg-label" x="160" y="103" fill="#24d0db">CHECK</text>
+              <g id="orbitNodes">
+                <circle class="svg-node-circle" cx="160" cy="28" r="14" /><text class="svg-label" x="160" y="31">THINK</text>
+                <circle class="svg-node-circle" cx="207" cy="48" r="14" /><text class="svg-label" x="207" y="51">ROUTE</text>
+                <circle class="svg-node-circle" cx="227" cy="95" r="14" /><text class="svg-label" x="227" y="98">ACT</text>
+                <circle class="svg-node-circle" cx="207" cy="142" r="14" /><text class="svg-label" x="207" y="145">VERIFY</text>
+                <circle class="svg-node-circle" cx="160" cy="162" r="14" /><text class="svg-label" x="160" y="165">PERM</text>
+                <circle class="svg-node-circle" cx="113" cy="142" r="14" /><text class="svg-label" x="113" y="145">RUN</text>
+                <circle class="svg-node-circle" cx="93" cy="95" r="14" /><text class="svg-label" x="93" y="98">TRIM</text>
+                <circle class="svg-node-circle" cx="113" cy="48" r="14" /><text class="svg-label" x="113" y="51">READ</text>
+              </g>
+              <circle class="gdot" data-path="gpath-orbit" data-offset="0" data-speed="0.00016" r="5" fill="#24d0db" filter="url(#glow-c-1)" />
+              <circle class="gdot" data-path="gpath-orbit" data-offset="0.5" data-speed="0.00016" r="4.5" fill="#f59e0b" filter="url(#glow-c-1)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>The Agent Loop</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="1" type="button">Pause</button>
+          </div>
+          <p>8-node circular orbit: Think &rarr; Route &rarr; Act &rarr; Verify &rarr; Perm &rarr; Run &rarr; Trim &rarr; Read, pulsing the center Goal Check until exiting.</p>
+        </div>
+
+        <!-- 3. Agent Harness -->
+        <div class="glossary-card" data-gcard="2">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-2" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <circle cx="160" cy="95" r="64" fill="none" stroke="#24d0db" stroke-width="1" stroke-dasharray="6 4" opacity="0.55" />
+              <path id="gpath-har-1" class="svg-track-dash" d="M 160 95 Q 105 55, 62 42" />
+              <path id="gpath-har-2" class="svg-track-dash" d="M 160 95 Q 215 55, 258 42" />
+              <path id="gpath-har-3" class="svg-track-dash" d="M 160 95 Q 105 135, 62 148" />
+              <path id="gpath-har-4" class="svg-track-dash" d="M 160 95 Q 215 135, 258 148" />
+              <rect class="svg-node-box" x="18" y="26" width="76" height="24" /><text class="svg-label" x="56" y="41">PROMPTS</text>
+              <rect class="svg-node-box" x="226" y="26" width="76" height="24" /><text class="svg-label" x="264" y="41">RETRIES</text>
+              <rect class="svg-node-box" x="14" y="138" width="84" height="24" /><text class="svg-label" x="56" y="153">GUARDRAILS</text>
+              <rect class="svg-node-box" x="218" y="138" width="88" height="24" /><text class="svg-label" x="262" y="153">CHECKPOINTS</text>
+              <circle class="svg-node-circle active-lit" cx="160" cy="95" r="24" />
+              <text class="svg-label" x="160" y="98" fill="#24d0db">MODEL</text>
+              <circle class="gdot" data-path="gpath-har-1" data-offset="0" data-speed="0.00032" data-yoyo="1" r="4.5" fill="#24d0db" filter="url(#glow-c-2)" />
+              <circle class="gdot" data-path="gpath-har-2" data-offset="0.25" data-speed="0.00028" data-yoyo="1" r="4.5" fill="#f59e0b" filter="url(#glow-c-2)" />
+              <circle class="gdot" data-path="gpath-har-3" data-offset="0.5" data-speed="0.0003" data-yoyo="1" r="4.5" fill="#24d0db" filter="url(#glow-c-2)" />
+              <circle class="gdot" data-path="gpath-har-4" data-offset="0.75" data-speed="0.00026" data-yoyo="1" r="4.5" fill="#f59e0b" filter="url(#glow-c-2)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Agent Harness</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="2" type="button">Pause</button>
+          </div>
+          <p>Orbital shield wrapping the Model core, exchanging state continuously with Prompts, Retries, Guardrails, and Checkpoints.</p>
+        </div>
+
+        <!-- 4. Context -->
+        <div class="glossary-card" data-gcard="3">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-3" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-ctx-1" class="svg-track" d="M 65 42 C 125 42, 145 85, 210 85" />
+              <path id="gpath-ctx-2" class="svg-track" d="M 65 95 L 210 95" />
+              <path id="gpath-ctx-3" class="svg-track" d="M 65 148 C 125 148, 145 105, 210 105" />
+              <path id="gpath-ctx-trim" class="svg-track-dash" d="M 245 118 C 258 145, 272 162, 295 168" />
+              <rect class="svg-node-box" x="16" y="29" width="58" height="24" /><text class="svg-label" x="45" y="44">RULES</text>
+              <rect class="svg-node-box" x="16" y="83" width="58" height="24" /><text class="svg-label" x="45" y="98">FILES</text>
+              <rect class="svg-node-box" x="16" y="136" width="58" height="24" /><text class="svg-label" x="45" y="151">TURNS</text>
+              <rect class="svg-node-box active-lit" x="205" y="64" width="90" height="62" />
+              <text class="svg-label" x="250" y="92" fill="#24d0db">MODEL</text>
+              <text class="svg-label" x="250" y="104" fill="#24d0db">WINDOW</text>
+              <text class="svg-label" x="284" y="178" fill="#e01b24">TRIM</text>
+              <circle class="gdot" data-path="gpath-ctx-1" data-offset="0" data-speed="0.00028" r="4.5" fill="#24d0db" filter="url(#glow-c-3)" />
+              <circle class="gdot" data-path="gpath-ctx-2" data-offset="0.33" data-speed="0.00026" r="4.5" fill="#24d0db" filter="url(#glow-c-3)" />
+              <circle class="gdot" data-path="gpath-ctx-3" data-offset="0.66" data-speed="0.0003" r="4.5" fill="#f59e0b" filter="url(#glow-c-3)" />
+              <circle class="gdot" data-path="gpath-ctx-trim" data-offset="0.1" data-speed="0.00025" data-fade="1" r="4" fill="#e01b24" filter="url(#glow-c-3)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Context</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="3" type="button">Pause</button>
+          </div>
+          <p>Funnel feeding Rules, active Files, and Turn History into the Model Window while stale tokens are trimmed away.</p>
+        </div>
+
+        <!-- 5. Memory (Figure-8 Dual Loop) -->
+        <div class="glossary-card" data-gcard="4">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-4" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-mem8" class="svg-track" d="M 160 95 C 122 36, 40 36, 40 95 C 40 154, 122 154, 160 95 C 198 36, 280 36, 280 95 C 280 154, 198 154, 160 95 Z" />
+              <text class="svg-label" x="86" y="34" fill="#24d0db">SHORT-TERM (SQLite)</text>
+              <text class="svg-label" x="234" y="34" fill="#f59e0b">LONG-TERM (Ontology)</text>
+              <circle class="svg-node-circle active-lit" cx="160" cy="95" r="14" />
+              <text class="svg-label" x="160" y="98" fill="#24d0db">SYNC</text>
+              <circle class="gdot" data-path="gpath-mem8" data-offset="0" data-speed="0.00017" r="5" fill="#24d0db" filter="url(#glow-c-4)" />
+              <circle class="gdot" data-path="gpath-mem8" data-offset="0.5" data-speed="0.00017" r="5" fill="#f59e0b" filter="url(#glow-c-4)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Memory</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="4" type="button">Pause</button>
+          </div>
+          <p>Figure-8 dual loop syncing Short-Term SQLite checkpoint state with Long-Term Ontology and artifact registries.</p>
+        </div>
+
+        <!-- 6. Tools (Hub & Spoke) -->
+        <div class="glossary-card" data-gcard="5">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-5" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-tl-0" class="svg-track" d="M 48 95 L 128 95" />
+              <path id="gpath-tl-1" class="svg-track" d="M 148 95 Q 205 42, 265 36" />
+              <path id="gpath-tl-2" class="svg-track" d="M 148 95 Q 210 74, 265 74" />
+              <path id="gpath-tl-3" class="svg-track" d="M 148 95 Q 210 116, 265 116" />
+              <path id="gpath-tl-4" class="svg-track" d="M 148 95 Q 205 148, 265 154" />
+              <rect class="svg-node-box" x="10" y="81" width="54" height="28" /><text class="svg-label" x="37" y="98">MODEL</text>
+              <circle class="svg-node-circle active-lit" cx="136" cy="95" r="22" /><text class="svg-label" x="136" y="98" fill="#24d0db">HARNESS</text>
+              <rect class="svg-node-box" x="242" y="24" width="64" height="24" /><text class="svg-label" x="274" y="39">READ</text>
+              <rect class="svg-node-box" x="242" y="62" width="64" height="24" /><text class="svg-label" x="274" y="77">SEARCH</text>
+              <rect class="svg-node-box" x="242" y="104" width="64" height="24" /><text class="svg-label" x="274" y="119">RUN</text>
+              <rect class="svg-node-box" x="242" y="142" width="64" height="24" /><text class="svg-label" x="274" y="157">EDIT</text>
+              <circle class="gdot" data-path="gpath-tl-0" data-offset="0" data-speed="0.00038" data-yoyo="1" r="4.5" fill="#f59e0b" filter="url(#glow-c-5)" />
+              <circle class="gdot" data-path="gpath-tl-1" data-offset="0.1" data-speed="0.00032" data-yoyo="1" r="4" fill="#24d0db" filter="url(#glow-c-5)" />
+              <circle class="gdot" data-path="gpath-tl-2" data-offset="0.35" data-speed="0.0003" data-yoyo="1" r="4" fill="#24d0db" filter="url(#glow-c-5)" />
+              <circle class="gdot" data-path="gpath-tl-3" data-offset="0.6" data-speed="0.00034" data-yoyo="1" r="4" fill="#24d0db" filter="url(#glow-c-5)" />
+              <circle class="gdot" data-path="gpath-tl-4" data-offset="0.8" data-speed="0.00028" data-yoyo="1" r="4" fill="#24d0db" filter="url(#glow-c-5)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Tools</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="5" type="button">Pause</button>
+          </div>
+          <p>Hub-and-spoke burst: Model sends a tool request to the Harness, dispatching Read, Search, Run, and Edit calls with verified returns.</p>
+        </div>
+
+        <!-- 7. Verification (Dual-Track Barrier) -->
+        <div class="glossary-card" data-gcard="6">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-6" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-ver-ok" class="svg-track" d="M 48 115 L 262 115" />
+              <path id="gpath-ver-bad" class="svg-track-dash" d="M 48 68 L 154 68 C 142 42, 118 32, 96 28" />
+              <rect x="155" y="34" width="12" height="114" fill="#18cbd4" opacity="0.25" stroke="#24d0db" stroke-width="1.5" />
+              <text class="svg-label" x="161" y="25" fill="#24d0db">VERIFIER GATE</text>
+              <rect class="svg-node-box" x="12" y="56" width="44" height="72" /><text class="svg-label" x="34" y="96">DATA</text>
+              <rect class="svg-node-box active-lit" x="234" y="98" width="76" height="34" /><text class="svg-label" x="272" y="114" fill="#24d0db">EXACT</text><text class="svg-label" x="272" y="124" fill="#24d0db">RESULT</text>
+              <text class="svg-label" x="78" y="24" fill="#e01b24">PROSE DRIFT</text>
+              <circle class="gdot" data-path="gpath-ver-ok" data-offset="0" data-speed="0.00028" r="5" fill="#24d0db" filter="url(#glow-c-6)" />
+              <circle class="gdot" data-path="gpath-ver-ok" data-offset="0.5" data-speed="0.00028" r="4.5" fill="#24d0db" filter="url(#glow-c-6)" />
+              <circle class="gdot" data-path="gpath-ver-bad" data-offset="0.1" data-speed="0.0003" data-fade="1" r="4.5" fill="#e01b24" filter="url(#glow-c-6)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Verification</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="6" type="button">Pause</button>
+          </div>
+          <p>Deterministic barrier: hallucinated crimson "Prose Drift" dots deflect away while verified cyan dots pass into EXACT RESULT.</p>
+        </div>
+
+        <!-- 8. Permissions (Airlock / Shield Gate) -->
+        <div class="glossary-card" data-gcard="7">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-7" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-prm-ok" class="svg-track" d="M 52 108 L 266 108" />
+              <path id="gpath-prm-blk" class="svg-track-dash" d="M 52 64 L 142 64 L 142 64" />
+              <polygon points="160,34 188,52 188,128 160,148 132,128 132,52" fill="rgba(24,203,212,0.10)" stroke="#24d0db" stroke-width="1.6" />
+              <text class="svg-label" x="160" y="88" fill="#24d0db">ALLOWLIST</text>
+              <text class="svg-label" x="160" y="99" fill="#f59e0b">&amp; HITL</text>
+              <rect class="svg-node-box" x="10" y="54" width="52" height="68" /><text class="svg-label" x="36" y="92">REQ</text>
+              <rect class="svg-node-box active-lit" x="236" y="92" width="72" height="32" /><text class="svg-label" x="272" y="111" fill="#24d0db">COMMIT</text>
+              <text class="svg-label" x="96" y="48" fill="#e01b24">BLOCKED</text>
+              <circle class="gdot" data-path="gpath-prm-ok" data-offset="0" data-speed="0.00025" r="5" fill="#24d0db" filter="url(#glow-c-7)" />
+              <circle class="gdot" data-path="gpath-prm-blk" data-offset="0.2" data-speed="0.00038" data-yoyo="1" r="4.5" fill="#e01b24" filter="url(#glow-c-7)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Permissions</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="7" type="button">Pause</button>
+          </div>
+          <p>Airlock checkpoint: unauthorized crimson requests bounce back at the shield while approved cyan actions glide into COMMIT.</p>
+        </div>
+
+        <!-- 9. Ontology (5-Node Mini Graph) -->
+        <div class="glossary-card" data-gcard="8">
+          <div class="glossary-stage">
+            <svg class="glossary-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="glow-c-8" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path id="gpath-ont-1" class="svg-track" d="M 62 44 L 160 72" />
+              <path id="gpath-ont-2" class="svg-track" d="M 258 44 L 160 72" />
+              <path id="gpath-ont-3" class="svg-track" d="M 160 72 L 90 144" />
+              <path id="gpath-ont-4" class="svg-track" d="M 160 72 L 230 144" />
+              <path id="gpath-ont-5" class="svg-track" d="M 90 144 L 230 144" />
+              <rect class="svg-node-box" x="18" y="30" width="76" height="24" /><text class="svg-label" x="56" y="45">CONTRACT</text>
+              <rect class="svg-node-box" x="226" y="30" width="76" height="24" /><text class="svg-label" x="264" y="45">LABORRATE</text>
+              <rect class="svg-node-box active-lit" x="116" y="60" width="88" height="26" /><text class="svg-label" x="160" y="76" fill="#24d0db">TASKORDER</text>
+              <rect class="svg-node-box" x="48" y="132" width="78" height="24" /><text class="svg-label" x="87" y="147">STAFFING</text>
+              <rect class="svg-node-box" x="194" y="132" width="82" height="24" /><text class="svg-label" x="235" y="147">BUDGETLINE</text>
+              <circle class="gdot" data-path="gpath-ont-1" data-offset="0" data-speed="0.0003" data-yoyo="1" r="4" fill="#24d0db" filter="url(#glow-c-8)" />
+              <circle class="gdot" data-path="gpath-ont-2" data-offset="0.2" data-speed="0.00028" data-yoyo="1" r="4" fill="#f59e0b" filter="url(#glow-c-8)" />
+              <circle class="gdot" data-path="gpath-ont-3" data-offset="0.4" data-speed="0.00032" data-yoyo="1" r="4" fill="#24d0db" filter="url(#glow-c-8)" />
+              <circle class="gdot" data-path="gpath-ont-4" data-offset="0.6" data-speed="0.00026" data-yoyo="1" r="4" fill="#24d0db" filter="url(#glow-c-8)" />
+              <circle class="gdot" data-path="gpath-ont-5" data-offset="0.8" data-speed="0.00034" data-yoyo="1" r="4" fill="#f59e0b" filter="url(#glow-c-8)" />
+            </svg>
+          </div>
+          <div class="glossary-meta">
+            <h3>Ontology</h3>
+            <button class="btn-sharp-outline g-card-toggle" data-gidx="8" type="button">Pause</button>
+          </div>
+          <p>5-node semantic mini-graph where bidirectional bubble dots traverse typed edges linking contracts, rates, staffing, and budgets.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB 3: RECIPE BOOK                                        -->
+  <!-- ========================================================= -->
+  <section id="panelRecipes" class="hidden">
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">Agentic AI Recipe Book</h3>
+          <p class="section-desc">Production platforms, comparison matrix, starter code, and reusable executive patterns.</p>
+        </div>
+        <div class="btn-group" id="recipeFilters">
+          <button class="seg-btn active" data-filter="all" type="button">All Platforms</button>
+          <button class="seg-btn" data-filter="gemini" type="button">Google Gemini</button>
+          <button class="seg-btn" data-filter="claude" type="button">Anthropic Claude</button>
+          <button class="seg-btn" data-filter="openai" type="button">OpenAI Dots</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Best For</th>
+              <th>Technical Level</th>
+              <th>Runtime &amp; Sandbox</th>
+              <th>Approval &amp; Safety</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Google Gemini (ADK)</strong></td>
+              <td>Fast multi-agent workflows &amp; Cloud/Workspace teams</td>
+              <td>Low-code to Python</td>
+              <td>Local Python, Vertex AI Agent Engine, Colab</td>
+              <td>Tool policies, callbacks, scoped IAM</td>
+            </tr>
+            <tr>
+              <td><strong>Anthropic Claude (Agent SDK &amp; Managed Agents)</strong></td>
+              <td>High-reasoning planning, coding &amp; strict auditability</td>
+              <td>Python / TypeScript / CLI</td>
+              <td>Managed sandbox or local host</td>
+              <td>Workspace spend caps, HITL approvals</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI Dots</strong></td>
+              <td>No-code business workflows &amp; quick automation</td>
+              <td>No-code / Light config</td>
+              <td>Hosted cloud canvas &amp; connectors</td>
+              <td>Workspace role approvals &amp; logs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="recipeList">
+      <div class="recipe-card" data-platform="gemini">
+        <div class="section-head" style="margin-bottom:8px;">
+          <div>
+            <span class="tag-chip tag-cyan">GOOGLE GEMINI &bull; ADK</span>
+            <h4 style="margin:6px 0 0;font-size:16px;font-weight:800;">Coordinator + Fast Worker Subagents</h4>
+          </div>
+          <a href="https://ai.google.dev/" target="_blank" rel="noopener" class="btn-sharp-outline" style="text-decoration:none;">Official Docs</a>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--text-muted);">Assign planning to a coordinator and route all arithmetic to deterministic Python tools.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy="codeGemini" type="button">Copy</button>
+          <pre class="code-block" id="codeGemini">from google.adk.agents import Agent
+
+def calc_budget(hours: float, rate: float) -> float:
+    return round(hours * rate, 2)
+
+root_agent = Agent(
+    name="keystone_budget_auditor",
+    model="gemini-helium",
+    instruction="Use calc_budget for all math. Never estimate totals in prose.",
+    tools=[calc_budget],
+)</pre>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-platform="claude">
+        <div class="section-head" style="margin-bottom:8px;">
+          <div>
+            <span class="tag-chip tag-dark">ANTHROPIC CLAUDE &bull; AGENT SDK</span>
+            <h4 style="margin:6px 0 0;font-size:16px;font-weight:800;">Server-Side Proxy with Hard Spend Cap</h4>
+          </div>
+          <a href="https://docs.anthropic.com/" target="_blank" rel="noopener" class="btn-sharp-outline" style="text-decoration:none;">Official Docs</a>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--text-muted);">Keep API keys strictly in a server environment variable scoped to a capped Workspace.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy="codeClaude" type="button">Copy</button>
+          <pre class="code-block" id="codeClaude">import os, anthropic
+
+client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+resp = client.messages.create(
+    model="claude-sonnet-5-5",
+    max_tokens=1000,
+    system="Never recalculate numbers; summarize only verified tool outputs.",
+    messages=[{"role": "user", "content": "Draft a 4-bullet executive brief."}],
+)</pre>
+        </div>
+      </div>
+
+      <div class="recipe-card" data-platform="openai">
+        <div class="section-head" style="margin-bottom:8px;">
+          <div>
+            <span class="tag-chip tag-red">OPENAI DOTS</span>
+            <h4 style="margin:6px 0 0;font-size:16px;font-weight:800;">No-Code Business Flow Checklist</h4>
+          </div>
+          <a href="https://platform.openai.com/docs/" target="_blank" rel="noopener" class="btn-sharp-outline" style="text-decoration:none;">Official Docs</a>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--text-muted);">Snap together triggers, spreadsheets, and approval gates visually with no code.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy="codeOpenAI" type="button">Copy</button>
+          <pre class="code-block" id="codeOpenAI">1. Trigger: Weekly Schedule (Mondays 8:00 AM) or File Updated
+2. Read: labor_rates.csv + staffing_plan.csv + risks_actions.csv
+3. Deterministic Node: Compute Total Burn = SUM(hours * rate)
+4. Approval Gate: Pause for PMO Lead sign-off before sending brief</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h3 class="section-title" style="margin-bottom:14px;">4 Reusable Executive Patterns</h3>
+      <div class="grid-4">
+        <div class="kpi-card cyan-top">
+          <div class="kpi-label">Pattern 01</div>
+          <div style="font-weight:800;font-size:14px;margin-top:6px;">Coordinator + Fast Workers</div>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">High-reasoning planner delegates scoped tasks to fast worker steps.</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pattern 02</div>
+          <div style="font-weight:800;font-size:14px;margin-top:6px;">Deterministic Math Gate</div>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">Never trust prose arithmetic—route totals through verified code.</p>
+        </div>
+        <div class="kpi-card cyan-top">
+          <div class="kpi-label">Pattern 03</div>
+          <div style="font-weight:800;font-size:14px;margin-top:6px;">MCP Tool Decoupling</div>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">Separate tools from the agent loop so permissions stay auditable.</p>
+        </div>
+        <div class="kpi-card red-top">
+          <div class="kpi-label">Pattern 04</div>
+          <div style="font-weight:800;font-size:14px;margin-top:6px;">Human Approval Gate</div>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">Pause before sending briefs or modifying upstream master files.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CORPORATE HOOK SLIDE-OVER DRAWER -->
+<div id="hookDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="drawer-panel">
+    <div class="section-head" style="margin-bottom:14px;">
+      <h3 class="section-title">Corporate Network Hook</h3>
+      <button id="closeHookDrawerBtn" class="btn-sharp-outline" type="button">Close</button>
+    </div>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+      This sandbox runs <strong>100% locally in your browser</strong> with zero API keys, zero backend, and zero attack surface. When IT approves an internal endpoint, swap <code>CONFIG.MODE</code> below:
+    </p>
+    <pre class="code-block">const CONFIG = {
+  MODE: "simulated", // swap to "live" on corporate network
+  CORPORATE_API_URL: "/api/run-workflow"
+};
+
+async function runAgentStep(payload) {
+  if (CONFIG.MODE === "simulated") {
+    return simulateTokenStream(payload);
+  }
+  const res = await fetch(CONFIG.CORPORATE_API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return res.json();
+}</pre>
+    <div style="margin-top:16px;padding:12px;border-left:4px solid var(--cyan);background:#eefbfc;font-size:12.5px;color:#083344;">
+      <strong>Security Checklist:</strong> Keep API keys strictly server-side, set a hard monthly Workspace spend cap ($10–$25), enforce <code>max_steps</code>, and put the endpoint behind SSO or VPN.
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // 1. SYNTHETIC KEYSTONE DATA (Exact total = $96,950 across 550 hrs)
+  var LABOR_RATES = [
+    { labor_category: "Senior Engineer", hourly_rate: 185 },
+    { labor_category: "Systems Architect", hourly_rate: 215 },
+    { labor_category: "PMO Analyst", hourly_rate: 130 },
+    { labor_category: "QA Specialist", hourly_rate: 145 }
+  ];
+
+  var STAFFING_PLAN = [
+    { task_order_id: "TO-1", labor_category: "Senior Engineer", hours: 160 },
+    { task_order_id: "TO-1", labor_category: "PMO Analyst", hours: 80 },
+    { task_order_id: "TO-2", labor_category: "Systems Architect", hours: 120 },
+    { task_order_id: "TO-3", labor_category: "QA Specialist", hours: 100 },
+    { task_order_id: "TO-4", labor_category: "Senior Engineer", hours: 90 }
+  ];
+
+  var RISKS_ACTIONS = [
+    { risk_id: "RSK-101", task_order_id: "TO-2", severity: "High", owner: "Unassigned", summary: "API schema freeze delayed 6 days" },
+    { risk_id: "RSK-102", task_order_id: "TO-1", severity: "Medium", owner: "J. Rivera", summary: "Subcontractor onboarding paperwork pending" },
+    { risk_id: "RSK-103", task_order_id: "TO-4", severity: "High", owner: "Unassigned", summary: "Security scan environment quota near cap" },
+    { risk_id: "RSK-104", task_order_id: "TO-3", severity: "Low", owner: "M. Chen", summary: "Slide template refresh requested" }
+  ];
+
+  var ENTITY_INFO = {
+    Action: { key: "action_id", file: "risks_actions.csv", desc: "Tracked follow-up task assigned to an owner role with due date and status." },
+    Milestone: { key: "task_order_id, title", file: "schedule.json", desc: "Scheduled span of work under a Task Order with start and end dates." },
+    TrackedItem: { key: "item_id", file: "tracked_items.csv", desc: "Numbered requirement from the PWS mapped to downstream Task Orders." },
+    Contract: { key: "contract_number", file: "pws_template.pdf", desc: "Top-level contract vehicle governing scope, period, and deliverables." },
+    LaborCategory: { key: "labor_category", file: "labor_rates.csv", desc: "Approved role and hourly billing rate used for deterministic staffing math." },
+    TaskOrder: { key: "task_order_id", file: "task_orders.csv", desc: "Funded unit of work with its own budget, staffing, milestones, and risks." },
+    Deliverable: { key: "deliverable_name", file: "tracked_items.csv", desc: "Required artifact obligated by a tracked PWS item." },
+    StaffingAssignment: { key: "task_order_id, labor_category", file: "staffing_plan.csv", desc: "Planned labor hours allocated to a specific Task Order and role." },
+    BudgetLine: { key: "task_order_id, labor_category", file: "master_budget.csv", desc: "Computed cost line (hours × hourly_rate) rolled up in code." },
+    Risk: { key: "risk_id", file: "risks_actions.csv", desc: "Identified threat to a Task Order scored by severity and mitigation owner." }
+  };
+
+  function computeExactBurn() {
+    var rateMap = {};
+    LABOR_RATES.forEach(function (r) { rateMap[r.labor_category] = r.hourly_rate; });
+    var total = 0;
+    var totalHours = 0;
+    STAFFING_PLAN.forEach(function (s) {
+      total += s.hours * (rateMap[s.labor_category] || 0);
+      totalHours += s.hours;
+    });
+    return { total: total, totalHours: totalHours };
+  }
+
+  function fmtUSD(n) {
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  }
+
+  // 2. HERO SCROLL & TAB SWITCHING
+  document.getElementById("heroStartBtn").addEventListener("click", function () {
+    document.getElementById("phase1").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  var tabBtns = document.querySelectorAll(".main-tab-btn");
+  var panels = {
+    sandbox: document.getElementById("panelSandbox"),
+    glossary: document.getElementById("panelGlossary"),
+    recipes: document.getElementById("panelRecipes")
+  };
+
+  var glossaryEngineStarted = false;
+  function switchTab(name) {
+    tabBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.tab === name); });
+    Object.keys(panels).forEach(function (k) { panels[k].classList.toggle("hidden", k !== name); });
+    if (name === "glossary" && !glossaryEngineStarted) {
+      glossaryEngineStarted = true;
+      startBubbleDotEngine();
+    }
+  }
+  tabBtns.forEach(function (b) {
+    b.addEventListener("click", function () { switchTab(b.dataset.tab); });
+  });
+
+  // 3. CORPORATE HOOK DRAWER
+  var hookDrawer = document.getElementById("hookDrawer");
+  document.getElementById("openHookDrawerBtn").addEventListener("click", function () { hookDrawer.classList.remove("hidden"); });
+  document.getElementById("closeHookDrawerBtn").addEventListener("click", function () { hookDrawer.classList.add("hidden"); });
+  hookDrawer.addEventListener("click", function (e) { if (e.target === hookDrawer) hookDrawer.classList.add("hidden"); });
+
+  // 4. ONTOLOGY MAP
+  var toggleOntoBtn = document.getElementById("toggleOntologyBtn");
+  var ontoContainer = document.getElementById("ontologyContainer");
+  toggleOntoBtn.addEventListener("click", function () {
+    var isHidden = ontoContainer.classList.toggle("hidden");
+    toggleOntoBtn.textContent = isHidden ? "Show Data Map" : "Hide Data Map";
+  });
+
+  document.querySelectorAll(".onto-node").forEach(function (node) {
+    node.addEventListener("click", function () {
+      var name = node.dataset.entity;
+      var info = ENTITY_INFO[name];
+      if (!info) return;
+      document.getElementById("ontoInspector").innerHTML =
+        '<div><strong style="color:#24d0db;">' + name + '</strong> &mdash; ' + info.desc + '</div>' +
+        '<span class="mono" style="color:#94a3b8;">key: ' + info.key + ' &bull; ' + info.file + '</span>';
+    });
+  });
+
+  function updateOntologyHighlight() {
+    var useLabor = document.getElementById("chkLabor").checked;
+    var useStaff = document.getElementById("chkStaffing").checked;
+    var useRisks = document.getElementById("chkRisks").checked;
+
+    var activeEntities = { TaskOrder: true };
+    var activeEdges = {};
+
+    if (useLabor) activeEntities.LaborCategory = true;
+    if (useStaff) {
+      activeEntities.StaffingAssignment = true;
+      activeEntities.BudgetLine = true;
+      activeEdges["stf-to"] = true;
+      activeEdges["stf-bud"] = true;
+      activeEdges["bud-to"] = true;
+      if (useLabor) activeEdges["stf-lab"] = true;
+    }
+    if (useRisks) {
+      activeEntities.Risk = true;
+      activeEntities.Action = true;
+      activeEdges["rsk-to"] = true;
+      activeEdges["act-to"] = true;
+      if (useLabor) activeEdges["act-lab"] = true;
+    }
+
+    document.querySelectorAll(".onto-node").forEach(function (n) { n.classList.toggle("active", !!activeEntities[n.dataset.entity]); });
+    document.querySelectorAll(".onto-edge").forEach(function (e) { e.classList.toggle("active", !!activeEdges[e.id.replace("edge-", "")]); });
+    document.querySelectorAll(".onto-edge-label").forEach(function (l) { l.classList.toggle("active", !!activeEdges[l.id.replace("lbl-", "")]); });
+
+    var srcCount = (useLabor ? 1 : 0) + (useStaff ? 1 : 0) + (useRisks ? 1 : 0);
+    var stepCount = document.getElementById("chkStep3").checked ? 4 : 3;
+    document.getElementById("summaryStatus").textContent =
+      "READY: " + srcCount + " CSV source" + (srcCount === 1 ? "" : "s") + " • " + stepCount + " steps (Math Locked)";
+  }
+
+  ["chkLabor", "chkStaffing", "chkRisks", "chkStep3"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", updateOntologyHighlight);
+  });
+
+  // 5. PRESETS, TRIGGERS & SPEED CONTROL
+  var currentPreset = "budget";
+  var currentTrigger = "manual";
+  var currentSpeed = "normal";
+  var SPEED_CFG = {
+    slow:   { thinkMs: 1300, baseMs: 65, jitterMs: 55, pauseMs: 900 },
+    normal: { thinkMs: 650,  baseMs: 32, jitterMs: 28, pauseMs: 420 },
+    fast:   { thinkMs: 150,  baseMs: 10, jitterMs: 8,  pauseMs: 160 }
+  };
+
+  var PRESETS = {
+    budget: { label: "Weekly Budget Check", labor: true, staffing: true, risks: true, focus: "variance" },
+    risk: { label: "Risk Escalation", labor: false, staffing: false, risks: true, focus: "risks" },
+    staffing: { label: "Staffing Audit", labor: true, staffing: true, risks: false, focus: "utilization" }
+  };
+
+  document.querySelectorAll(".speed-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentSpeed = btn.dataset.speed;
+      document.querySelectorAll(".speed-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+    });
+  });
+
+  document.querySelectorAll("#presetGroup .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentPreset = btn.dataset.preset;
+      var p = PRESETS[currentPreset];
+      document.querySelectorAll("#presetGroup .seg-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      document.getElementById("chkLabor").checked = p.labor;
+      document.getElementById("chkStaffing").checked = p.staffing;
+      document.getElementById("chkRisks").checked = p.risks;
+      document.getElementById("reviewFocus").value = p.focus;
+      updateOntologyHighlight();
+    });
+  });
+
+  document.querySelectorAll("#triggerCards .trigger-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      currentTrigger = card.dataset.trigger;
+      document.querySelectorAll("#triggerCards .trigger-card").forEach(function (c) { c.classList.toggle("active", c === card); });
+      document.getElementById("scheduleControls").classList.toggle("hidden", currentTrigger !== "schedule");
+    });
+  });
+
+  function updateCronReadout() {
+    var dayEl = document.getElementById("schedDay");
+    var timeEl = document.getElementById("schedTime");
+    document.getElementById("cronReadout").textContent =
+      "CRON: 0 " + timeEl.value + " * * " + dayEl.value + " • Next " + dayEl.options[dayEl.selectedIndex].text + ", " + timeEl.options[timeEl.selectedIndex].text;
+  }
+  document.getElementById("schedDay").addEventListener("change", updateCronReadout);
+  document.getElementById("schedTime").addEventListener("change", updateCronReadout);
+  updateOntologyHighlight();
+  updateCronReadout();
+
+  // 6. VARIABLE-JITTER TOKEN STREAMING WITH THINKING PAUSES
+  var activeTimers = [];
+  function clearTimers() {
+    activeTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+    activeTimers = [];
+  }
+
+  function streamTokens(el, text, cfg, onDone) {
+    el.textContent = "Thinking...";
+    var startTimer = setTimeout(function () {
+      el.textContent = "";
+      var tokens = text.match(/\S+\s*|\n/g) || [text];
+      var i = 0;
+      function nextToken() {
+        if (i >= tokens.length) {
+          if (onDone) onDone();
+          return;
+        }
+        var tok = tokens[i++];
+        el.textContent += tok;
+        var extra = (tok.indexOf(".") !== -1 || tok.indexOf("\n") !== -1) ? cfg.baseMs * 3 : 0;
+        var delay = cfg.baseMs + Math.random() * cfg.jitterMs + extra;
+        var t = setTimeout(nextToken, delay);
+        activeTimers.push(t);
+      }
+      nextToken();
+    }, cfg.thinkMs);
+    activeTimers.push(startTimer);
+  }
+
+  document.getElementById("kickOffBtn").addEventListener("click", function () {
+    clearTimers();
+    var cfg = SPEED_CFG[currentSpeed] || SPEED_CFG.normal;
+    var useLabor = document.getElementById("chkLabor").checked;
+    var useStaff = document.getElementById("chkStaffing").checked;
+    var useRisks = document.getElementById("chkRisks").checked;
+    var useStep3 = document.getElementById("chkStep3").checked;
+    var requireApproval = document.getElementById("chkApproval").checked;
+
+    var burn = computeExactBurn();
+    var highUnassigned = RISKS_ACTIONS.filter(function (r) { return r.severity === "High" && r.owner === "Unassigned"; });
+    var fakeEstimate = burn.total + 4250;
+
+    var phase2 = document.getElementById("phase2");
+    var phase3 = document.getElementById("phase3");
+    var timeline = document.getElementById("execTimeline");
+    phase2.classList.remove("hidden");
+    phase3.classList.add("hidden");
+    timeline.innerHTML = "";
+    phase2.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    var pulledFiles = [];
+    if (useLabor) pulledFiles.push("labor_rates.csv (4 rows)");
+    if (useStaff) pulledFiles.push("staffing_plan.csv (5 rows)");
+    if (useRisks) pulledFiles.push("risks_actions.csv (4 rows)");
+
+    var staffRowsHtml = STAFFING_PLAN.map(function (r) {
+      return "<tr><td>" + r.task_order_id + "</td><td>" + r.labor_category + "</td><td>" + r.hours + "</td></tr>";
+    }).join("");
+
+    var steps = [
+      {
+        title: "Step 1 — Gather Data (Ontology-Scoped Pull)",
+        stream: pulledFiles.length
+          ? "Walking Keystone ontology graph...\nReading authorized tables: " + pulledFiles.join(", ") + "."
+          : "No CSV sources selected. Proceeding with empty context warning.",
+        extraHtml: useStaff
+          ? '<table class="clean-table"><thead><tr><th>Task Order</th><th>Labor Category</th><th>Hours</th></tr></thead><tbody>' + staffRowsHtml + '</tbody></table>'
+          : ""
+      },
+      {
+        title: "Step 2 — Check & Calculate (Deterministic Code Gate)",
+        stream: "Routing arithmetic out of LLM prose into deterministic evaluator...\nExact calculation: SUM(hours × hourly_rate) = " + fmtUSD(burn.total) + " across " + burn.totalHours + " hrs.",
+        extraHtml:
+          '<div class="det-compare">' +
+            '<div class="det-box det-bad"><strong style="color:#e01b24;">UNCHECKED AI ESTIMATE (PROSE MATH)</strong><br/>Estimated total: <strong>' + fmtUSD(fakeEstimate) + '</strong><br/><span class="mono" style="font-size:11px;color:#991b1b;">DRIFT: +$4,250 off target</span></div>' +
+            '<div class="det-box det-good"><strong style="color:#0e7490;">VERIFIED CODE CALCULATION</strong><br/>Exact total: <strong>' + fmtUSD(burn.total) + '</strong> (' + burn.totalHours + ' hrs)<br/><span class="mono" style="font-size:11px;color:#0e7490;">STATUS: VERIFIED &bull; ZERO LLM MATH</span></div>' +
+          '</div>'
+      }
+    ];
+
+    if (useStep3) {
+      steps.push({
+        title: "Step 3 — Review & Escalate (Subagent Reasoning)",
+        stream: useRisks
+          ? "Checking " + RISKS_ACTIONS.length + " risk items against governance rules...\nFound " + highUnassigned.length + " High-severity risks with NO owner: " + highUnassigned.map(function (r) { return r.risk_id; }).join(", ") + "."
+          : "risks_actions.csv toggled off. Reviewing staffing utilization and variance threshold (5%) only.",
+        extraHtml: ""
+      });
+    }
+
+    steps.push({
+      title: "Step 4 — Draft Executive Brief",
+      stream: "Synthesizing verified total (" + fmtUSD(burn.total) + ") and " + (useRisks ? highUnassigned.length + " escalations" : "staffing summary") + " into briefing card...",
+      extraHtml: ""
+    });
+
+    steps.forEach(function (st, idx) {
+      var card = document.createElement("div");
+      card.className = "exec-step";
+      card.id = "execStep-" + idx;
+      card.innerHTML =
+        '<div class="exec-head"><span>' + st.title + '</span><span class="tag-chip" id="execStatus-' + idx + '">QUEUED</span></div>' +
+        '<div class="stream-box" id="execStream-' + idx + '">Waiting...</div>' +
+        '<div id="execExtra-' + idx + '" class="hidden">' + st.extraHtml + '</div>';
+      timeline.appendChild(card);
+    });
+
+    function runStep(idx) {
+      if (idx >= steps.length) {
+        renderPhase3(burn, highUnassigned, useRisks, requireApproval);
+        return;
+      }
+      var card = document.getElementById("execStep-" + idx);
+      var status = document.getElementById("execStatus-" + idx);
+      var streamEl = document.getElementById("execStream-" + idx);
+      var extraEl = document.getElementById("execExtra-" + idx);
+
+      card.classList.add("running");
+      status.textContent = "WORKING";
+      status.className = "tag-chip tag-cyan";
+
+      streamTokens(streamEl, steps[idx].stream, cfg, function () {
+        card.classList.remove("running");
+        card.classList.add("done");
+        status.textContent = "VERIFIED";
+        status.className = "tag-chip tag-dark";
+        if (steps[idx].extraHtml) extraEl.classList.remove("hidden");
+        var t = setTimeout(function () { runStep(idx + 1); }, cfg.pauseMs);
+        activeTimers.push(t);
+      });
+    }
+    runStep(0);
+  });
+
+  function renderPhase3(burn, highUnassigned, useRisks, requireApproval) {
+    var phase3 = document.getElementById("phase3");
+    phase3.classList.remove("hidden");
+    document.getElementById("kpiRow").innerHTML =
+      '<div class="kpi-card cyan-top"><div class="kpi-label">Verified Burn Total</div><div class="kpi-val">' + fmtUSD(burn.total) + '</div></div>' +
+      '<div class="kpi-card"><div class="kpi-label">Total Planned Hours</div><div class="kpi-val">' + burn.totalHours + ' hrs</div></div>' +
+      '<div class="kpi-card red-top"><div class="kpi-label">High Unassigned Risks</div><div class="kpi-val">' + (useRisks ? highUnassigned.length : "—") + '</div></div>' +
+      '<div class="kpi-card cyan-top"><div class="kpi-label">Manual Time Saved</div><div class="kpi-val">4.2h &rarr; 8s</div></div>';
+
+    var presetName = PRESETS[currentPreset].label;
+    document.getElementById("briefTitle").textContent = presetName + " — Executive Briefing";
+    var bullets = [
+      "<strong>Verified Labor Burn:</strong> Deterministic calculation across 5 Task Order lines totals <strong>" + fmtUSD(burn.total) + "</strong> (" + burn.totalHours + " hours).",
+      "<strong>Determinism Check Passed:</strong> Unchecked prose estimate (+" + fmtUSD(4250) + " drift) was rejected; code rollup is locked."
+    ];
+    bullets.push(useRisks
+      ? "<strong>Escalations Required:</strong> " + highUnassigned.length + " High-severity risks lack an owner (" + highUnassigned.map(function (r) { return r.risk_id + " on " + r.task_order_id; }).join("; ") + ")."
+      : "<strong>Risk Scope:</strong> <code>risks_actions.csv</code> was toggled off; no risks were scanned.");
+    bullets.push("<strong>Recommended Action:</strong> Confirm task order allocations and assign risk owners prior to weekly closeout.");
+    document.getElementById("briefBullets").innerHTML = bullets.map(function (b) { return '<li style="margin-bottom:6px;">' + b + '</li>'; }).join("");
+
+    var approvalBadge = document.getElementById("approvalBadge");
+    var approvalBar = document.getElementById("approvalBar");
+    if (requireApproval) {
+      approvalBadge.textContent = "AWAITING APPROVAL";
+      approvalBadge.className = "tag-chip tag-red";
+      approvalBar.classList.remove("hidden");
+    } else {
+      approvalBadge.textContent = "AUTO-APPROVED";
+      approvalBadge.className = "tag-chip tag-cyan";
+      approvalBar.classList.add("hidden");
+    }
+
+    var trigDesc = "MANUAL_RUN (On Demand)";
+    if (currentTrigger === "file") trigDesc = "EVENT_TRIGGER (SHA-256 File Change)";
+    if (currentTrigger === "schedule") trigDesc = document.getElementById("cronReadout").textContent;
+    document.getElementById("savedScheduleCard").textContent = "SAVED_RULE // " + presetName.toUpperCase() + " :: " + trigDesc;
+    phase3.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.getElementById("approveBriefBtn").addEventListener("click", function () {
+    var badge = document.getElementById("approvalBadge");
+    badge.textContent = "APPROVED & SENT";
+    badge.className = "tag-chip tag-cyan";
+    document.getElementById("approvalBar").classList.add("hidden");
+  });
+
+  document.getElementById("resetWorkflowBtn").addEventListener("click", function () {
+    clearTimers();
+    document.getElementById("phase2").classList.add("hidden");
+    document.getElementById("phase3").classList.add("hidden");
+    document.getElementById("phase1").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // 7. ANIMATED GLOSSARY — LOOPING BUBBLE-DOT ENGINE (Anime.js + Safe rAF Fallback)
+  var cardActive = [true, true, true, true, true, true, true, true, true];
+  var allPlaying = true;
+  var dotItems = [];
+  var orbitNodes = [];
+  var pulseEl = null;
+
+  function startBubbleDotEngine() {
+    var dots = document.querySelectorAll(".gdot");
+    dots.forEach(function (el) {
+      var cardEl = el.closest(".glossary-card");
+      var gidx = cardEl ? Number(cardEl.dataset.gcard) : 0;
+      var pathEl = document.getElementById(el.dataset.path);
+      if (!pathEl || typeof pathEl.getTotalLength !== "function") return;
+      dotItems.push({
+        el: el,
+        gidx: gidx,
+        path: pathEl,
+        len: pathEl.getTotalLength(),
+        offset: parseFloat(el.dataset.offset || "0"),
+        speed: parseFloat(el.dataset.speed || "0.00022"),
+        yoyo: el.dataset.yoyo === "1",
+        fade: el.dataset.fade === "1",
+        phase: parseFloat(el.dataset.offset || "0")
+      });
+    });
+
+    orbitNodes = Array.prototype.slice.call(document.querySelectorAll("#orbitNodes circle"));
+    pulseEl = document.querySelector(".gpulse");
+
+    // Optional subtle Anime.js pulse check (strictly guarded for offline safety)
+    if (typeof window.anime === "function" && pulseEl) {
+      try {
+        window.anime({
+          targets: pulseEl,
+          r: [20, 26, 20],
+          opacity: [0.45, 0.95, 0.45],
+          duration: 2400,
+          loop: true,
+          easing: "easeInOutSine"
+        });
+      } catch (e) {}
+    }
+
+    var lastTime = performance.now();
+    function tick(now) {
+      var dt = Math.min(now - lastTime, 64);
+      lastTime = now;
+
+      dotItems.forEach(function (d) {
+        if (!cardActive[d.gidx]) return;
+        d.phase += dt * d.speed;
+        var raw = d.phase % 1;
+        var t = d.yoyo ? (d.phase % 2 <= 1 ? raw : 1 - raw) : raw;
+        try {
+          var pt = d.path.getPointAtLength(t * d.len);
+          d.el.setAttribute("cx", pt.x.toFixed(2));
+          d.el.setAttribute("cy", pt.y.toFixed(2));
+          if (d.fade) {
+            d.el.setAttribute("opacity", (1 - t * 0.9).toFixed(2));
+          }
+          // Highlight nearest orbit node in Card 2
+          if (d.gidx === 1 && orbitNodes.length === 8 && d.offset === 0) {
+            var activeIdx = Math.floor(raw * 8) % 8;
+            orbitNodes.forEach(function (cn, ci) {
+              cn.classList.toggle("active-lit", ci === activeIdx);
+            });
+          }
+        } catch (err) {}
+      });
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll(".g-card-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var idx = Number(btn.dataset.gidx);
+      cardActive[idx] = !cardActive[idx];
+      btn.textContent = cardActive[idx] ? "Pause" : "Play";
+    });
+  });
+
+  document.getElementById("glossaryToggleAllBtn").addEventListener("click", function () {
+    allPlaying = !allPlaying;
+    for (var i = 0; i < cardActive.length; i++) cardActive[i] = allPlaying;
+    document.querySelectorAll(".g-card-toggle").forEach(function (btn) {
+      btn.textContent = allPlaying ? "Pause" : "Play";
+    });
+    this.textContent = allPlaying ? "Pause All" : "Activate All";
+  });
+
+  // 8. RECIPE BOOK FILTERS & COPY BUTTONS
+  document.querySelectorAll("#recipeFilters .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.dataset.filter;
+      document.querySelectorAll("#recipeFilters .seg-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      document.querySelectorAll(".recipe-card").forEach(function (card) {
+        card.classList.toggle("hidden", f !== "all" && card.dataset.platform !== f);
+      });
+    });
+  });
+
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      var ta = document.createElement("textarea");
+      ta.value = el.textContent;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(ta);
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.textContent = "Copy";
+        btn.classList.remove("copied");
+      }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>
